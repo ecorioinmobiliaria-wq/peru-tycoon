@@ -126,11 +126,13 @@ struct NGRFChunkHandler : ChunkHandler {
 		this->LoadCommon(_grfconfig);
 
 		if (_game_mode == GameMode::Menu) {
-			/* Intro game must not have NewGRF. */
-			if (!_grfconfig.empty()) SlErrorCorrupt("The intro game must not use NewGRF");
-
-			/* Activate intro NewGRFs (townnames) */
-			ResetGRFConfig(false);
+			/* Peru Tycoon: the intro game may use our own NewGRFs (trees, houses, logo). */
+			if (_grfconfig.empty()) {
+				/* Activate intro NewGRFs (townnames) */
+				ResetGRFConfig(false);
+			} else {
+				AppendStaticGRFConfigs(_grfconfig);
+			}
 		} else {
 			/* Append static NewGRF configuration */
 			AppendStaticGRFConfigs(_grfconfig);

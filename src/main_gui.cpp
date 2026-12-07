@@ -252,13 +252,26 @@ struct MainWindow : Window
 	{
 		this->DrawWidgets();
 		if (_game_mode == GameMode::Menu) {
-			/* Peru Tycoon: title drawn as text (logo sprites are part of the base graphics set). */
-			int title_y = ScaleGUITrad(14);
-			int shadow = ScaleGUITrad(2);
-			DrawString(shadow, this->width - 1 + shadow, title_y + shadow, STR_INTRO_TITLE, TextColour::Black, AlignmentH::Centre, false, FontSize::Large);
-			DrawString(0, this->width - 1, title_y, STR_INTRO_TITLE, TextColour::Gold, AlignmentH::Centre, false, FontSize::Large);
-			int sub_y = title_y + GetCharacterHeight(FontSize::Large) + ScaleGUITrad(6);
-			DrawString(shadow / 2, this->width - 1 + shadow / 2, sub_y + shadow / 2, STR_INTRO_SUBTITLE, TextColour::Black, AlignmentH::Centre);
+			/* Peru Tycoon: logo in base sprites 4836-4842 (from the Peru Tycoon base graphics); text title as fallback. */
+			int title_y = ScaleGUITrad(8);
+			Dimension first = GetSpriteSize(4836);
+			int sub_y;
+			if (first.height >= first.width * 13 / 10) {
+				int logo_w = 0;
+				for (SpriteID sp = 4836; sp <= 4842; sp++) logo_w += GetSpriteSize(sp).width;
+				int x = (this->width - logo_w) / 2;
+				for (SpriteID sp = 4836; sp <= 4842; sp++) {
+					DrawSprite(sp, PAL_NONE, x, title_y);
+					x += GetSpriteSize(sp).width;
+				}
+				sub_y = title_y + first.height + ScaleGUITrad(2);
+			} else {
+				int shadow = ScaleGUITrad(2);
+				DrawString(shadow, this->width - 1 + shadow, title_y + shadow, STR_INTRO_TITLE, TextColour::Black, AlignmentH::Centre, false, FontSize::Large);
+				DrawString(0, this->width - 1, title_y, STR_INTRO_TITLE, TextColour::Gold, AlignmentH::Centre, false, FontSize::Large);
+				sub_y = title_y + GetCharacterHeight(FontSize::Large) + ScaleGUITrad(6);
+			}
+			DrawString(1, this->width, sub_y + 1, STR_INTRO_SUBTITLE, TextColour::Black, AlignmentH::Centre);
 			DrawString(0, this->width - 1, sub_y, STR_INTRO_SUBTITLE, TextColour::White, AlignmentH::Centre);
 
 			int text_y = this->height - GetCharacterHeight(FontSize::Normal) * 2;

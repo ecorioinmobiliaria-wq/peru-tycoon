@@ -1476,7 +1476,9 @@ void LoadFromConfig(bool startup)
 		/* Peru Tycoon: without a saved NewGRF list, new games use the bundled "Selva Central" pack. */
 		if (generic_ini.GetGroup("newgrf") == nullptr) {
 			IniFile defaults;
-			defaults.GetOrCreateGroup("newgrf").GetOrCreateItem("perutycoon_selva.grf");
+			IniGroup &grp = defaults.GetOrCreateGroup("newgrf");
+			grp.GetOrCreateItem("perutycoon_base.grf");
+			grp.GetOrCreateItem("perutycoon_selva.grf");
 			_grfconfig_newgame = GRFLoadConfig(defaults, "newgrf", false);
 		}
 		_grfconfig_static  = GRFLoadConfig(generic_ini, "newgrf-static", true);
