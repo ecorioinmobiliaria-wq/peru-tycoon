@@ -1,0 +1,41 @@
+##plural 0
+
+STR_TOWN_TEXT_FAST              :{BLACK}Transport service: {GOLD}{NUM}%{BLACK} (passengers {NUM}%, mail {NUM}%){}{GREEN}Grows every {NUM} days thanks to your service
+STR_TOWN_TEXT_NORMAL            :{BLACK}Transport service: {GOLD}{NUM}%{BLACK} (passengers {NUM}%, mail {NUM}%){}{ORANGE}Normal growth: carry more passengers and mail to speed it up
+STR_TOWN_TEXT_FAST_NEED         :{BLACK}Transport service: {GOLD}{NUM}%{BLACK} (passengers {NUM}%, mail {NUM}%){}{GREEN}Grows every {NUM} days thanks to your service{}{RED}Large town: needs {CARGO_LONG} per month (received {CARGO_LONG}). It won't grow without it.
+STR_TOWN_TEXT_NORMAL_NEED       :{BLACK}Transport service: {GOLD}{NUM}%{BLACK} (passengers {NUM}%, mail {NUM}%){}{ORANGE}Normal growth: carry more passengers and mail to speed it up{}{RED}Large town: needs {CARGO_LONG} per month (received {CARGO_LONG}). It won't grow without it.
+STR_TOWN_TEXT_FAST_OK           :{BLACK}Transport service: {GOLD}{NUM}%{BLACK} (passengers {NUM}%, mail {NUM}%){}{GREEN}Grows every {NUM} days thanks to your service{}{GREEN}Large town supplied: needs {CARGO_LONG} per month (received {CARGO_LONG})
+STR_TOWN_TEXT_NORMAL_OK         :{BLACK}Transport service: {GOLD}{NUM}%{BLACK} (passengers {NUM}%, mail {NUM}%){}{ORANGE}Normal growth: carry more passengers and mail to speed it up{}{GREEN}Large town supplied: needs {CARGO_LONG} per month (received {CARGO_LONG})
+
+
+STR_GOAL_VALUE                  :Raise your company value to {CURRENCY_LONG} before the end of {NUM}
+STR_GOAL_CARGO                  :Deliver {NUM} units of cargo during {NUM}
+STR_GOAL_TOWNS                  :Operate in {NUM} different towns during {NUM}
+STR_PROGRESS_MONEY              :{CURRENCY_SHORT}
+STR_PROGRESS_NUM                :{NUM} / {NUM}
+STR_PROGRESS_DONE               :{GREEN}Completed
+STR_PROGRESS_FAILED             :{RED}Not completed
+
+STR_NEWS_WELCOME                :{BIG_FONT}{BLACK}Dinamicas Tingo active{}{}{BLACK}Towns will grow according to your passenger and mail service. Check your Goals and the Story Book.
+STR_NEWS_GOAL_DONE              :{BIG_FONT}{BLACK}{COMPANY} completed a yearly goal and receives a {CURRENCY_LONG} reward
+STR_NEWS_BOOM                   :{BIG_FONT}{BLACK}Economic boom in {TOWN}{}{}{BLACK}New families arrive, attracted by its good transport
+STR_NEWS_INDUSTRY               :{BIG_FONT}{BLACK}Investors found a new industry: {INDUSTRY}
+STR_NEWS_SUBSIDY                :{BIG_FONT}{BLACK}Special passenger subsidy between {TOWN} and {TOWN}
+STR_NEWS_ADMIN                  :{BIG_FONT}{BLACK}{RAW_STRING}
+STR_NEWS_BONUS                  :{BLACK}{COMPANY} receives {CURRENCY_LONG} from the game administrator
+
+STR_LEAGUE_COMPANIES_TITLE      :Company ranking (Dinamicas Tingo)
+STR_LEAGUE_COMPANIES_HEADER     :Score = last quarter performance + completed goals
+STR_LEAGUE_FOOTER               :Updated every month
+STR_LEAGUE_COMPANY_ROW          :{COMPANY}
+STR_LEAGUE_COMPANY_SCORE        :{NUM} pts | value {CURRENCY_SHORT}
+STR_LEAGUE_TOWNS_TITLE          :Best served towns
+STR_LEAGUE_TOWNS_HEADER         :% of passengers and mail transported last month
+STR_LEAGUE_TOWN_ROW             :{TOWN} ({NUM} inh.)
+STR_LEAGUE_TOWN_SCORE           :{NUM}%
+
+STR_STORY_TITLE                 :Dinamicas Tingo: how it works
+STR_STORY_1                     :{BLACK}Towns grow according to the share of passengers and mail you transport. With excellent service they grow every few days; without service, at the normal game pace.
+STR_STORY_2                     :{BLACK}Large towns also require goods (and food in arctic or tropical climates). Without them they stop growing. Open the town window to see what is missing.
+STR_STORY_3                     :{BLACK}Every January you receive three goals: company value, cargo delivered and towns served. Each completed goal pays a cash reward.
+STR_STORY_4                     :{BLACK}During the year there may be economic booms, new industries and special subsidies. Check the league tables to compare companies and towns.

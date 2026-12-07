@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d6b3f"/><stop offset="1" stop-color="#0b2c1a"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f2a630"/>
+    </linearGradient>
+    <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd39b"/><stop offset="1" stop-color="#2e8a52"/>
+    </linearGradient>
+    <clipPath id="r"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect x="8" y="8" width="240" height="240" fill="url(#bg)"/>
+    <circle cx="170" cy="96" r="44" fill="url(#sun)"/>
+    <!-- Andes -->
+    <path d="M-10 176 L70 70 L112 122 L150 80 L266 176 Z" fill="url(#mt)"/>
+    <path d="M70 70 L52 94 L64 90 L74 100 L86 86 Z M150 80 L136 98 L148 95 L158 104 L168 94 Z" fill="#f4fbf6"/>
+    <!-- valle -->
+    <rect x="0" y="170" width="256" height="90" fill="#123d25"/>
+    <!-- vía férrea en perspectiva -->
+    <path d="M58 256 L120 172 L136 172 L198 256 Z" fill="#c99a52"/>
+    <path d="M70 256 L123 172 M186 256 L133 172" stroke="#f5efe2" stroke-width="7" stroke-linecap="round"/>
+    <path d="M96 236 H160 M106 218 H150 M113 203 H143 M118 190 H138 M121 180 H135" stroke="#5a3b1c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="#ffd76a" stroke-width="6"/>
+</svg>

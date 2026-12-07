@@ -1,0 +1,79 @@
+name: Peru Tycoon (Windows)
+
+# Compila Peru Tycoon para Windows 10/11 de 64 bits en cada cambio.
+# Descarga: pestaña "Actions" > última ejecución > "Artifacts".
+# Al crear una etiqueta vX.Y (por ejemplo v1.0) se publica además una Release con el instalador.
+
+on:
+  push:
+    branches: [ main, peru-tycoon ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+
+    steps:
+    - name: Descargar el código
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Preparar vcpkg (librerías)
+      id: vcpkg
+      uses: OpenTTD/actions/setup-vcpkg@v8
+
+    - name: Preparar compilador MSVC
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    - name: Compilar
+      shell: bash
+      run: |
+        mkdir build
+        cd build
+        cmake .. \
+          -GNinja \
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static \
+          -DCMAKE_TOOLCHAIN_FILE="${{ steps.vcpkg.outputs.vcpkg-cmake }}" \
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+          -DOPTION_USE_NSIS=ON
+        cmake --build . --target openttd
+
+    - name: Incluir gráficos libres (OpenGFX)
+      shell: bash
+      run: |
+        cd build/baseset
+        curl -L https://cdn.openttd.org/opengfx-releases/8.0/opengfx-8.0-all.zip -o opengfx.zip
+        unzip -o opengfx.zip
+        rm opengfx.zip
+
+    - name: Empaquetar (zip + instalador)
+      shell: bash
+      run: |
+        cd build
+        cpack
+        rm -f bundles/*.sha256
+        ls -la bundles
+
+    - name: Guardar descargas
+      uses: actions/upload-artifact@v4
+      with:
+        name: peru-tycoon-windows-x64
+        path: build/bundles
+        retention-days: 30
+
+    - name: Publicar versión
+      if: startsWith(github.ref, 'refs/tags/v')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: build/bundles/*
+        body: |
+          Peru Tycoon ${{ github.ref_name }} para Windows 10/11 (64 bits).
+          Basado en OpenTTD (GPL v2). Código fuente: este repositorio.

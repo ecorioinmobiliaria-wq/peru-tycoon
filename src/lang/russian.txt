@@ -543,7 +543,7 @@ STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK}Пере
 
 # Extra tooltips for the scenario editor toolbar
 STR_SCENEDIT_TOOLBAR_SAVE_SCENARIO_LOAD_SCENARIO_TOOLTIP        :{BLACK}Сохранение/загрузка сценария, выход из редактора, выход
-STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}OpenTTD
+STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}Peru Tycoon
 STR_SCENEDIT_TOOLBAR_SCENARIO_EDITOR                            :{YELLOW}Редактор сценариев
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_BACKWARD_TOOLTIP    :{BLACK}Начать игру на 1 год раньше
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_FORWARD_TOOLTIP     :{BLACK}Начать игру на 1 год позже
@@ -1704,7 +1704,7 @@ STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES                        :Транспо�
 STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES_HELPTEXT               :При включении все транспортные средства остаются доступными для покупки в любое время после начала их производства
 
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS                            :Игровое время: {STRING}
-STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Выбор системы отсчёта времени, используемой в игре. После старта сменить её невозможно.{}{}Календарь - это классическая система, изначально использовавшаяся в OpenTTD: год состоит из 12 месяцев, в каждом из которых 28-31 день.{}{}В режиме реального времени расчёты производства и финансовых показателей основаны на интервалах длительностью в 1 минуту, что примерно соответствует 30 дням в режиме календаря. Эти интервалы группируются в 12-минутные циклы, соответствующие 1 году в классическом режиме.{}{}В любом случае, появление новых транспортных средств, зданий и инфраструктуры будет сопровождаться календарём с понятными датами.
+STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Выбор системы отсчёта времени, используемой в игре. После старта сменить её невозможно.{}{}Календарь - это классическая система, изначально использовавшаяся в Peru Tycoon: год состоит из 12 месяцев, в каждом из которых 28-31 день.{}{}В режиме реального времени расчёты производства и финансовых показателей основаны на интервалах длительностью в 1 минуту, что примерно соответствует 30 дням в режиме календаря. Эти интервалы группируются в 12-минутные циклы, соответствующие 1 году в классическом режиме.{}{}В любом случае, появление новых транспортных средств, зданий и инфраструктуры будет сопровождаться календарём с понятными датами.
 ###length 2
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_CALENDAR                   :Календарь
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_WALLCLOCK                  :Реальное время
@@ -2407,8 +2407,8 @@ STR_VIDEO_DRIVER_ERROR_NO_HARDWARE_ACCELERATION                 :не найде
 STR_VIDEO_DRIVER_ERROR_HARDWARE_ACCELERATION_CRASH              :Драйвер видеокарты вызвал критическую ошибку. Аппаратное ускорение отключено.
 
 # Intro window
-STR_INTRO_CAPTION                                               :{WHITE}OpenTTD
-STR_INTRO_VERSION                                               :OpenTTD {REV}
+STR_INTRO_CAPTION                                               :{WHITE}Peru Tycoon
+STR_INTRO_VERSION                                               :Peru Tycoon {REV}
 
 STR_INTRO_NEW_GAME                                              :{BLACK}Новая игра
 STR_INTRO_LOAD_GAME                                             :{BLACK}Загрузить игру
@@ -2439,14 +2439,14 @@ STR_INTRO_TOOLTIP_GAME_OPTIONS                                  :{BLACK}Откр
 STR_INTRO_TOOLTIP_HIGHSCORE                                     :{BLACK}Показать таблицу рекордов
 STR_INTRO_TOOLTIP_HELP                                          :{BLACK}Ссылки на документацию и интернет-ресурсы
 STR_INTRO_TOOLTIP_ONLINE_CONTENT                                :{BLACK}Найти новый и обновлённый контент для загрузки
-STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Выйти из OpenTTD
+STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Выйти из Peru Tycoon
 
 STR_INTRO_BASESET                                               :{BLACK}В выбранном наборе базовой графики отсутству{P 0 е ю ю}т {NUM} спрайт{P "" а ов}. Пожалуйста, обновите набор графики.
 STR_INTRO_TRANSLATION                                           :{BLACK}На этот язык не переведен{P 0 а ы о} {NUM} строк{P а и ""}. Вы можете помочь проекту, зарегистрировавшись как переводчик. Инструкции в файле readme.txt.
 
 # Quit window
 STR_QUIT_CAPTION                                                :{WHITE}Выход
-STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Вы уверены, что хотите выйти из OpenTTD?
+STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Вы уверены, что хотите выйти из Peru Tycoon?
 STR_QUIT_YES                                                    :{BLACK}Да
 STR_QUIT_NO                                                     :{BLACK}Нет
 
@@ -2734,7 +2734,7 @@ STR_NETWORK_ASK_RELAY_YES_ONCE                                  :{BLACK}Да, о
 STR_NETWORK_ASK_RELAY_YES_ALWAYS                                :{BLACK}Да, всегда
 
 STR_NETWORK_ASK_SURVEY_CAPTION                                  :Разрешить автоматический сбор данных?
-STR_NETWORK_ASK_SURVEY_TEXT                                     :Разрешаете ли вы автоматический сбор данных о ваших настройках игры и используемых модулях?{}OpenTTD отправит эти данные при закрытии игры.{}Вы можете в любой момент открыть настройки и изменить своё решение.
+STR_NETWORK_ASK_SURVEY_TEXT                                     :Разрешаете ли вы автоматический сбор данных о ваших настройках игры и используемых модулях?{}Peru Tycoon отправит эти данные при закрытии игры.{}Вы можете в любой момент открыть настройки и изменить своё решение.
 STR_NETWORK_ASK_SURVEY_PREVIEW                                  :Просмотр собранных данных
 STR_NETWORK_ASK_SURVEY_LINK                                     :О сборе данных и приватности
 STR_NETWORK_ASK_SURVEY_NO                                       :Нет
@@ -2863,9 +2863,9 @@ STR_CONTENT_SELECT_UPDATES_CAPTION_TOOLTIP                      :{BLACK}Отме
 STR_CONTENT_UNSELECT_ALL_CAPTION                                :{BLACK}Снять выделение
 STR_CONTENT_UNSELECT_ALL_CAPTION_TOOLTIP                        :{BLACK}Ничего не загружать
 STR_CONTENT_SEARCH_EXTERNAL                                     :{BLACK}Искать на сторонних сайтах
-STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Результаты поиска находятся на сторонних сайтах, не имеющих отношения к OpenTTD
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Вы покидаете OpenTTD!
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}Условия загрузки содержимого со сторонних сайтов могут различаться.{}За инструкциями по установке компонентов OpenTTD вам следует обратиться на соответствующие сайты.{}Вы желаете продолжить?
+STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Результаты поиска находятся на сторонних сайтах, не имеющих отношения к Peru Tycoon
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Вы покидаете Peru Tycoon!
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}Условия загрузки содержимого со сторонних сайтов могут различаться.{}За инструкциями по установке компонентов Peru Tycoon вам следует обратиться на соответствующие сайты.{}Вы желаете продолжить?
 STR_CONTENT_FILTER_TITLE                                        :{BLACK}Фильтр:
 STR_CONTENT_OPEN_URL                                            :{BLACK}Веб-сайт
 STR_CONTENT_OPEN_URL_TOOLTIP                                    :{BLACK}Посетить веб-сайт с информацией об этом модуле
@@ -2891,7 +2891,7 @@ STR_CONTENT_DETAIL_FILESIZE                                     :{SILVER}Раз�
 STR_CONTENT_DETAIL_SELECTED_BECAUSE_OF                          :{SILVER}Выбрано вместе с {WHITE}{STRING}
 STR_CONTENT_DETAIL_DEPENDENCIES                                 :{SILVER}Зависимости: {WHITE}{STRING}
 STR_CONTENT_DETAIL_TAGS                                         :{SILVER}Теги: {WHITE}{STRING}
-STR_CONTENT_NO_ZLIB                                             :OpenTTD скомпилирован без поддержки библиотеки «zlib»...
+STR_CONTENT_NO_ZLIB                                             :Peru Tycoon скомпилирован без поддержки библиотеки «zlib»...
 STR_CONTENT_NO_ZLIB_SUB                                         :загрузка контента невозможна!
 
 # Order of these is important!
@@ -2932,13 +2932,13 @@ STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :невозмо�
 STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :Не удалось распаковать скачанный файл
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}Отсутствует графический пакет
-STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}Для запуска OpenTTD требуется графический пакет. Скачать и установить его?
+STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}Для запуска Peru Tycoon требуется графический пакет. Скачать и установить его?
 STR_MISSING_GRAPHICS_YES_DOWNLOAD                               :{BLACK}Да, скачать
 STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}Нет, выйти
 
 STR_MISSING_GRAPHICS_ERROR_TITLE                                :{WHITE}Не удалось загрузка
 STR_MISSING_GRAPHICS_ERROR                                      :{BLACK}Не удалось скачать графики.{}Пожалуйста, загрузите графики вручную.
-STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Выйти из OpenTTD
+STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Выйти из Peru Tycoon
 
 # Transparency settings window
 STR_TRANSPARENCY_CAPTION                                        :{WHITE}Настройки прозрачности
@@ -3494,7 +3494,7 @@ STR_LAI_OBJECT_DESCRIPTION_COMPANY_HEADQUARTERS                 :Штаб-ква
 STR_LAI_OBJECT_DESCRIPTION_COMPANY_OWNED_LAND                   :Земля в собственности компании
 
 # About OpenTTD window
-STR_ABOUT_OPENTTD                                               :{WHITE}Об OpenTTD
+STR_ABOUT_OPENTTD                                               :{WHITE}Об Peru Tycoon
 STR_ABOUT_ORIGINAL_COPYRIGHT                                    :{BLACK}Оригинальные авторские права {COPYRIGHT} 1995 Chris Sawyer. Все права защищены.
 STR_ABOUT_VERSION                                               :{BLACK}OpenTTD версия {REV}
 STR_ABOUT_COPYRIGHT_OPENTTD                                     :{BLACK}OpenTTD {COPYRIGHT} 2002-{STRING} Команда разработчиков OpenTTD
@@ -3682,7 +3682,7 @@ STR_MAPGEN_HEIGHTMAP_ROTATION                                   :{BLACK}Пово
 STR_MAPGEN_HEIGHTMAP_NAME                                       :{BLACK}Название карты:
 STR_MAPGEN_HEIGHTMAP_NAME_TOOLTIP                               :{BLACK}Имя файла с изображением, используемым для карты высот
 STR_MAPGEN_HEIGHTMAP_SIZE_LABEL                                 :{BLACK}Размер:
-STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}Размеры исходного изображения для карты высот. Для наилучшего результата они должны соответствовать размерам карты OpenTTD: 256, 512, 1024 и{NBSP}т.{NBSP}д.
+STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}Размеры исходного изображения для карты высот. Для наилучшего результата они должны соответствовать размерам карты Peru Tycoon: 256, 512, 1024 и{NBSP}т.{NBSP}д.
 STR_MAPGEN_HEIGHTMAP_SIZE                                       :{ORANGE}{NUM} × {NUM}
 
 STR_MAPGEN_TERRAIN_TYPE_QUERY_CAPT                              :{WHITE}Максимальная высота
@@ -3873,7 +3873,7 @@ STR_NEWGRF_ERROR_INDPROD_CALLBACK                               :Неверна�
 
 # NewGRF related 'general' warnings
 STR_NEWGRF_POPUP_CAUTION_CAPTION                                :{WHITE}Осторожно!
-STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Вы собираетесь внести изменения в запущенную игру. Это может привести к нестабильной работе или к аварийному завершению OpenTTD. В этом случае не надо присылать отчёты об ошибках.{}Вы действительно хотите это сделать?
+STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Вы собираетесь внести изменения в запущенную игру. Это может привести к нестабильной работе или к аварийному завершению Peru Tycoon. В этом случае не надо присылать отчёты об ошибках.{}Вы действительно хотите это сделать?
 
 STR_NEWGRF_DUPLICATE_GRFID                                      :Невозможно добавить файл: дублируются идентификаторы NewGRF
 STR_NEWGRF_COMPATIBLE_LOADED                                    :{ORANGE}Соответствующий файл не найден (загружен совместимый NewGRF)
@@ -3882,7 +3882,7 @@ STR_NEWGRF_TOO_MANY_NEWGRFS                                     :Не удало
 STR_NEWGRF_COMPATIBLE_LOAD_WARNING                              :Вместо отсутствующих файлов загружены совместимые модули NewGRF
 STR_NEWGRF_DISABLED_WARNING                                     :Отсутствующие файлы NewGRF были отключены
 STR_NEWGRF_UNPAUSE_WARNING_TITLE                                :{YELLOW}Отсутствующие файлы NewGRF
-STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}Снятие с паузы может привести к ошибке OpenTTD.{}Вы хотите запустить игру?
+STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}Снятие с паузы может привести к ошибке Peru Tycoon.{}Вы хотите запустить игру?
 
 # NewGRF status
 STR_NEWGRF_LIST_NONE                                            :Нет
@@ -5234,7 +5234,7 @@ STR_TEXTFILE_README_CAPTION                                     :{WHITE}Инст
 STR_TEXTFILE_CHANGELOG_CAPTION                                  :{WHITE}Список изменений к {STRING} {STRING}
 STR_TEXTFILE_LICENCE_CAPTION                                    :{WHITE}Лицензия к {STRING} {STRING}
 STR_TEXTFILE_SURVEY_RESULT_CAPTION                              :{WHITE}Собранные данные
-STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}Документ OpenTTD «{STRING}»
+STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}Документ Peru Tycoon «{STRING}»
 
 
 # Vehicle loading indicators

@@ -386,7 +386,7 @@ STR_GOTO_ORDER_VIEW_TOOLTIP                                     :{BLACK}指令�
 STR_TOOLBAR_TOOLTIP_PAUSE_GAME                                  :{BLACK}ゲームをポーズします
 STR_TOOLBAR_TOOLTIP_FORWARD                                     :{BLACK}ゲーム進行速度を早くします
 STR_TOOLBAR_TOOLTIP_OPTIONS                                     :{BLACK}ゲームオプションと設定
-STR_TOOLBAR_TOOLTIP_SAVE_GAME_ABANDON_GAME                      :{BLACK}ゲームのセーブ、ロード、中断、OpenTTDの終了ができます
+STR_TOOLBAR_TOOLTIP_SAVE_GAME_ABANDON_GAME                      :{BLACK}ゲームのセーブ、ロード、中断、Peru Tycoonの終了ができます
 STR_TOOLBAR_TOOLTIP_DISPLAY_MAP                                 :{BLACK}地図の表示、ビューポートの表示、貨物流通、標識のリストの表示ができます
 STR_TOOLBAR_TOOLTIP_DISPLAY_TOWN_DIRECTORY                      :{BLACK}街の一覧を表示します
 STR_TOOLBAR_TOOLTIP_DISPLAY_SUBSIDIES                           :{BLACK}助成金一覧を表示します
@@ -412,12 +412,12 @@ STR_TOOLBAR_TOOLTIP_BUILD_AIRPORTS                              :{BLACK}空港�
 STR_TOOLBAR_TOOLTIP_LANDSCAPING                                 :{BLACK}地形のツールバーを開きます。整地や植林などを行うことができます。
 STR_TOOLBAR_TOOLTIP_SHOW_SOUND_MUSIC_WINDOW                     :{BLACK}音楽/効果音のウィンドウを表示します
 STR_TOOLBAR_TOOLTIP_SHOW_LAST_MESSAGE_NEWS                      :{BLACK}最新メッセージ/ニュースとメッセージ履歴を表示、メッセージをすべて削除
-STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}地域の情報、スクリーンショット、OpenTTDについて、開発者ツール
+STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}地域の情報、スクリーンショット、Peru Tycoonについて、開発者ツール
 STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK}ツールバーを切り替えます
 
 # Extra tooltips for the scenario editor toolbar
-STR_SCENEDIT_TOOLBAR_SAVE_SCENARIO_LOAD_SCENARIO_TOOLTIP        :{BLACK}シナリオのセーブ、シナリオのロード、シナリオエディタの終了、OpenTTDの終了ができます
-STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}OpenTTD
+STR_SCENEDIT_TOOLBAR_SAVE_SCENARIO_LOAD_SCENARIO_TOOLTIP        :{BLACK}シナリオのセーブ、シナリオのロード、シナリオエディタの終了、Peru Tycoonの終了ができます
+STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}Peru Tycoon
 STR_SCENEDIT_TOOLBAR_SCENARIO_EDITOR                            :{YELLOW}シナリオエディタ
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_BACKWARD_TOOLTIP    :{BLACK}開始年月日を1年戻します
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_FORWARD_TOOLTIP     :{BLACK}開始年月日を1年進めます
@@ -440,7 +440,7 @@ STR_SCENEDIT_FILE_MENU_SAVE_HEIGHTMAP                           :ハイトマッ
 STR_SCENEDIT_FILE_MENU_LOAD_HEIGHTMAP                           :ハイトマップをロード
 STR_SCENEDIT_FILE_MENU_QUIT_EDITOR                              :タイトルに戻る
 STR_SCENEDIT_FILE_MENU_SEPARATOR                                :―――――――――
-STR_SCENEDIT_FILE_MENU_QUIT                                     :OpenTTDを終了
+STR_SCENEDIT_FILE_MENU_QUIT                                     :Peru Tycoonを終了
 
 STR_SCENEDIT_TOWN_MENU_BUILD_TOWN                               :街の生成
 STR_SCENEDIT_TOWN_MENU_PACE_HOUSE                               :建物の配置
@@ -472,7 +472,7 @@ STR_SETTINGS_MENU_TRANSPARENT_SIGNS                             :標識を透過
 STR_FILE_MENU_SAVE_GAME                                         :セーブ
 STR_FILE_MENU_LOAD_GAME                                         :ロード
 STR_FILE_MENU_QUIT_GAME                                         :タイトルに戻る
-STR_FILE_MENU_EXIT                                              :OpenTTDを終了
+STR_FILE_MENU_EXIT                                              :Peru Tycoonを終了
 
 # Map menu
 STR_MAP_MENU_MAP_OF_WORLD                                       :地図
@@ -543,7 +543,7 @@ STR_ABOUT_MENU_TOGGLE_CONSOLE                                   :コンソール
 STR_ABOUT_MENU_AI_DEBUG                                         :AI/ゲームスクリプトのデバッグ
 STR_ABOUT_MENU_SCREENSHOT                                       :スクリーンショット
 STR_ABOUT_MENU_SHOW_FRAMERATE                                   :フレームレートを表示
-STR_ABOUT_MENU_ABOUT_OPENTTD                                    :OpenTTDについて
+STR_ABOUT_MENU_ABOUT_OPENTTD                                    :Peru Tycoonについて
 STR_ABOUT_MENU_SPRITE_ALIGNER                                   :スプライトを整列
 STR_ABOUT_MENU_TOGGLE_BOUNDING_BOXES                            :バウンディングボックスの表示切替
 STR_ABOUT_MENU_TOGGLE_DIRTY_BLOCKS                              :ダーティーブロックの色付け切替
@@ -1071,7 +1071,7 @@ STR_GAME_OPTIONS_LANGUAGE_TOOLTIP                               :ゲームの言
 STR_GAME_OPTIONS_LANGUAGE_PERCENTAGE                            :{STRING} ({NUM}% 完了)
 
 STR_GAME_OPTIONS_FULLSCREEN                                     :フルスクリーン
-STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :OpenTTD をフルスクリーンでプレイするにはチェックします
+STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Peru Tycoon をフルスクリーンでプレイするにはチェックします
 
 STR_GAME_OPTIONS_RESOLUTION                                     :画面解像度
 STR_GAME_OPTIONS_RESOLUTION_TOOLTIP                             :ゲーム画面の解像度を選択します
@@ -1079,7 +1079,7 @@ STR_GAME_OPTIONS_RESOLUTION_OTHER                               :その他
 STR_GAME_OPTIONS_RESOLUTION_ITEM                                :{NUM}x{NUM}
 
 STR_GAME_OPTIONS_VIDEO_ACCELERATION                             :ハードウェアアクセラレーション
-STR_GAME_OPTIONS_VIDEO_ACCELERATION_TOOLTIP                     :ここをチェックしてOpenTTDがハードウェアアクセラレーションを利用するようにします。設定はゲームを再起動した後に適用されます。
+STR_GAME_OPTIONS_VIDEO_ACCELERATION_TOOLTIP                     :ここをチェックしてPeru Tycoonがハードウェアアクセラレーションを利用するようにします。設定はゲームを再起動した後に適用されます。
 STR_GAME_OPTIONS_VIDEO_ACCELERATION_RESTART                     :{WHITE} この設定は再起動後に適用されます。
 
 STR_GAME_OPTIONS_VIDEO_VSYNC                                    :垂直同期
@@ -1106,7 +1106,7 @@ STR_GAME_OPTIONS_GUI_SCALE_MARK                                 :{DECIMAL}x
 
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_FRAME                       :調査データの自動送信
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY                             :調査データを自動的に送信する
-STR_GAME_OPTIONS_PARTICIPATE_SURVEY_TOOLTIP                     :有効にすると、OpenTTDはゲームを終了する際に調査データを送信します
+STR_GAME_OPTIONS_PARTICIPATE_SURVEY_TOOLTIP                     :有効にすると、Peru Tycoonはゲームを終了する際に調査データを送信します
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_LINK                        :調査とプライバシーについて
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_LINK_TOOLTIP                :これをクリックすると、調査データの送信に関する詳細情報が記載されたページをブラウザで開きます
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_PREVIEW                     :調査データをプレビューする
@@ -1553,7 +1553,7 @@ STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES                        :輸送機器の
 STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES_HELPTEXT               :有効にすると、いずれの種類の輸送機器であっても、その開発後であれば永久に購入が可能になります
 
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS                            :時間単位: {STRING}
-STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :ゲーム内で使用する時間単位を選択してください。この設定は後から変更することはできません。「カレンダー」方式は、従来のOpenTTDの標準的な形式です。1年を12ヶ月とし、各月は28〜31日で構成されます。一方、「ウォールクロック」方式では、貨物の生産や財務データは1分単位で計算されます。この1分という時間は、カレンダー方式における30日間に相当します。また、12分間が1期としてまとめられており、これはカレンダー方式における1年に相当します。どちらの方式を選択した場合でも、従来通りのカレンダーは存在し、輸送機器や建物、その他のインフラが登場する時期(導入時期)の管理に使用されます。
+STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :ゲーム内で使用する時間単位を選択してください。この設定は後から変更することはできません。「カレンダー」方式は、従来のPeru Tycoonの標準的な形式です。1年を12ヶ月とし、各月は28〜31日で構成されます。一方、「ウォールクロック」方式では、貨物の生産や財務データは1分単位で計算されます。この1分という時間は、カレンダー方式における30日間に相当します。また、12分間が1期としてまとめられており、これはカレンダー方式における1年に相当します。どちらの方式を選択した場合でも、従来通りのカレンダーは存在し、輸送機器や建物、その他のインフラが登場する時期(導入時期)の管理に使用されます。
 ###length 2
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_CALENDAR                   :カレンダー
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_WALLCLOCK                  :ウォールクロック
@@ -2256,8 +2256,8 @@ STR_VIDEO_DRIVER_ERROR_NO_HARDWARE_ACCELERATION                 :{WHITE}... 対�
 STR_VIDEO_DRIVER_ERROR_HARDWARE_ACCELERATION_CRASH              :{WHITE}... GPUドライバーがゲームをクラッシュさせました。ハードウェアアクセラレーションは無効になりました
 
 # Intro window
-STR_INTRO_CAPTION                                               :{WHITE}OpenTTD
-STR_INTRO_VERSION                                               :OpenTTD {REV}
+STR_INTRO_CAPTION                                               :{WHITE}Peru Tycoon
+STR_INTRO_VERSION                                               :Peru Tycoon {REV}
 
 STR_INTRO_NEW_GAME                                              :{BLACK}新しいゲーム
 STR_INTRO_LOAD_GAME                                             :{BLACK}ロード
@@ -2288,14 +2288,14 @@ STR_INTRO_TOOLTIP_GAME_OPTIONS                                  :{BLACK}ゲー�
 STR_INTRO_TOOLTIP_HIGHSCORE                                     :{BLACK}ハイスコアを表示します
 STR_INTRO_TOOLTIP_HELP                                          :{BLACK}ドキュメントやオンラインリソースにアクセスできます
 STR_INTRO_TOOLTIP_ONLINE_CONTENT                                :{BLACK}公式オンラインコンテンツのデータベースからデータの確認・追加・更新ができます
-STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}OpenTTD を終了します
+STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Peru Tycoon を終了します
 
 STR_INTRO_BASESET                                               :現在選択されているグラフィックのベースセットは {NUM} つのスプライトが欠けています。ベースセットの更新を確認してみてください。
 STR_INTRO_TRANSLATION                                           :{BLACK}この言語セットには{NUM}個の未訳文字列があります。翻訳者としてWeb登録し、OpenTTDをより良くする為にご助力下さい。(詳細はreadme.txtをご覧下さい)
 
 # Quit window
 STR_QUIT_CAPTION                                                :{WHITE}終了
-STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}OpenTTD を終了してもよろしいですか?
+STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Peru Tycoon を終了してもよろしいですか?
 STR_QUIT_YES                                                    :{BLACK}はい
 STR_QUIT_NO                                                     :{BLACK}いいえ
 
@@ -2390,7 +2390,7 @@ STR_FACE_SIMPLE                                                 :{BLACK}簡易
 STR_FACE_SIMPLE_TOOLTIP                                         :{BLACK}顔を簡易式で編集します
 STR_FACE_LOAD                                                   :{BLACK}開く
 STR_FACE_LOAD_TOOLTIP                                           :{BLACK}お気に入りの顔を開きます
-STR_FACE_LOAD_DONE                                              :{WHITE}お気に入りの顔をOpenTTDの設定ファイルから読み込みました
+STR_FACE_LOAD_DONE                                              :{WHITE}お気に入りの顔をPeru Tycoonの設定ファイルから読み込みました
 STR_FACE_FACECODE                                               :{BLACK}顔番号
 STR_FACE_FACECODE_TOOLTIP                                       :{BLACK}この顔番号を表示/変更します
 STR_FACE_FACECODE_CAPTION                                       :{WHITE}顔番号を表示/変更
@@ -2398,7 +2398,7 @@ STR_FACE_FACECODE_SET                                           :{WHITE}顔番�
 STR_FACE_FACECODE_ERR                                           :{WHITE}顔番号を更新できませんでした。数値は0から4,294,967,295の間でなければなりません
 STR_FACE_SAVE                                                   :{BLACK}保存
 STR_FACE_SAVE_TOOLTIP                                           :{BLACK}お気に入りの顔として保存します
-STR_FACE_SAVE_DONE                                              :{WHITE}この顔をお気に入りの顔として、OpenTTDの設定ファイルに保存します
+STR_FACE_SAVE_DONE                                              :{WHITE}この顔をお気に入りの顔として、Peru Tycoonの設定ファイルに保存します
 STR_FACE_SETTING_TOGGLE                                         :{STRING} {ORANGE}{STRING}
 STR_FACE_SETTING_NUMERIC                                        :{STRING} {ORANGE}{NUM} / {NUM}
 STR_FACE_YES                                                    :あり
@@ -2583,7 +2583,7 @@ STR_NETWORK_ASK_RELAY_YES_ONCE                                  :{BLACK}一度�
 STR_NETWORK_ASK_RELAY_YES_ALWAYS                                :{BLACK}はい、二度と聞かないでください
 
 STR_NETWORK_ASK_SURVEY_CAPTION                                  :自動的な調査に協力しますか?
-STR_NETWORK_ASK_SURVEY_TEXT                                     :自動的な調査に協力しますか？{}OpenTTDはゲームを終了する際に調査データを送信します。{}この設定は、「ゲームオプション」からいつでも変更できます。
+STR_NETWORK_ASK_SURVEY_TEXT                                     :自動的な調査に協力しますか？{}Peru Tycoonはゲームを終了する際に調査データを送信します。{}この設定は、「ゲームオプション」からいつでも変更できます。
 STR_NETWORK_ASK_SURVEY_PREVIEW                                  :調査データをプレビューする
 STR_NETWORK_ASK_SURVEY_LINK                                     :調査とプライバシーについて
 STR_NETWORK_ASK_SURVEY_NO                                       :いいえ
@@ -2712,9 +2712,9 @@ STR_CONTENT_SELECT_UPDATES_CAPTION_TOOLTIP                      :{BLACK}既に�
 STR_CONTENT_UNSELECT_ALL_CAPTION                                :{BLACK}選択を解除
 STR_CONTENT_UNSELECT_ALL_CAPTION_TOOLTIP                        :{BLACK}すべてのコンテンツをダウンロードしない
 STR_CONTENT_SEARCH_EXTERNAL                                     :{BLACK}外部サイトで検索
-STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}OpenTTDコンテンツサービスに掲載されていないものを外部サイトを使用して検索できます。
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}OpenTTDから離脱
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}外部サイトではNewGRFの利用要件やファイル状況がサイトにより異なります。{}OpenTTDへのインストール方法は当該の外部サイトを参照してください。{}続けてもよろしいですか?
+STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Peru Tycoonコンテンツサービスに掲載されていないものを外部サイトを使用して検索できます。
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Peru Tycoonから離脱
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}外部サイトではNewGRFの利用要件やファイル状況がサイトにより異なります。{}Peru Tycoonへのインストール方法は当該の外部サイトを参照してください。{}続けてもよろしいですか?
 STR_CONTENT_FILTER_TITLE                                        :{BLACK}タグ/名前のフィルター:
 STR_CONTENT_OPEN_URL                                            :{BLACK}サイトを見る
 STR_CONTENT_OPEN_URL_TOOLTIP                                    :{BLACK}このコンテンツのあるウェブサイトを訪れます
@@ -2740,7 +2740,7 @@ STR_CONTENT_DETAIL_FILESIZE                                     :{SILVER}ファ�
 STR_CONTENT_DETAIL_SELECTED_BECAUSE_OF                          :{SILVER}以下の依存関係によりダウンロードされます: {WHITE}{STRING}
 STR_CONTENT_DETAIL_DEPENDENCIES                                 :{SILVER}依存する他コンテンツ: {WHITE}{STRING}
 STR_CONTENT_DETAIL_TAGS                                         :{SILVER}タグ: {WHITE}{STRING}
-STR_CONTENT_NO_ZLIB                                             :{WHITE}OpenTTDは"zlib"をサポートしていません
+STR_CONTENT_NO_ZLIB                                             :{WHITE}Peru Tycoonは"zlib"をサポートしていません
 STR_CONTENT_NO_ZLIB_SUB                                         :{WHITE}ダウンロードできません!
 
 # Order of these is important!
@@ -2769,13 +2769,13 @@ STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :{WHITE}ダウ�
 STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :{WHITE}ダウンロードしたファイルを展開できませんでした
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}基本グラフィック欠落
-STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}OpenTTDの動作に必要な基本グラフィックが見つかりません。ダウンロードしてインストールしますか?
+STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}Peru Tycoonの動作に必要な基本グラフィックが見つかりません。ダウンロードしてインストールしますか?
 STR_MISSING_GRAPHICS_YES_DOWNLOAD                               :{BLACK}はい、グラフィックをダウンロードします
-STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}いいえ、OpenTTDを終了します
+STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}いいえ、Peru Tycoonを終了します
 
 STR_MISSING_GRAPHICS_ERROR_TITLE                                :{WHITE}ダウンロードに失敗しました
 STR_MISSING_GRAPHICS_ERROR                                      :{BLACK}グラフィックのダウンロードに失敗しました。{}手動でダウンロードしてください。
-STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}OpenTTDを終了
+STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Peru Tycoonを終了
 
 # Transparency settings window
 STR_TRANSPARENCY_CAPTION                                        :{WHITE}透過表示設定
@@ -3319,7 +3319,7 @@ STR_LAI_OBJECT_DESCRIPTION_COMPANY_HEADQUARTERS                 :本社ビル
 STR_LAI_OBJECT_DESCRIPTION_COMPANY_OWNED_LAND                   :社有地
 
 # About OpenTTD window
-STR_ABOUT_OPENTTD                                               :{WHITE}OpenTTDについて
+STR_ABOUT_OPENTTD                                               :{WHITE}Peru Tycoonについて
 STR_ABOUT_ORIGINAL_COPYRIGHT                                    :{BLACK}オリジナル版権{COPYRIGHT} 1995 Chris Sawyer All rights reserved
 STR_ABOUT_VERSION                                               :{BLACK}OpenTTD バージョン {REV}
 STR_ABOUT_COPYRIGHT_OPENTTD                                     :{BLACK}OpenTTD {COPYRIGHT} 2002-{STRING} The OpenTTD team
@@ -3452,7 +3452,7 @@ STR_MAPGEN_QUANTITY_OF_RIVERS                                   :{BLACK}川の�
 STR_MAPGEN_SMOOTHNESS                                           :{BLACK}地形の起伏:
 STR_MAPGEN_VARIETY                                              :{BLACK}地形特徴の分布:
 STR_MAPGEN_GENERATE                                             :{WHITE}作成
-STR_MAPGEN_GENERATE_TOOLTIP                                     :{BLACK}世界を創造してOpenTTDをプレイしよう!
+STR_MAPGEN_GENERATE_TOOLTIP                                     :{BLACK}世界を創造してPeru Tycoonをプレイしよう!
 STR_MAPGEN_NEWGRF_SETTINGS                                      :{BLACK}NewGRF設定
 STR_MAPGEN_NEWGRF_SETTINGS_TOOLTIP                              :{BLACK}NewGRFの設定を表示
 STR_MAPGEN_AI_SETTINGS                                          :{BLACK}AI設定
@@ -3507,7 +3507,7 @@ STR_MAPGEN_HEIGHTMAP_ROTATION                                   :{BLACK}ハイ�
 STR_MAPGEN_HEIGHTMAP_NAME                                       :{BLACK}ハイトマップ名:
 STR_MAPGEN_HEIGHTMAP_NAME_TOOLTIP                               :{BLACK}ハイトマップ画像のファイル名
 STR_MAPGEN_HEIGHTMAP_SIZE_LABEL                                 :{BLACK}サイズ:
-STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}ソースとなるハイトマップ画像のサイズ。最良の結果を得るには、各辺の長さをOpenTTDで利用可能なマップサイズ(256,512,1024など)と一致させる必要があります。
+STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}ソースとなるハイトマップ画像のサイズ。最良の結果を得るには、各辺の長さをPeru Tycoonで利用可能なマップサイズ(256,512,1024など)と一致させる必要があります。
 STR_MAPGEN_HEIGHTMAP_SIZE                                       :{ORANGE}{NUM} × {NUM}
 
 STR_MAPGEN_TERRAIN_TYPE_QUERY_CAPT                              :{WHITE}ターゲットの最高の高さ
@@ -3707,7 +3707,7 @@ STR_NEWGRF_TOO_MANY_NEWGRFS                                     :{WHITE}NewGRF�
 STR_NEWGRF_COMPATIBLE_LOAD_WARNING                              :{WHITE}見つからないファイルの代わりに対応している代替GRFファイルを使用しています
 STR_NEWGRF_DISABLED_WARNING                                     :{WHITE}見つからないGRFファイルは無効になっています
 STR_NEWGRF_UNPAUSE_WARNING_TITLE                                :{YELLOW}GRFファイルが見つかりません
-STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}ポーズを解除した場合、OpenTTDがクラッシュする可能性があります。解除後クラッシュが起こった場合のバグ報告はご遠慮ください。{}ポーズを解除してもよろしいですか?
+STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}ポーズを解除した場合、Peru Tycoonがクラッシュする可能性があります。解除後クラッシュが起こった場合のバグ報告はご遠慮ください。{}ポーズを解除してもよろしいですか?
 
 # NewGRF status
 STR_NEWGRF_LIST_NONE                                            :なし
@@ -5027,7 +5027,7 @@ STR_TEXTFILE_VIEW_LICENCE                                       :{BLACK}ライ�
 STR_TEXTFILE_README_CAPTION                                     :{WHITE}{STRING} {STRING}のReadme
 STR_TEXTFILE_CHANGELOG_CAPTION                                  :{WHITE}{STRING} {STRING}の変更履歴
 STR_TEXTFILE_LICENCE_CAPTION                                    :{WHITE}{STRING} {STRING}のライセンス
-STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}OpenTTD のドキュメント '{STRING}'
+STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}Peru Tycoon のドキュメント '{STRING}'
 
 
 # Vehicle loading indicators

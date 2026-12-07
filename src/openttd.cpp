@@ -146,7 +146,7 @@ static void ShowHelp()
 	str.reserve(8192);
 
 	std::back_insert_iterator<std::string> output_iterator = std::back_inserter(str);
-	fmt::format_to(output_iterator, "OpenTTD {}\n", _openttd_revision);
+	fmt::format_to(output_iterator, "Peru Tycoon {} (basado en OpenTTD)\n", _openttd_revision);
 	str +=
 		"\n"
 		"\n"

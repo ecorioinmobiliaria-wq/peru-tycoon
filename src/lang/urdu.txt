@@ -343,7 +343,7 @@ STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK} ٹول 
 
 # Extra tooltips for the scenario editor toolbar
 STR_SCENEDIT_TOOLBAR_SAVE_SCENARIO_LOAD_SCENARIO_TOOLTIP        :{BLACK} منظر محفوظ کیجئے، منظر کھولیں، منظر دست بردار کیجیئے، منظر چھوڑیئے
-STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}OpenTTD
+STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}Peru Tycoon
 STR_SCENEDIT_TOOLBAR_SCENARIO_EDITOR                            :{YELLOW} منظر نامھ
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_BACKWARD_TOOLTIP    :{BLACK}شروع کرنے کی تاریخ کو ایک سال پیچھے کرو
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_FORWARD_TOOLTIP     :{BLACK}شروع کرنے کی تاریخ کو ایک سال آگے کرو
@@ -1544,7 +1544,7 @@ STR_INTRO_TOOLTIP_TOYLAND_LANDSCAPE                             :{BLACK}منظر
 
 STR_INTRO_TOOLTIP_GAME_OPTIONS                                  :{BLACK}کھیل کے اختیارات دکھائیں
 STR_INTRO_TOOLTIP_ONLINE_CONTENT                                :{BLACK}نئے اور ترمیم شدہ مواد کو ڈاون لوڈ کرنے کے لئے چیک کریں
-STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}'OpenTTD' سے باہر نکلو
+STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}'Peru Tycoon' سے باہر نکلو
 
 STR_INTRO_TRANSLATION                                           :{BLACK}اس ترجمے میں {NUM} لائنین{P "" یں} غیر ترجمہ سدہ ہیں۔ براہ مہربانی ترجمہ کُنندہ بن کر OpenTTD کی مدد کریں۔ تفصیلات کے لئے readme.txt دیکھیں
 
@@ -1619,7 +1619,7 @@ STR_FACE_SIMPLE                                                 :{BLACK}سادہ
 STR_FACE_SIMPLE_TOOLTIP                                         :{BLACK}سادہ چہرہ چنئے
 STR_FACE_LOAD                                                   :{BLACK}لوڈ
 STR_FACE_LOAD_TOOLTIP                                           :{BLACK}پسندیدہ چہرہ لوڈ کریں
-STR_FACE_LOAD_DONE                                              :{WHITE}آپ کا پسندیدہ چہرہ OpenTTD configuration file سے لوڈ ہو گیا ہے
+STR_FACE_LOAD_DONE                                              :{WHITE}آپ کا پسندیدہ چہرہ Peru Tycoon configuration file سے لوڈ ہو گیا ہے
 STR_FACE_FACECODE                                               :{BLACK}کھلاڑی کا چہرہ نمبر
 STR_FACE_FACECODE_TOOLTIP                                       :{BLACK}کمپنی کے مالک کے چہرے کو نمبر لگائیں/دیکھیں
 STR_FACE_FACECODE_CAPTION                                       :{WHITE}مالک کے چہرے کو نمبر لگائیں/دیکھیں
@@ -1627,7 +1627,7 @@ STR_FACE_FACECODE_SET                                           :{WHITE}نیا �
 STR_FACE_FACECODE_ERR                                           :{WHITE}نمبر نہیں لگایا جا سکا۔ نمبر 0 سے 4,294,967,295 کے درمیان ہونا چاہئیے
 STR_FACE_SAVE                                                   :{BLACK}بچائیں
 STR_FACE_SAVE_TOOLTIP                                           :{BLACK}پسندیدہ چہرہ بچائیں
-STR_FACE_SAVE_DONE                                              :{WHITE}یہ چہرہ آپ کے پسندیدہ چہرے کے طور پر OpenTTD configuration file میں محفوظ کر لیا جائے گا
+STR_FACE_SAVE_DONE                                              :{WHITE}یہ چہرہ آپ کے پسندیدہ چہرے کے طور پر Peru Tycoon configuration file میں محفوظ کر لیا جائے گا
 STR_FACE_YES                                                    :ہاں
 STR_FACE_NO                                                     :نہیں
 STR_FACE_HAIR                                                   :بال:
@@ -1870,7 +1870,7 @@ STR_CONTENT_DETAIL_FILESIZE                                     :{SILVER}ڈاو�
 STR_CONTENT_DETAIL_SELECTED_BECAUSE_OF                          :{WHITE}{STRING}{SILVER} کی وجہ سے منتخب کیا گیا
 STR_CONTENT_DETAIL_DEPENDENCIES                                 :{SILVER}انحصارات: {WHITE}{STRING}
 STR_CONTENT_DETAIL_TAGS                                         :{SILVER}ٹیگز: {WHITE}{STRING}
-STR_CONTENT_NO_ZLIB                                             :{WHITE}OpenTTD "zlib" کی مدد کے بغیر بنائی گئی ہے ۔ ۔ ۔
+STR_CONTENT_NO_ZLIB                                             :{WHITE}Peru Tycoon "zlib" کی مدد کے بغیر بنائی گئی ہے ۔ ۔ ۔
 STR_CONTENT_NO_ZLIB_SUB                                         :{WHITE}۔ ۔ ۔ مواد ڈاون لوڈ کرنا ممکن نہیں!
 
 # Order of these is important!
@@ -1899,9 +1899,9 @@ STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :{WHITE} ۔ ۔ �
 STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :{WHITE}ڈاون لوڈ شدہ فائل decompress نہیں ہوسکی
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}گرافکس غایب ہیں
-STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}OpenTTD کو چلنے کے لئے ضروری گرافکس نہیں ملے۔ کیا آپ ڈاون لوڈ کر کے انسٹال کرنا چاہتے ہیں؟
+STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}Peru Tycoon کو چلنے کے لئے ضروری گرافکس نہیں ملے۔ کیا آپ ڈاون لوڈ کر کے انسٹال کرنا چاہتے ہیں؟
 STR_MISSING_GRAPHICS_YES_DOWNLOAD                               :{BLACK}ہاں، گرافکس ڈاون لوڈ کریں
-STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}نہیں، OpenTTD سے باہر نکلو
+STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}نہیں، Peru Tycoon سے باہر نکلو
 
 
 # Transparency settings window

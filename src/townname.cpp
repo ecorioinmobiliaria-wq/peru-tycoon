@@ -932,6 +932,33 @@ static void MakeCatalanTownName(StringBuilder &builder, uint32_t seed)
 
 
 /**
+ * Generates Peruvian town name from given seed (Peru Tycoon).
+ * Mixes real Peruvian towns, saint names and Quechua-style compounds.
+ * @param builder string builder
+ * @param seed town name seed
+ */
+static void MakePeruvianTownName(StringBuilder &builder, uint32_t seed)
+{
+	uint kind = SeedModChance(0, 20, seed);
+	if (kind < 11) { // real towns
+		builder += _name_peruvian_real[SeedModChance(5, std::size(_name_peruvian_real), seed)];
+		return;
+	}
+	if (kind < 14) { // San Juan, Santa Rosa...
+		size_t i = SeedModChance(5, std::size(_name_peruvian_saint), seed);
+		builder += (i >= 18) ? "Santa " : "San ";
+		builder += _name_peruvian_saint[i];
+		return;
+	}
+	/* Quechua-style compound with optional prefix: "Puerto Rumipampa", "Huancacocha"... */
+	if (SeedModChance(5, 5, seed) < 2) {
+		builder += _name_peruvian_pref[2 + SeedModChance(9, std::size(_name_peruvian_pref) - 2, seed)];
+	}
+	builder += _name_peruvian_root[SeedModChance(13, std::size(_name_peruvian_root), seed)];
+	builder += _name_peruvian_suff[SeedModChance(19, std::size(_name_peruvian_suff), seed)];
+}
+
+/**
  * Type for all town name generator functions.
  * @param builder The builder to write the name to.
  * @param seed The seed of the town name.
@@ -961,6 +988,7 @@ static TownNameGenerator *const _town_name_generators[] = {
 	MakeTurkishTownName,
 	MakeItalianTownName,
 	MakeCatalanTownName,
+	MakePeruvianTownName,
 };
 
 

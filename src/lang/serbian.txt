@@ -593,12 +593,12 @@ STR_TOOLBAR_TOOLTIP_BUILD_AIRPORTS                              :{BLACK}Izgradnj
 STR_TOOLBAR_TOOLTIP_LANDSCAPING                                 :{BLACK}Otvaranjem trake za oblikovanje terena moguće je posaditi drveće, menjati reljef, itd.
 STR_TOOLBAR_TOOLTIP_SHOW_SOUND_MUSIC_WINDOW                     :{BLACK}Prikaži prozor za zvuk i muziku
 STR_TOOLBAR_TOOLTIP_SHOW_LAST_MESSAGE_NEWS                      :{BLACK}Prikaži poslednju poruku/izveštaj, prikaži opcije poruka
-STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}Podaci o zemljištu, konzola, korekcija skripti, slika sa ekrana, o OpenTTD-u
+STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}Podaci o zemljištu, konzola, korekcija skripti, slika sa ekrana, o Peru Tycoon-u
 STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK}Zamenjuje trake sa alatima
 
 # Extra tooltips for the scenario editor toolbar
 STR_SCENEDIT_TOOLBAR_SAVE_SCENARIO_LOAD_SCENARIO_TOOLTIP        :{BLACK}Čuvanje scenarija, učitavanje scenarija, napuštanje editora, izlaz
-STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}OpenTTD
+STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}Peru Tycoon
 STR_SCENEDIT_TOOLBAR_SCENARIO_EDITOR                            :{YELLOW}Uređivač scenarija
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_BACKWARD_TOOLTIP    :{BLACK}Pomeranje datuma početka za jednu godinu unazad
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_FORWARD_TOOLTIP     :{BLACK}Pomeranje datuma početka za jednu godinu unapred
@@ -713,7 +713,7 @@ STR_ABOUT_MENU_TOGGLE_CONSOLE                                   :Uključi/isklju
 STR_ABOUT_MENU_AI_DEBUG                                         :Korekcija VI / skripte igre
 STR_ABOUT_MENU_SCREENSHOT                                       :Sačuvaj sliku
 STR_ABOUT_MENU_SHOW_FRAMERATE                                   :Prikaži brzinu smenjivaja slika
-STR_ABOUT_MENU_ABOUT_OPENTTD                                    :O OpenTTD-u
+STR_ABOUT_MENU_ABOUT_OPENTTD                                    :O Peru Tycoon-u
 STR_ABOUT_MENU_SPRITE_ALIGNER                                   :Poravnavanje sprajta
 STR_ABOUT_MENU_TOGGLE_BOUNDING_BOXES                            :Uključi/isključi granične linije
 STR_ABOUT_MENU_TOGGLE_DIRTY_BLOCKS                              :Uključi/Isključi bojenje nesređenih blokova
@@ -1212,7 +1212,7 @@ STR_GAME_OPTIONS_LANGUAGE_TOOLTIP                               :Odaberi jezik z
 STR_GAME_OPTIONS_LANGUAGE_PERCENTAGE                            :{STRING} ({NUM}% završeno)
 
 STR_GAME_OPTIONS_FULLSCREEN                                     :Ceo ekran
-STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Označi ovde za igranje OpenTTD preko celog ekrana
+STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Označi ovde za igranje Peru Tycoon preko celog ekrana
 
 STR_GAME_OPTIONS_RESOLUTION                                     :Veličina ekrana
 STR_GAME_OPTIONS_RESOLUTION_TOOLTIP                             :Odaberi željenu veličinu ekrana
@@ -1220,7 +1220,7 @@ STR_GAME_OPTIONS_RESOLUTION_OTHER                               :drugo
 STR_GAME_OPTIONS_RESOLUTION_ITEM                                :{NUM}x{NUM}
 
 STR_GAME_OPTIONS_VIDEO_ACCELERATION                             :Hardversko ubrzanje
-STR_GAME_OPTIONS_VIDEO_ACCELERATION_TOOLTIP                     :Označi ovde da OpenTTD pokuša da koristi hardversko ubrzanje. Promena ovog podešavanja će imati efekta tek nakon ponvnog pokretanja igre
+STR_GAME_OPTIONS_VIDEO_ACCELERATION_TOOLTIP                     :Označi ovde da Peru Tycoon pokuša da koristi hardversko ubrzanje. Promena ovog podešavanja će imati efekta tek nakon ponvnog pokretanja igre
 STR_GAME_OPTIONS_VIDEO_ACCELERATION_RESTART                     :{WHITE}Podešavanje će imati efekta tek nakon ponovnog pokretanja igre
 
 STR_GAME_OPTIONS_VIDEO_VSYNC                                    :VSync
@@ -1245,7 +1245,7 @@ STR_GAME_OPTIONS_GUI_FONT_AA_TOOLTIP                            :Označi ovde za
 
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_FRAME                       :Automatizovana anketa
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY                             :Učestvuj u automatizovanoj anketi
-STR_GAME_OPTIONS_PARTICIPATE_SURVEY_TOOLTIP                     :Kada je uključeno, OpenTTD će poslati rezultate ankete prilikom napuštanja igre
+STR_GAME_OPTIONS_PARTICIPATE_SURVEY_TOOLTIP                     :Kada je uključeno, Peru Tycoon će poslati rezultate ankete prilikom napuštanja igre
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_LINK                        :O anketi i privatnosti
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_LINK_TOOLTIP                :Ovo otvara pretraživač sa više informacija o automatizovanim anketama
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_PREVIEW                     :Pregledaj rezultate anketa
@@ -1661,7 +1661,7 @@ STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES                        :Vozila nikad ne
 STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES_HELPTEXT               :Ako je omogućeno, svi modeli vozila ostaju zauvek dostupni (posle njihovog predstavljanja)
 
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS                            :Merenje vremena: {STRING}
-STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Odabir jedinica za merenje vremena igre. Ovo podešavanje ne može biti promenjeno tokom igre.{}{}Kalendarsko praćenje je tradicionalno merenje u OpenTTD-u, gde se godina sastoji od 12 meseci, koji imaju između 28 i 31 dan.{}{}Kod vremena određenog zidnim satom, proračun proizvodnje dobara i finansija se zasniva na uvećanjima od jednog minuta, što odgovara trajanju jednog meseca od 30 dana u kalendarskom modu. Ovi meseci se grupišu u periode od 12 minuta, što odgovara godini u kalendarskom modu.{}{}U oba moda postoji klasičan kalendar, koji se koristi za datume dostupnosti vozila, kuća i ostale infrastrukture.
+STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Odabir jedinica za merenje vremena igre. Ovo podešavanje ne može biti promenjeno tokom igre.{}{}Kalendarsko praćenje je tradicionalno merenje u Peru Tycoon-u, gde se godina sastoji od 12 meseci, koji imaju između 28 i 31 dan.{}{}Kod vremena određenog zidnim satom, proračun proizvodnje dobara i finansija se zasniva na uvećanjima od jednog minuta, što odgovara trajanju jednog meseca od 30 dana u kalendarskom modu. Ovi meseci se grupišu u periode od 12 minuta, što odgovara godini u kalendarskom modu.{}{}U oba moda postoji klasičan kalendar, koji se koristi za datume dostupnosti vozila, kuća i ostale infrastrukture.
 ###length 2
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_CALENDAR                   :Kalendar
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_WALLCLOCK                  :Zidni sat
@@ -2323,8 +2323,8 @@ STR_VIDEO_DRIVER_ERROR_NO_HARDWARE_ACCELERATION                 :{WHITE}... komp
 STR_VIDEO_DRIVER_ERROR_HARDWARE_ACCELERATION_CRASH              :{WHITE}... GPU drajver je oborio igru. Hardversko ubrzanje je onemogućeno
 
 # Intro window
-STR_INTRO_CAPTION                                               :{WHITE}OpenTTD
-STR_INTRO_VERSION                                               :OpenTTD {REV}
+STR_INTRO_CAPTION                                               :{WHITE}Peru Tycoon
+STR_INTRO_VERSION                                               :Peru Tycoon {REV}
 
 STR_INTRO_NEW_GAME                                              :{BLACK}Nova igra
 STR_INTRO_LOAD_GAME                                             :{BLACK}Učitavanje igre
@@ -2355,14 +2355,14 @@ STR_INTRO_TOOLTIP_GAME_OPTIONS                                  :{BLACK}Prikaži
 STR_INTRO_TOOLTIP_HIGHSCORE                                     :{BLACK}Prikaži tabelu najboljih rezultata
 STR_INTRO_TOOLTIP_HELP                                          :{BLACK}Pristupi dokumentaciji i resursima na internetu
 STR_INTRO_TOOLTIP_ONLINE_CONTENT                                :{BLACK}Pregled novih i ažuriranih dodatka za preuzimanje
-STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Napušta 'OpenTTD'
+STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Napušta 'Peru Tycoon'
 
 STR_INTRO_BASESET                                               :{BLACK}Trenutno odabranom skupu osnovne grafike nedostaje {NUM} sprajt{P "" "ova" "ova"}. Proveri da li postoje izmene za ovaj skup.
 STR_INTRO_TRANSLATION                                           :{BLACK}Ovom prevodu nedostaje {NUM} nisk{P a e i}. Pomozi da OpenTTD bude bolji - prijavi se kao prevodilac. Za detalje pogledaj readme.txt.
 
 # Quit window
 STR_QUIT_CAPTION                                                :{WHITE}Izlaz
-STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Da li ste zaista želiš da napustiš OpenTTD?
+STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Da li ste zaista želiš da napustiš Peru Tycoon?
 STR_QUIT_YES                                                    :{BLACK}Da
 STR_QUIT_NO                                                     :{BLACK}Ne
 
@@ -2454,7 +2454,7 @@ STR_FACE_SIMPLE                                                 :{BLACK}Jednosta
 STR_FACE_SIMPLE_TOOLTIP                                         :{BLACK}Jednostavan odabir lica
 STR_FACE_LOAD                                                   :{BLACK}Učitaj
 STR_FACE_LOAD_TOOLTIP                                           :{BLACK}Učitavanje omiljenog lica
-STR_FACE_LOAD_DONE                                              :{WHITE}Tvoje omiljeno lice je učitano iz OpenTTD datoteke podešavanja
+STR_FACE_LOAD_DONE                                              :{WHITE}Tvoje omiljeno lice je učitano iz Peru Tycoon datoteke podešavanja
 STR_FACE_FACECODE                                               :{BLACK}Redni broj lica
 STR_FACE_FACECODE_TOOLTIP                                       :{BLACK}Pregled i/ili postavljanje rednog broja lica vlasnika preduzeća
 STR_FACE_FACECODE_CAPTION                                       :{WHITE}Pregled i/ili postavljanje rednog broja lica vlasnika
@@ -2462,7 +2462,7 @@ STR_FACE_FACECODE_SET                                           :{WHITE}Novi red
 STR_FACE_FACECODE_ERR                                           :{WHITE}Redni broj lica se ne može postaviti - vrednost mora biti broj između 0 i 4,294,967,295!
 STR_FACE_SAVE                                                   :{BLACK}Sačuvaj
 STR_FACE_SAVE_TOOLTIP                                           :{BLACK}Čuvanje omiljenog lica
-STR_FACE_SAVE_DONE                                              :{WHITE}Ovo lice će biti sačuvano kao omiljeno u OpenTTD datoteci podešavanja
+STR_FACE_SAVE_DONE                                              :{WHITE}Ovo lice će biti sačuvano kao omiljeno u Peru Tycoon datoteci podešavanja
 STR_FACE_YES                                                    :Da
 STR_FACE_NO                                                     :Ne
 STR_FACE_HAIR                                                   :Kosa:
@@ -2640,7 +2640,7 @@ STR_NETWORK_ASK_RELAY_YES_ONCE                                  :{BLACK}Da, jedn
 STR_NETWORK_ASK_RELAY_YES_ALWAYS                                :{BLACK}Da, ne pitaj ponovo
 
 STR_NETWORK_ASK_SURVEY_CAPTION                                  :Učestvuj u automatizovanoj anketi?
-STR_NETWORK_ASK_SURVEY_TEXT                                     :Da li želiš da učestvuješ u automatizovana anketi?{}OpenTTD će slati anketu kada izlaziš iz igre.{}Možeš promentiti ovo podešavanje u bilo kom trenutku pod "Opcijama igre".
+STR_NETWORK_ASK_SURVEY_TEXT                                     :Da li želiš da učestvuješ u automatizovana anketi?{}Peru Tycoon će slati anketu kada izlaziš iz igre.{}Možeš promentiti ovo podešavanje u bilo kom trenutku pod "Opcijama igre".
 STR_NETWORK_ASK_SURVEY_PREVIEW                                  :Pregledaj rezultate ankete
 STR_NETWORK_ASK_SURVEY_LINK                                     :O anketi i privatnosti
 STR_NETWORK_ASK_SURVEY_NO                                       :Ne
@@ -2767,9 +2767,9 @@ STR_CONTENT_SELECT_UPDATES_CAPTION_TOOLTIP                      :{BLACK}Obeleža
 STR_CONTENT_UNSELECT_ALL_CAPTION                                :{BLACK}Poništi odabir
 STR_CONTENT_UNSELECT_ALL_CAPTION_TOOLTIP                        :{BLACK}Otkaži preuzimanje svih dodataka
 STR_CONTENT_SEARCH_EXTERNAL                                     :{BLACK}Pretraži spoljne sajtove
-STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Traženi sadržaj nije dostupan u OpenTTD servisu za sadržaje za web stranice koje nisu pridružene u OpenTTD
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Napuštaš OpenTTD!
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}Odredbe i uslovi za preuzimanje sadržaja sa spoljnih sajtova varira.{}Moraćeš da pogledaš spoljašnje sajtove za uputstva u vezi instalacije sadržaja u OpenTTD.{}Želiš li da nastaviš?
+STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Traženi sadržaj nije dostupan u Peru Tycoon servisu za sadržaje za web stranice koje nisu pridružene u Peru Tycoon
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Napuštaš Peru Tycoon!
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}Odredbe i uslovi za preuzimanje sadržaja sa spoljnih sajtova varira.{}Moraćeš da pogledaš spoljašnje sajtove za uputstva u vezi instalacije sadržaja u Peru Tycoon.{}Želiš li da nastaviš?
 STR_CONTENT_FILTER_TITLE                                        :{BLACK}Filter po oznaci/nazivu:
 STR_CONTENT_OPEN_URL                                            :{BLACK}Poseti sajt
 STR_CONTENT_OPEN_URL_TOOLTIP                                    :{BLACK}Ovaj sadržaj nalazi se na sajtu
@@ -2795,7 +2795,7 @@ STR_CONTENT_DETAIL_FILESIZE                                     :{SILVER}Veliči
 STR_CONTENT_DETAIL_SELECTED_BECAUSE_OF                          :{SILVER}Označeno zbog: {WHITE}{STRING}
 STR_CONTENT_DETAIL_DEPENDENCIES                                 :{SILVER}Zavisnosti: {WHITE}{STRING}
 STR_CONTENT_DETAIL_TAGS                                         :{SILVER}Oznake: {WHITE}{STRING}
-STR_CONTENT_NO_ZLIB                                             :{WHITE}OpenTTD je kompajliran bez podrške za "zlib"...
+STR_CONTENT_NO_ZLIB                                             :{WHITE}Peru Tycoon je kompajliran bez podrške za "zlib"...
 STR_CONTENT_NO_ZLIB_SUB                                         :{WHITE}... preuzimanje dodataka nije moguće!
 
 # Order of these is important!
@@ -2824,13 +2824,13 @@ STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :{WHITE}... dato
 STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :{WHITE}Preuzeta datoteka se ne može otpakovati
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}Nedostajuće grafike
-STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}OpenTTD zahteva grafike kako bi radio ali nijedne nisu nađene. Da li dozvoljavate da OpenTTD preuzme i instalira te neophodne grafike?
+STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}Peru Tycoon zahteva grafike kako bi radio ali nijedne nisu nađene. Da li dozvoljavate da Peru Tycoon preuzme i instalira te neophodne grafike?
 STR_MISSING_GRAPHICS_YES_DOWNLOAD                               :{BLACK}Da, preuzmi grafike
-STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}Ne, napusti OpenTTD
+STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}Ne, napusti Peru Tycoon
 
 STR_MISSING_GRAPHICS_ERROR_TITLE                                :{WHITE}Neuspešno preuzimanje
 STR_MISSING_GRAPHICS_ERROR                                      :{BLACK}Preuzimanje grafike nije uspelo.{}Pokušaj da grafiku preuzmeš ručno.
-STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Napusti OpenTTD
+STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Napusti Peru Tycoon
 
 # Transparency settings window
 STR_TRANSPARENCY_CAPTION                                        :{WHITE}Podešavanja Prozirnosti
@@ -3307,7 +3307,7 @@ STR_LAI_OBJECT_DESCRIPTION_COMPANY_HEADQUARTERS                 :Upravna zgrada 
 STR_LAI_OBJECT_DESCRIPTION_COMPANY_OWNED_LAND                   :Zemljište u posedu preduzeća
 
 # About OpenTTD window
-STR_ABOUT_OPENTTD                                               :{WHITE}O OpenTTD-u
+STR_ABOUT_OPENTTD                                               :{WHITE}O Peru Tycoon-u
 STR_ABOUT_ORIGINAL_COPYRIGHT                                    :{BLACK}Originalni kopirajt {COPYRIGHT} 1995 Chris Sawyer, Sva prava zadržana
 STR_ABOUT_VERSION                                               :{BLACK}OpenTTD verzija {REV}
 STR_ABOUT_COPYRIGHT_OPENTTD                                     :{BLACK}OpenTTD {COPYRIGHT} 2002-{STRING} OpenTTD tim
@@ -3429,7 +3429,7 @@ STR_MAPGEN_QUANTITY_OF_RIVERS                                   :{BLACK}Broj rek
 STR_MAPGEN_SMOOTHNESS                                           :{BLACK}Postepenost:
 STR_MAPGEN_VARIETY                                              :{BLACK}Raznolikost:
 STR_MAPGEN_GENERATE                                             :{WHITE}Napravi
-STR_MAPGEN_GENERATE_TOOLTIP                                     :{BLACK}Kreiraj svet i igraj OpenTTD!
+STR_MAPGEN_GENERATE_TOOLTIP                                     :{BLACK}Kreiraj svet i igraj Peru Tycoon!
 STR_MAPGEN_NEWGRF_SETTINGS                                      :{BLACK}Podešavanja NewGRF
 STR_MAPGEN_NEWGRF_SETTINGS_TOOLTIP                              :{BLACK}Prikazuje podešavanja NewGRF
 STR_MAPGEN_AI_SETTINGS                                          :{BLACK}Podešavanja VI
@@ -3480,7 +3480,7 @@ STR_MAPGEN_HEIGHTMAP_ROTATION                                   :{BLACK}Orijenta
 STR_MAPGEN_HEIGHTMAP_NAME                                       :{BLACK}Naziv visinske mape:
 STR_MAPGEN_HEIGHTMAP_NAME_TOOLTIP                               :{BLACK}Naziv slike za visinsku mapu
 STR_MAPGEN_HEIGHTMAP_SIZE_LABEL                                 :{BLACK}Veličina:
-STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}Veličina izvorne slike za visinsku mapu. Za najbolje rezultate, svaka ivica treba da odgovara dužini ivice mape dostupne u OpenTTD, kao što je 256, 512, 1024, itd.
+STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}Veličina izvorne slike za visinsku mapu. Za najbolje rezultate, svaka ivica treba da odgovara dužini ivice mape dostupne u Peru Tycoon, kao što je 256, 512, 1024, itd.
 STR_MAPGEN_HEIGHTMAP_SIZE                                       :{ORANGE}{NUM} x {NUM}
 
 STR_MAPGEN_TERRAIN_TYPE_QUERY_CAPT                              :{WHITE}Ciljna visina vrha
@@ -3657,7 +3657,7 @@ STR_NEWGRF_ERROR_INDPROD_CALLBACK                               :Neipravan povra
 
 # NewGRF related 'general' warnings
 STR_NEWGRF_POPUP_CAUTION_CAPTION                                :{WHITE}Oprez!
-STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Upravo vršiš izmene na tekućoj igri. To može prekinuti OpenTTD ili narušiti stanje igre. Ove probleme nije potrebno prijaviti kao greške u igri.{}Da li zaista želiš da nastaviš?
+STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Upravo vršiš izmene na tekućoj igri. To može prekinuti Peru Tycoon ili narušiti stanje igre. Ove probleme nije potrebno prijaviti kao greške u igri.{}Da li zaista želiš da nastaviš?
 
 STR_NEWGRF_DUPLICATE_GRFID                                      :{WHITE}Nemoguće dodati: duplicirani GRF ID
 STR_NEWGRF_COMPATIBLE_LOADED                                    :{ORANGE}Odabrana datoteka nije nađena (kompatibilan GRF učitan)
@@ -3666,7 +3666,7 @@ STR_NEWGRF_TOO_MANY_NEWGRFS                                     :{WHITE}Ne mogu 
 STR_NEWGRF_COMPATIBLE_LOAD_WARNING                              :{WHITE}Kompatibilni GRF(ovi) učitani umesto nepronađenih datoteka
 STR_NEWGRF_DISABLED_WARNING                                     :{WHITE}Nepronađene GRF datoteke su isključene
 STR_NEWGRF_UNPAUSE_WARNING_TITLE                                :{YELLOW}Nepronađene GRF datoteke
-STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}Nastavljanje igre može da poremeti rad OpenTTD. Nemoj čuvati izveštaj o ovom mogućem prekidu igre.{}Da li zaista želiš da nastaviš?
+STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}Nastavljanje igre može da poremeti rad Peru Tycoon. Nemoj čuvati izveštaj o ovom mogućem prekidu igre.{}Da li zaista želiš da nastaviš?
 
 # NewGRF status
 STR_NEWGRF_LIST_NONE                                            :Nema
@@ -4948,7 +4948,7 @@ STR_TEXTFILE_README_CAPTION                                     :{WHITE}{STRING}
 STR_TEXTFILE_CHANGELOG_CAPTION                                  :{WHITE}{STRING} promena od {STRING}
 STR_TEXTFILE_LICENCE_CAPTION                                    :{WHITE}{STRING} licenca od {STRING}
 STR_TEXTFILE_SURVEY_RESULT_CAPTION                              :{WHITE}Pretpregled rezultata ankete
-STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}OpenTTD dokument '{STRING}'
+STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}Peru Tycoon dokument '{STRING}'
 
 
 # Vehicle loading indicators

@@ -2261,6 +2261,7 @@ void InitializeLanguagePacks()
 	const LanguageMetadata *chosen_language   = nullptr; ///< Matching the language in the configuration file or the current locale
 	const LanguageMetadata *language_fallback = nullptr; ///< Using pt_PT for pt_BR locale when pt_BR is not available
 	const LanguageMetadata *en_GB_fallback    = _languages.data(); ///< Fallback when no locale-matching language has been found
+	const LanguageMetadata *es_MX_fallback    = nullptr; ///< Peru Tycoon: preferred fallback (Latin American Spanish)
 
 	/* Find a proper language. */
 	for (const LanguageMetadata &lng : _languages) {
@@ -2274,19 +2275,28 @@ void InitializeLanguagePacks()
 
 		std::string_view iso_code = lng.isocode;
 		if (iso_code == "en_GB") en_GB_fallback = &lng;
+		/* Peru Tycoon: Latin American Spanish is the default language. */
+		if (iso_code == "es_MX") es_MX_fallback = &lng;
 
 		/* Only auto-pick finished translations */
 		if (!lng.IsReasonablyFinished()) continue;
 
 		if (iso_code.starts_with(lang.substr(0, 5))) chosen_language = &lng;
-		if (iso_code.starts_with(lang.substr(0, 2))) language_fallback = &lng;
+		if (iso_code.starts_with(lang.substr(0, 2)) && (language_fallback == nullptr || iso_code != "es_ES")) language_fallback = &lng;
 	}
 
 	/* We haven't found the language in the config nor the one in the locale.
 	 * Now we set it to one of the fallback languages */
 	if (chosen_language == nullptr) {
-		chosen_language = (language_fallback != nullptr) ? language_fallback : en_GB_fallback;
+		if (language_fallback != nullptr) {
+			chosen_language = language_fallback;
+		} else {
+			chosen_language = (es_MX_fallback != nullptr) ? es_MX_fallback : en_GB_fallback;
+		}
 	}
+
+	/* Peru Tycoon: unless the player picked a language in the settings, start in Latin American Spanish. */
+	if (_config_language_file.empty() && es_MX_fallback != nullptr) chosen_language = es_MX_fallback;
 
 	if (!ReadLanguagePack(chosen_language)) UserError("Can't read language pack '{}'", FS2OTTD(chosen_language->file.native()));
 }

@@ -410,12 +410,12 @@ STR_TOOLBAR_TOOLTIP_BUILD_AIRPORTS                              :{BLACK}Costruzi
 STR_TOOLBAR_TOOLTIP_LANDSCAPING                                 :{BLACK}Apre la barra di modellazione per alzare/abbassare il terreno, piantare alberi o piazzare segnali
 STR_TOOLBAR_TOOLTIP_SHOW_SOUND_MUSIC_WINDOW                     :{BLACK}Apre la finestra suoni/musica
 STR_TOOLBAR_TOOLTIP_SHOW_LAST_MESSAGE_NEWS                      :{BLACK}Apre l'ultimo messaggio/notizia, la cronologia dei messaggi o cancella tutti i messaggi
-STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}Apre una finestra con informazioni sull'area del terreno, screenshot, su OpenTTD e sugli strumenti per gli sviluppatori
+STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}Apre una finestra con informazioni sull'area del terreno, screenshot, su Peru Tycoon e sugli strumenti per gli sviluppatori
 STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK}Alterna barre degli strumenti
 
 # Extra tooltips for the scenario editor toolbar
 STR_SCENEDIT_TOOLBAR_SAVE_SCENARIO_LOAD_SCENARIO_TOOLTIP        :{BLACK}Salva scenario, carica scenario, abbandona l'editor di scenari, esci
-STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}OpenTTD
+STR_SCENEDIT_TOOLBAR_OPENTTD                                    :{YELLOW}Peru Tycoon
 STR_SCENEDIT_TOOLBAR_SCENARIO_EDITOR                            :{YELLOW}Editor di scenari
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_BACKWARD_TOOLTIP    :{BLACK}Sposta la data d'inizio indietro di 1 anno
 STR_SCENEDIT_TOOLBAR_MOVE_THE_STARTING_DATE_FORWARD_TOOLTIP     :{BLACK}Sposta la data d'inizio avanti di 1 anno
@@ -536,7 +536,7 @@ STR_ABOUT_MENU_TOGGLE_CONSOLE                                   :Apri/chiudi con
 STR_ABOUT_MENU_AI_DEBUG                                         :Debug IA/Script
 STR_ABOUT_MENU_SCREENSHOT                                       :Screenshot
 STR_ABOUT_MENU_SHOW_FRAMERATE                                   :Mostra frame rate
-STR_ABOUT_MENU_ABOUT_OPENTTD                                    :Informazioni su 'OpenTTD'
+STR_ABOUT_MENU_ABOUT_OPENTTD                                    :Informazioni su 'Peru Tycoon'
 STR_ABOUT_MENU_SPRITE_ALIGNER                                   :Strumento allineamento sprite
 STR_ABOUT_MENU_TOGGLE_BOUNDING_BOXES                            :Attiva/disattiva bounding box
 STR_ABOUT_MENU_TOGGLE_DIRTY_BLOCKS                              :Attiva/disattiva colorazione blocchi invalidati
@@ -1048,7 +1048,7 @@ STR_GAME_OPTIONS_LANGUAGE_TOOLTIP                               :Seleziona la li
 STR_GAME_OPTIONS_LANGUAGE_PERCENTAGE                            :{STRING} ({NUM}% completato)
 
 STR_GAME_OPTIONS_FULLSCREEN                                     :Schermo intero
-STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Attiva questa casella per giocate a OpenTTD in modalità schermo intero
+STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Attiva questa casella per giocate a Peru Tycoon in modalità schermo intero
 
 STR_GAME_OPTIONS_RESOLUTION                                     :Risoluzione schermo
 STR_GAME_OPTIONS_RESOLUTION_TOOLTIP                             :Seleziona la risoluzione dello schermo da utilizzare
@@ -1056,7 +1056,7 @@ STR_GAME_OPTIONS_RESOLUTION_OTHER                               :Altra
 STR_GAME_OPTIONS_RESOLUTION_ITEM                                :{NUM}x{NUM}
 
 STR_GAME_OPTIONS_VIDEO_ACCELERATION                             :Accelerazione hardware
-STR_GAME_OPTIONS_VIDEO_ACCELERATION_TOOLTIP                     :Seleziona questa opzione per consentire a OpenTTD di utilizzare l'accelerazione hardware. Eventuali cambiamenti avranno effetto solo dopo un riavvio del gioco
+STR_GAME_OPTIONS_VIDEO_ACCELERATION_TOOLTIP                     :Seleziona questa opzione per consentire a Peru Tycoon di utilizzare l'accelerazione hardware. Eventuali cambiamenti avranno effetto solo dopo un riavvio del gioco
 STR_GAME_OPTIONS_VIDEO_ACCELERATION_RESTART                     :{WHITE}Le nuove impostazioni avranno effetto solo dopo un riavvio del gioco
 
 STR_GAME_OPTIONS_VIDEO_VSYNC                                    :VSync
@@ -1083,7 +1083,7 @@ STR_GAME_OPTIONS_GUI_SCALE_MARK                                 :{DECIMAL}x
 
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_FRAME                       :Sondaggio automatizzato
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY                             :Partecipare al sondaggio automatico
-STR_GAME_OPTIONS_PARTICIPATE_SURVEY_TOOLTIP                     :Se abilitato, OpenTTD trasmette un sondaggio quando si lascia una partita.
+STR_GAME_OPTIONS_PARTICIPATE_SURVEY_TOOLTIP                     :Se abilitato, Peru Tycoon trasmette un sondaggio quando si lascia una partita.
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_LINK                        :Informazioni sul sondaggio e sulla privacy
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_LINK_TOOLTIP                :Apre un browser con ulteriori informazioni sul sondaggio automatico.
 STR_GAME_OPTIONS_PARTICIPATE_SURVEY_PREVIEW                     :Anteprima del risultato del sondaggio
@@ -1552,7 +1552,7 @@ STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES                        :I veicoli non d
 STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES_HELPTEXT               :Se abilitata, dopo la loro introduzione, tutti i tipi di veicoli rimarranno sempre disponibili.
 
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS                            :Unità di tempo: {STRING}
-STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Selezionare le unità di misura del tempo del gioco. Non è possibile modificarla in seguito.{}{}La modalità basata sul calendario è l'esperienza classica di OpenTTD, con un anno composto da 12 mesi e ogni mese di 28-31 giorni.{}{}Nel tempo basato sull'orologio a muro, la produzione di merci e le finanze si basano invece su incrementi di un minuto, che è più o meno la durata di un mese di 30 giorni nella modalità basata sul calendario. Questi sono raggruppati in periodi di 12 minuti, equivalenti a un anno nella modalità basata sul calendario.{}{}In entrambe le modalità è sempre presente un calendario classico, che viene utilizzato per le date di introduzione di veicoli, case e altre infrastrutture
+STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Selezionare le unità di misura del tempo del gioco. Non è possibile modificarla in seguito.{}{}La modalità basata sul calendario è l'esperienza classica di Peru Tycoon, con un anno composto da 12 mesi e ogni mese di 28-31 giorni.{}{}Nel tempo basato sull'orologio a muro, la produzione di merci e le finanze si basano invece su incrementi di un minuto, che è più o meno la durata di un mese di 30 giorni nella modalità basata sul calendario. Questi sono raggruppati in periodi di 12 minuti, equivalenti a un anno nella modalità basata sul calendario.{}{}In entrambe le modalità è sempre presente un calendario classico, che viene utilizzato per le date di introduzione di veicoli, case e altre infrastrutture
 ###length 2
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_CALENDAR                   :Calendario
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_WALLCLOCK                  :Orologio
@@ -2235,8 +2235,8 @@ STR_VIDEO_DRIVER_ERROR_NO_HARDWARE_ACCELERATION                 :{WHITE}... non 
 STR_VIDEO_DRIVER_ERROR_HARDWARE_ACCELERATION_CRASH              :{WHITE}... Il driver della GPU ha mandato in crash il gioco. Accelerazione hardware disattivata
 
 # Intro window
-STR_INTRO_CAPTION                                               :{WHITE}OpenTTD
-STR_INTRO_VERSION                                               :OpenTTD {REV}
+STR_INTRO_CAPTION                                               :{WHITE}Peru Tycoon
+STR_INTRO_VERSION                                               :Peru Tycoon {REV}
 
 STR_INTRO_NEW_GAME                                              :{BLACK}Nuova partita
 STR_INTRO_LOAD_GAME                                             :{BLACK}Carica partita
@@ -2267,14 +2267,14 @@ STR_INTRO_TOOLTIP_GAME_OPTIONS                                  :{BLACK}Apre le 
 STR_INTRO_TOOLTIP_HIGHSCORE                                     :{BLACK}Apre la tabella dei punteggi migliori
 STR_INTRO_TOOLTIP_HELP                                          :{BLACK}Ottieni l'accesso alla documentazione e alle risorse online
 STR_INTRO_TOOLTIP_ONLINE_CONTENT                                :{BLACK}Controlla la disponibilità di contenuti nuovi o aggiornati da scaricare
-STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Esci da OpenTTD
+STR_INTRO_TOOLTIP_QUIT                                          :{BLACK}Esci da Peru Tycoon
 
 STR_INTRO_BASESET                                               :{BLACK}Nel pacchetto grafico di base attualmente selezionato mancano {NUM} sprite. È consigliabile controllare gli aggiornamenti del pacchetto.
 STR_INTRO_TRANSLATION                                           :{BLACK}A questa traduzione mancano {NUM} string{P a he}. Aiutaci a migliorare OpenTTD iscrivendoti come traduttore. Vedi readme.txt per dettagli.
 
 # Quit window
 STR_QUIT_CAPTION                                                :{WHITE}Esci
-STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Si è sicuri di voler uscire da OpenTTD?
+STR_QUIT_ARE_YOU_SURE_YOU_WANT_TO_EXIT_OPENTTD                  :{YELLOW}Si è sicuri di voler uscire da Peru Tycoon?
 STR_QUIT_YES                                                    :{BLACK}Sì
 STR_QUIT_NO                                                     :{BLACK}No
 
@@ -2368,7 +2368,7 @@ STR_FACE_SIMPLE                                                 :{BLACK}Semplice
 STR_FACE_SIMPLE_TOOLTIP                                         :{BLACK}Selezione semplice della faccia
 STR_FACE_LOAD                                                   :{BLACK}Carica
 STR_FACE_LOAD_TOOLTIP                                           :{BLACK}Carica la faccia preferita
-STR_FACE_LOAD_DONE                                              :{WHITE}La faccia preferita è stata caricata dal file di configurazione di OpenTTD
+STR_FACE_LOAD_DONE                                              :{WHITE}La faccia preferita è stata caricata dal file di configurazione di Peru Tycoon
 STR_FACE_FACECODE                                               :{BLACK}Numero faccia
 STR_FACE_FACECODE_TOOLTIP                                       :{BLACK}Visualizza e/o imposta il numero della faccia del presidente della compagnia
 STR_FACE_FACECODE_CAPTION                                       :{WHITE}Visualizza e/o imposta il numero della faccia
@@ -2376,7 +2376,7 @@ STR_FACE_FACECODE_SET                                           :{WHITE}Nuovo co
 STR_FACE_FACECODE_ERR                                           :{WHITE}Impossibile impostare il numero della faccia - deve essere un numero fra 0 e 4.294.967.295!
 STR_FACE_SAVE                                                   :{BLACK}Salva
 STR_FACE_SAVE_TOOLTIP                                           :{BLACK}Salva come faccia preferita
-STR_FACE_SAVE_DONE                                              :{WHITE}La faccia corrente è stata salvata come preferita nel file di configurazione di OpenTTD
+STR_FACE_SAVE_DONE                                              :{WHITE}La faccia corrente è stata salvata come preferita nel file di configurazione di Peru Tycoon
 STR_FACE_SETTING_TOGGLE                                         :{STRING} {ORANGE}{STRING}
 STR_FACE_SETTING_NUMERIC                                        :{STRING} {ORANGE}{NUM} / {NUM}
 STR_FACE_YES                                                    :Sì
@@ -2559,7 +2559,7 @@ STR_NETWORK_ASK_RELAY_YES_ONCE                                  :{BLACK}Sì, que
 STR_NETWORK_ASK_RELAY_YES_ALWAYS                                :{BLACK}Sì, non chiederlo più
 
 STR_NETWORK_ASK_SURVEY_CAPTION                                  :Partecipare a un sondaggio automatico?
-STR_NETWORK_ASK_SURVEY_TEXT                                     :Desideri partecipare al sondaggio automatizzato?{}OpenTTD trasmette un sondaggio quando si lascia una partita.{}Puoi cambiare questa impostazione in qualsiasi momento sotto "Opzioni di gioco".
+STR_NETWORK_ASK_SURVEY_TEXT                                     :Desideri partecipare al sondaggio automatizzato?{}Peru Tycoon trasmette un sondaggio quando si lascia una partita.{}Puoi cambiare questa impostazione in qualsiasi momento sotto "Opzioni di gioco".
 STR_NETWORK_ASK_SURVEY_PREVIEW                                  :Anteprima del risultato del sondaggio
 STR_NETWORK_ASK_SURVEY_LINK                                     :Informazioni sul sondaggio e sulla privacy
 STR_NETWORK_ASK_SURVEY_NO                                       :No
@@ -2686,9 +2686,9 @@ STR_CONTENT_SELECT_UPDATES_CAPTION_TOOLTIP                      :{BLACK}Include 
 STR_CONTENT_UNSELECT_ALL_CAPTION                                :{BLACK}Deseleziona tutti
 STR_CONTENT_UNSELECT_ALL_CAPTION_TOOLTIP                        :{BLACK}Esclude dal download tutti gli elementi
 STR_CONTENT_SEARCH_EXTERNAL                                     :{BLACK}Cerca in siti web esterni
-STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Cerca contenuti non disponibili sul servizio contenuti di OpenTTD in siti esterni non direttamente associati a OpenTTD
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Si sta lasciando OpenTTD
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}I termini e le condizioni per lo scaricamento di contenuti da siti web esterni possono variare.{}Fare riferimento ai siti esterni per istruzioni su come installare il contenuto in OpenTTD.{}Si desidera proseguire?
+STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}Cerca contenuti non disponibili sul servizio contenuti di Peru Tycoon in siti esterni non direttamente associati a Peru Tycoon
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}Si sta lasciando Peru Tycoon
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}I termini e le condizioni per lo scaricamento di contenuti da siti web esterni possono variare.{}Fare riferimento ai siti esterni per istruzioni su come installare il contenuto in Peru Tycoon.{}Si desidera proseguire?
 STR_CONTENT_FILTER_TITLE                                        :{BLACK}Filtra per nome/tag:
 STR_CONTENT_OPEN_URL                                            :{BLACK}Sito web
 STR_CONTENT_OPEN_URL_TOOLTIP                                    :{BLACK}Visita il sito web di questo contenuto
@@ -2714,7 +2714,7 @@ STR_CONTENT_DETAIL_FILESIZE                                     :{SILVER}Dimensi
 STR_CONTENT_DETAIL_SELECTED_BECAUSE_OF                          :{SILVER}Richiesto da: {WHITE}{STRING}
 STR_CONTENT_DETAIL_DEPENDENCIES                                 :{SILVER}Dipendenze: {WHITE}{STRING}
 STR_CONTENT_DETAIL_TAGS                                         :{SILVER}Tag: {WHITE}{STRING}
-STR_CONTENT_NO_ZLIB                                             :{WHITE}OpenTTD non include il supporto "zlib"...
+STR_CONTENT_NO_ZLIB                                             :{WHITE}Peru Tycoon non include il supporto "zlib"...
 STR_CONTENT_NO_ZLIB_SUB                                         :{WHITE}... impossibile scaricare il contenuto!
 
 # Order of these is important!
@@ -2743,13 +2743,13 @@ STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :{WHITE}... impo
 STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :{WHITE}Impossibile decomprimere il file scaricato
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}Pacchetto grafico mancante
-STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}OpenTTD richiede un pacchetto grafico per funzionare, ma non è stato possibile trovarne alcuno. Consentire a OpenTTD di scaricare e installare un pacchetto grafico?
+STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}Peru Tycoon richiede un pacchetto grafico per funzionare, ma non è stato possibile trovarne alcuno. Consentire a Peru Tycoon di scaricare e installare un pacchetto grafico?
 STR_MISSING_GRAPHICS_YES_DOWNLOAD                               :{BLACK}Sì, scarica il pacchetto
-STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}No, esci da OpenTTD
+STR_MISSING_GRAPHICS_NO_QUIT                                    :{BLACK}No, esci da Peru Tycoon
 
 STR_MISSING_GRAPHICS_ERROR_TITLE                                :{WHITE}Download non riuscito
 STR_MISSING_GRAPHICS_ERROR                                      :{BLACK}Download del pacchetto grafico non riuscito.{}Si prega di scaricare il pacchetto grafico manualmente.
-STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Esci da OpenTTD
+STR_MISSING_GRAPHICS_ERROR_QUIT                                 :{BLACK}Esci da Peru Tycoon
 
 # Transparency settings window
 STR_TRANSPARENCY_CAPTION                                        :{WHITE}Opzioni trasparenza
@@ -3258,7 +3258,7 @@ STR_LAI_OBJECT_DESCRIPTION_COMPANY_HEADQUARTERS                 :Sede della comp
 STR_LAI_OBJECT_DESCRIPTION_COMPANY_OWNED_LAND                   :Terreno posseduto dalla compagnia
 
 # About OpenTTD window
-STR_ABOUT_OPENTTD                                               :{WHITE}Informazioni su OpenTTD
+STR_ABOUT_OPENTTD                                               :{WHITE}Informazioni su Peru Tycoon
 STR_ABOUT_ORIGINAL_COPYRIGHT                                    :{BLACK}Copyright originale {COPYRIGHT} 1995 Chris Sawyer, Tutti i diritti riservati
 STR_ABOUT_VERSION                                               :{BLACK}OpenTTD versione {REV}
 STR_ABOUT_COPYRIGHT_OPENTTD                                     :{BLACK}OpenTTD {COPYRIGHT} 2002-{STRING} Il team OpenTTD
@@ -3386,7 +3386,7 @@ STR_MAPGEN_QUANTITY_OF_RIVERS                                   :{BLACK}Fiumi:
 STR_MAPGEN_SMOOTHNESS                                           :{BLACK}Levigatezza:
 STR_MAPGEN_VARIETY                                              :{BLACK}Varietà del terreno:
 STR_MAPGEN_GENERATE                                             :{WHITE}Genera
-STR_MAPGEN_GENERATE_TOOLTIP                                     :{BLACK}Crea il mondo e gioca a OpenTTD!
+STR_MAPGEN_GENERATE_TOOLTIP                                     :{BLACK}Crea il mondo e gioca a Peru Tycoon!
 STR_MAPGEN_NEWGRF_SETTINGS                                      :{BLACK}Impostazioni NewGRF
 STR_MAPGEN_NEWGRF_SETTINGS_TOOLTIP                              :{BLACK}Apre impostazioni NewGRF
 STR_MAPGEN_AI_SETTINGS                                          :{BLACK}Impostazioni IA
@@ -3436,7 +3436,7 @@ STR_MAPGEN_HEIGHTMAP_ROTATION                                   :{BLACK}Rotazion
 STR_MAPGEN_HEIGHTMAP_NAME                                       :{BLACK}Nome heightmap:
 STR_MAPGEN_HEIGHTMAP_NAME_TOOLTIP                               :{BLACK}Il nome del file dell'immagine heightmap
 STR_MAPGEN_HEIGHTMAP_SIZE_LABEL                                 :{BLACK}Dim.:
-STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}La dimensione dell'immagine heightmap di origine. Per ottenere risultati ottimali, ogni bordo deve corrispondere alla lunghezza del bordo della mappa disponibile in OpenTTD, ad esempio 256, 512, 1024, ecc.
+STR_MAPGEN_HEIGHTMAP_SIZE_LABEL_TOOLTIP                         :{BLACK}La dimensione dell'immagine heightmap di origine. Per ottenere risultati ottimali, ogni bordo deve corrispondere alla lunghezza del bordo della mappa disponibile in Peru Tycoon, ad esempio 256, 512, 1024, ecc.
 STR_MAPGEN_HEIGHTMAP_SIZE                                       :{ORANGE}{NUM} x {NUM}
 
 STR_MAPGEN_TERRAIN_TYPE_QUERY_CAPT                              :{WHITE}Limite altezza massima
@@ -3618,7 +3618,7 @@ STR_NEWGRF_ERROR_INDPROD_CALLBACK                               :Callback di pro
 
 # NewGRF related 'general' warnings
 STR_NEWGRF_POPUP_CAUTION_CAPTION                                :{WHITE}Attenzione!
-STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Si stanno per apportare cambiamenti a una partita in corso. Questa operazione potrebbe causare un crash di OpenTTD o corrompere lo stato della partita. Si prega di non inviare segnalazioni di bug al verificarsi di tali problemi.{}Si è assolutamente sicuri di voler procedere?
+STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Si stanno per apportare cambiamenti a una partita in corso. Questa operazione potrebbe causare un crash di Peru Tycoon o corrompere lo stato della partita. Si prega di non inviare segnalazioni di bug al verificarsi di tali problemi.{}Si è assolutamente sicuri di voler procedere?
 
 STR_NEWGRF_DUPLICATE_GRFID                                      :{WHITE}Impossibile aggiungere il file: GRF ID duplicato
 STR_NEWGRF_COMPATIBLE_LOADED                                    :{ORANGE}File corrispondente non trovato (caricato file GRF compatibile)
@@ -4925,7 +4925,7 @@ STR_TEXTFILE_README_CAPTION                                     :{WHITE}File leg
 STR_TEXTFILE_CHANGELOG_CAPTION                                  :{WHITE}Changelog del {STRING} {STRING}
 STR_TEXTFILE_LICENCE_CAPTION                                    :{WHITE}Licenza del {STRING} {STRING}
 STR_TEXTFILE_SURVEY_RESULT_CAPTION                              :{WHITE}Anteprima del risultato del sondaggio
-STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}Documento OpenTTD '{STRING}'
+STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}Documento Peru Tycoon '{STRING}'
 
 
 # Vehicle loading indicators

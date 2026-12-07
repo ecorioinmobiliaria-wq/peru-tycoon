@@ -998,8 +998,14 @@ static void GameLoadConfig(const IniFile &ini, std::string_view grpname)
 	/* Clean any configured GameScript */
 	GameConfig::GetConfig(GameConfig::ScriptSettingSource::ForceNewGame)->Change(std::nullopt);
 
-	/* If no group exists, return */
-	if (group == nullptr || group->items.empty()) return;
+	/* Peru Tycoon: without a saved choice, new games use the bundled "Dinamicas Tingo" script. */
+	if (group == nullptr) {
+		GameConfig::GetConfig(GameConfig::ScriptSettingSource::ForceNewGame)->Change("DinamicasTingo");
+		return;
+	}
+
+	/* If the group is empty, return */
+	if (group->items.empty()) return;
 
 	const IniItem &item = group->items.front();
 

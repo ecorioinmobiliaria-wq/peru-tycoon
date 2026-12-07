@@ -1,0 +1,40 @@
+##plural 0
+
+STR_TOWN_TEXT_FAST              :{BLACK}Servicio de transporte: {GOLD}{NUM}%{BLACK} (pasajeros {NUM}%, correo {NUM}%){}{GREEN}Crece cada {NUM} días gracias a tu servicio
+STR_TOWN_TEXT_NORMAL            :{BLACK}Servicio de transporte: {GOLD}{NUM}%{BLACK} (pasajeros {NUM}%, correo {NUM}%){}{ORANGE}Crecimiento normal: transporta más pasajeros y correo para acelerarlo
+STR_TOWN_TEXT_FAST_NEED         :{BLACK}Servicio de transporte: {GOLD}{NUM}%{BLACK} (pasajeros {NUM}%, correo {NUM}%){}{GREEN}Crece cada {NUM} días gracias a tu servicio{}{RED}Ciudad grande: necesita {CARGO_LONG} al mes (recibió {CARGO_LONG}). Sin eso no crece.
+STR_TOWN_TEXT_NORMAL_NEED       :{BLACK}Servicio de transporte: {GOLD}{NUM}%{BLACK} (pasajeros {NUM}%, correo {NUM}%){}{ORANGE}Crecimiento normal: transporta más pasajeros y correo para acelerarlo{}{RED}Ciudad grande: necesita {CARGO_LONG} al mes (recibió {CARGO_LONG}). Sin eso no crece.
+STR_TOWN_TEXT_FAST_OK           :{BLACK}Servicio de transporte: {GOLD}{NUM}%{BLACK} (pasajeros {NUM}%, correo {NUM}%){}{GREEN}Crece cada {NUM} días gracias a tu servicio{}{GREEN}Ciudad grande abastecida: pide {CARGO_LONG} al mes (recibió {CARGO_LONG})
+STR_TOWN_TEXT_NORMAL_OK         :{BLACK}Servicio de transporte: {GOLD}{NUM}%{BLACK} (pasajeros {NUM}%, correo {NUM}%){}{ORANGE}Crecimiento normal: transporta más pasajeros y correo para acelerarlo{}{GREEN}Ciudad grande abastecida: pide {CARGO_LONG} al mes (recibió {CARGO_LONG})
+
+
+STR_GOAL_VALUE                  :Sube el valor de tu empresa a {CURRENCY_LONG} antes de terminar {NUM}
+STR_GOAL_CARGO                  :Entrega {NUM} unidades de carga durante {NUM}
+STR_GOAL_TOWNS                  :Opera en {NUM} pueblos distintos durante {NUM}
+STR_PROGRESS_MONEY              :{CURRENCY_SHORT}
+STR_PROGRESS_NUM                :{NUM} / {NUM}
+STR_PROGRESS_DONE               :{GREEN}Cumplida
+STR_PROGRESS_FAILED             :{RED}No cumplida
+
+STR_NEWS_WELCOME                :{BIG_FONT}{BLACK}Dinámicas Tingo activo{}{}{BLACK}Los pueblos creceran según tu servicio de pasajeros y correo. Revisa tus Metas y el Libro de Historia.
+STR_NEWS_GOAL_DONE              :{BIG_FONT}{BLACK}{COMPANY} cumplió una meta anual y recibe un premio de {CURRENCY_LONG}
+STR_NEWS_BOOM                   :{BIG_FONT}{BLACK}Auge económico en {TOWN}{}{}{BLACK}Llegan nuevas familias atraídas por su buen transporte
+STR_NEWS_INDUSTRY               :{BIG_FONT}{BLACK}Inversionistas fundan una nueva industria: {INDUSTRY}
+STR_NEWS_SUBSIDY                :{BIG_FONT}{BLACK}Subsidio especial de pasajeros entre {TOWN} y {TOWN}
+STR_NEWS_BONUS                  :{BLACK}{COMPANY} recibe {CURRENCY_LONG} del administrador del juego
+
+STR_LEAGUE_COMPANIES_TITLE      :Ranking de empresas (Dinámicas Tingo)
+STR_LEAGUE_COMPANIES_HEADER     :Puntaje = rendimiento del último trimestre + metas cumplidas
+STR_LEAGUE_FOOTER               :Se actualiza cada mes
+STR_LEAGUE_COMPANY_ROW          :{COMPANY}
+STR_LEAGUE_COMPANY_SCORE        :{NUM} pts | valor {CURRENCY_SHORT}
+STR_LEAGUE_TOWNS_TITLE          :Pueblos mejor servidos
+STR_LEAGUE_TOWNS_HEADER         :% de pasajeros y correo transportados el último mes
+STR_LEAGUE_TOWN_ROW             :{TOWN} ({NUM} hab.)
+STR_LEAGUE_TOWN_SCORE           :{NUM}%
+
+STR_STORY_TITLE                 :Dinámicas Tingo: como funciona
+STR_STORY_1                     :{BLACK}Los pueblos crecen según el porcentaje de pasajeros y correo que transportas. Con servicio excelente crecen cada pocos días; sin servicio, al ritmo normal del juego.
+STR_STORY_2                     :{BLACK}Las ciudades grandes ademas piden mercancias (y comida en clima ártico o tropical). Si no las reciben, dejan de crecer. Abre la ventana del pueblo para ver qué le falta.
+STR_STORY_3                     :{BLACK}Cada enero recibes tres metas: valor de empresa, carga entregada y pueblos atendidos. Cada meta cumplida paga un premio en dinero.
+STR_STORY_4                     :{BLACK}Durante el año pueden ocurrir auges económicos, nuevas industrias y subsidios especiales. Revisa las tablas de clasificación para comparar empresas y pueblos.

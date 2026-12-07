@@ -73,6 +73,7 @@ static const EnumIndexArray<CurrencySpec, Currency, Currency::End> _origin_curre
 	{  400, "", TimerGameCalendar::Year{2002}, "",         "$00",          "PTE", CurrencySymbolPosition::Suffix, STR_GAME_OPTIONS_CURRENCY_PTE }, ///< portuguese escudo
 	{   50, "", CF_NOEURO,                     "",         NBSP "\u20B4",  "UAH", CurrencySymbolPosition::Suffix, STR_GAME_OPTIONS_CURRENCY_UAH }, ///< ukrainian hryvnia
 	{35000, "", CF_NOEURO,                     "",         NBSP "\u20AB",  "VND", CurrencySymbolPosition::Suffix, STR_GAME_OPTIONS_CURRENCY_VND }, ///< Vietnamese Dong
+	{    5, "", CF_NOEURO,                     "S/" NBSP,  "",             "PEN", CurrencySymbolPosition::Prefix, STR_GAME_OPTIONS_CURRENCY_PEN }, ///< Peruvian Sol
 }}};
 
 /** Array of currencies used by the system */

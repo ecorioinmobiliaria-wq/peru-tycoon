@@ -69,6 +69,7 @@ enum class Currency : uint8_t {
 	PTE, ///< Portuguese Escudo
 	UAH, ///< Ukrainian Hryvnia
 	VND, ///< Vietnamese Dong
+	PEN, ///< Peruvian Sol (Peru Tycoon)
 
 	End, ///< Always the last item.
 };
