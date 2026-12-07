@@ -739,6 +739,16 @@ int openttd_main(std::span<std::string_view> arguments)
 		}
 	}
 
+#ifdef _WIN32
+	/* Peru Tycoon: on Windows always start with OpenGL (hardware acceleration).
+	 * Ignore a stored GDI/D3D11 choice and a hardware acceleration switch that a
+	 * previous failed probe turned off, so the player never has to re-enable it.
+	 * If OpenGL really fails, probing still falls back to GDI for this session. */
+	if (videodriver.empty()) {
+		_video_hw_accel = true;
+		if (_ini_videodriver == "win32" || _ini_videodriver == "win32-d3d11") _ini_videodriver.clear();
+	}
+#endif
 	if (videodriver.empty() && !_ini_videodriver.empty()) videodriver = _ini_videodriver;
 	DriverFactoryBase::SelectDriver(videodriver, Driver::Type::Video);
 
