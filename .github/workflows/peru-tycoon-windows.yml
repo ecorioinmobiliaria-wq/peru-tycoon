@@ -28,6 +28,12 @@ jobs:
       id: vcpkg
       uses: OpenTTD/actions/setup-vcpkg@v8
 
+    - name: Instalar NSIS (creador del instalador)
+      shell: pwsh
+      run: |
+        choco install nsis -y --no-progress
+        echo "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
     - name: Preparar compilador MSVC
       uses: ilammy/msvc-dev-cmd@v1
       with:
@@ -63,6 +69,7 @@ jobs:
         ls -la bundles
 
     - name: Guardar descargas
+      if: always()
       uses: actions/upload-artifact@v4
       with:
         name: peru-tycoon-windows-x64
