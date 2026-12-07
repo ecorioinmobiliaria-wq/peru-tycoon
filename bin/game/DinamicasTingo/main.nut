@@ -1,7 +1,9 @@
-/*
+﻿/*
  * Dinámicas Tingo — lógica principal del Game Script.
  * Compatible con OpenTTD 15.x (API "15") y 16.x (usa la capa de compatibilidad del juego).
  */
+
+require("ciudades_peru.nut");
 
 class DinamicasTingo extends GSController {
 	/* Estado guardado en la partida */
@@ -12,11 +14,13 @@ class DinamicasTingo extends GSController {
 	league_elements = null; // lista de elementos para borrar y recrear cada mes
 	story_page = -1;
 	welcomed = false;
+	peru_done = false;
 
 	/* Estado de trabajo (se recalcula al cargar) */
 	cargo_pax = -1;
 	cargo_mail = -1;
 	cargo_goods = -1;
+	has_water = false;
 	last_month = -1;
 	last_year = -1;
 	town_scores = null;    // townid -> puntaje de servicio del último mes
@@ -49,6 +53,7 @@ function DinamicasTingo::DetectCargos() {
 		if (te == GSCargo.TE_PASSENGERS && this.cargo_pax == -1) this.cargo_pax = c;
 		if (te == GSCargo.TE_MAIL && this.cargo_mail == -1) this.cargo_mail = c;
 		if (te == GSCargo.TE_GOODS && this.cargo_goods == -1) this.cargo_goods = c;
+		if (te == GSCargo.TE_WATER) this.has_water = true;
 	}
 	GSLog.Info("Cargas: pasajeros=" + this.cargo_pax + " correo=" + this.cargo_mail + " mercancias=" + this.cargo_goods);
 }
@@ -109,6 +114,8 @@ function DinamicasTingo::UpdateTowns() {
 			}
 		}
 		this.town_needs[t] <- (cargo_state == 1);
+		/* Clima tropical: no se exige agua para crecer (en el mapa del Perú no hay torres de agua en el desierto) */
+		if (this.has_water && GSTown.GetCargoGoal(t, GSCargo.TE_WATER) != 0) GSTown.SetCargoGoal(t, GSCargo.TE_WATER, 0);
 
 		if (show_text) {
 			local g = this.cargo_goods;
@@ -476,6 +483,46 @@ function DinamicasTingo::HandleEvents() {
 	}
 }
 
+/* ---------- Mapa del Perú: ciudades reales ---------- */
+
+function DinamicasTingo::IsPeruMap() {
+	if (GSMap.GetMapSizeX() != 1024 || GSMap.GetMapSizeY() != 1024) return false;
+	foreach (p in PERU_CONTROL) {
+		local tile = GSMap.GetTileIndex(p.x, p.y);
+		if (GSTile.IsWaterTile(tile) != p.agua) return false;
+	}
+	return true;
+}
+
+function DinamicasTingo::FoundPeruCity(c) {
+	/* Si ya existe un pueblo con ese nombre (generado al azar), se le cambia el nombre */
+	foreach (t, _ in GSTownList()) {
+		if (GSTown.GetName(t) == c.n) GSTown.SetName(t, c.n + " Viejo");
+	}
+	local layout = c.ciudad ? GSTown.ROAD_LAYOUT_BETTER_ROADS : GSTown.ROAD_LAYOUT_ORIGINAL;
+	for (local r = 0; r <= 20; r++) {
+		for (local dx = -r; dx <= r; dx++) {
+			for (local dy = -r; dy <= r; dy++) {
+				if (dx != r && dx != -r && dy != r && dy != -r) continue;   // solo el anillo de radio r
+				local tile = GSMap.GetTileIndex(c.x + dx, c.y + dy);
+				if (!GSMap.IsValidTile(tile) || GSTile.IsWaterTile(tile)) continue;
+				if (GSTown.FoundTown(tile, c.tam, c.ciudad, layout, c.n)) return true;
+			}
+		}
+	}
+	GSLog.Warning("No se pudo fundar " + c.n);
+	return false;
+}
+
+function DinamicasTingo::FoundPeruCities() {
+	local ok = 0;
+	foreach (c in PERU_CIUDADES) {
+		if (FoundPeruCity(c)) ok++;
+	}
+	GSLog.Info("Mapa del Peru: " + ok + " de " + PERU_CIUDADES.len() + " ciudades fundadas");
+	SafeSend({ tipo = "mapa_peru", ciudades = ok });
+}
+
 /* ---------- Ciclo principal ---------- */
 
 function DinamicasTingo::Monthly() {
@@ -488,6 +535,8 @@ function DinamicasTingo::Monthly() {
 
 function DinamicasTingo::Start() {
 	DetectCargos();
+	if (!this.peru_done && Cfg("mapa_peru") == 1 && IsPeruMap()) FoundPeruCities();
+	this.peru_done = true;
 	SetupStory();
 	local d = GSDate.GetCurrentDate();
 	this.last_month = GSDate.GetMonth(d);
@@ -526,7 +575,8 @@ function DinamicasTingo::Save() {
 	return {
 		goals = this.goals, goals_done = this.goals_done,
 		league_companies = this.league_companies, league_towns = this.league_towns,
-		league_elements = this.league_elements, story_page = this.story_page, welcomed = this.welcomed
+		league_elements = this.league_elements, story_page = this.story_page, welcomed = this.welcomed,
+		peru_done = this.peru_done
 	};
 }
 
@@ -538,4 +588,5 @@ function DinamicasTingo::Load(version, data) {
 	if ("league_elements" in data) this.league_elements = data.league_elements;
 	if ("story_page" in data) this.story_page = data.story_page;
 	if ("welcomed" in data) this.welcomed = data.welcomed;
+	if ("peru_done" in data) this.peru_done = data.peru_done;
 }

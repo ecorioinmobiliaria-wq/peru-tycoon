@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Dinámicas Tingo — Game Script para OpenTTD 15.x / 16.x
  * Cambia el crecimiento de pueblos según el servicio de transporte,
  * agrega metas anuales con premios, eventos económicos, rankings
@@ -36,6 +36,8 @@ class DinamicasTingo extends GSInfo {
 			easy_value = 1, medium_value = 1, hard_value = 1, custom_value = 1, flags = CONFIG_BOOLEAN | CONFIG_INGAME });
 		AddSetting({ name = "rankings", description = "Tablas de clasificacion de empresas y pueblos mejor servidos",
 			easy_value = 1, medium_value = 1, hard_value = 1, custom_value = 1, flags = CONFIG_BOOLEAN | CONFIG_INGAME });
+		AddSetting({ name = "mapa_peru", description = "Mapa del Peru: fundar automaticamente las ciudades reales (Lima, Cusco, Iquitos...) al detectar el mapa de alturas del Peru",
+			easy_value = 1, medium_value = 1, hard_value = 1, custom_value = 1, flags = CONFIG_BOOLEAN });
 		AddSetting({ name = "textos_en_pueblos", description = "Mostrar estado de servicio en la ventana de cada pueblo",
 			easy_value = 1, medium_value = 1, hard_value = 1, custom_value = 1, flags = CONFIG_BOOLEAN | CONFIG_INGAME });
 	}

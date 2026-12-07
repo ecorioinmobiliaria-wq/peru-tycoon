@@ -8,6 +8,7 @@
 /** @file genworld.cpp Functions to generate a map. */
 
 #include "stdafx.h"
+#include <algorithm>
 #include "landscape.h"
 #include "company_func.h"
 #include "town_cmd.h"
@@ -19,6 +20,8 @@
 #include "window_func.h"
 #include "network/network.h"
 #include "heightmap.h"
+#include "fios.h"
+#include "settings_type.h"
 #include "viewport_func.h"
 #include "timer/timer_game_tick.h"
 #include "engine_func.h"
@@ -291,6 +294,26 @@ void HandleGeneratingWorldAbortion()
 void GenerateWorld(GenWorldMode mode, uint size_x, uint size_y, bool reset_settings)
 {
 	if (HasModalProgress()) return;
+
+	/* Peru Tycoon: the bundled map of Peru always uses its own settings (tropical climate,
+	 * 1024x1024, Andes heights, no random towns or rivers; the Game Script founds the real cities). */
+	if (mode == GWM_HEIGHTMAP) {
+		std::string lower = _file_to_saveload.name;
+		std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return std::tolower(c); });
+		if (lower.find("peru_costa_sierra_selva") != std::string::npos) {
+			size_x = size_y = 1024;
+			auto &gc = _settings_newgame.game_creation;
+			gc.landscape = LandscapeType::Tropic;
+			gc.heightmap_height = 40;
+			gc.heightmap_rotation = HM_COUNTER_CLOCKWISE;
+			gc.desert_coverage = 12;
+			gc.amount_of_rivers = 0;
+			gc.custom_town_number = 1;
+			_settings_newgame.difficulty.number_towns = 4; // custom
+			_settings_newgame.construction.map_height_limit = 0;
+		}
+	}
+
 	GenWorldInfo::mode   = mode;
 	GenWorldInfo::size_x = size_x;
 	GenWorldInfo::size_y = size_y;

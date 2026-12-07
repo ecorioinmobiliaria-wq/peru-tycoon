@@ -1,0 +1,464 @@
+[
+{
+"nombre": "Lima",
+"lon": -77.04,
+"lat": -12.05,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Arequipa",
+"lon": -71.54,
+"lat": -16.4,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Trujillo",
+"lon": -79.03,
+"lat": -8.11,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Chiclayo",
+"lon": -79.84,
+"lat": -6.77,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Piura",
+"lon": -80.63,
+"lat": -5.19,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Iquitos",
+"lon": -73.25,
+"lat": -3.75,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Cusco",
+"lon": -71.97,
+"lat": -13.53,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Huancayo",
+"lon": -75.21,
+"lat": -12.07,
+"tam": "grande",
+"ciudad": true
+},
+{
+"nombre": "Pucallpa",
+"lon": -74.55,
+"lat": -8.38,
+"tam": "mediana",
+"ciudad": true
+},
+{
+"nombre": "Tacna",
+"lon": -70.25,
+"lat": -18.01,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Ica",
+"lon": -75.73,
+"lat": -14.07,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Juliaca",
+"lon": -70.13,
+"lat": -15.5,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Puno",
+"lon": -70.02,
+"lat": -15.84,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Cajamarca",
+"lon": -78.51,
+"lat": -7.16,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Chimbote",
+"lon": -78.58,
+"lat": -9.07,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Huánuco",
+"lon": -76.24,
+"lat": -9.93,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Tingo María",
+"lon": -76.0,
+"lat": -9.3,
+"tam": "mediana",
+"ciudad": true
+},
+{
+"nombre": "Tarapoto",
+"lon": -76.36,
+"lat": -6.49,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Ayacucho",
+"lon": -74.22,
+"lat": -13.16,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Huaraz",
+"lon": -77.53,
+"lat": -9.53,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Puerto Maldonado",
+"lon": -69.19,
+"lat": -12.59,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Sullana",
+"lon": -80.69,
+"lat": -4.9,
+"tam": "mediana",
+"ciudad": false
+},
+{
+"nombre": "Tumbes",
+"lon": -80.45,
+"lat": -3.57,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Talara",
+"lon": -81.27,
+"lat": -4.58,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Moquegua",
+"lon": -70.94,
+"lat": -17.19,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Ilo",
+"lon": -71.34,
+"lat": -17.64,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Abancay",
+"lon": -72.88,
+"lat": -13.64,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Moyobamba",
+"lon": -76.97,
+"lat": -6.03,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Chachapoyas",
+"lon": -77.87,
+"lat": -6.23,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Yurimaguas",
+"lon": -76.1,
+"lat": -5.9,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Jaén",
+"lon": -78.81,
+"lat": -5.71,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Huacho",
+"lon": -77.61,
+"lat": -11.11,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Pisco",
+"lon": -76.2,
+"lat": -13.71,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Nasca",
+"lon": -74.94,
+"lat": -14.83,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Cerro de Pasco",
+"lon": -76.26,
+"lat": -10.68,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "La Merced",
+"lon": -75.33,
+"lat": -11.06,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Satipo",
+"lon": -74.64,
+"lat": -11.25,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Andahuaylas",
+"lon": -73.39,
+"lat": -13.66,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Huancavelica",
+"lon": -74.97,
+"lat": -12.79,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Quillabamba",
+"lon": -72.69,
+"lat": -12.86,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Tocache",
+"lon": -76.51,
+"lat": -8.19,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Aucayacu",
+"lon": -76.11,
+"lat": -8.93,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Juanjuí",
+"lon": -76.73,
+"lat": -7.18,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Bagua",
+"lon": -78.53,
+"lat": -5.64,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Mollendo",
+"lon": -72.02,
+"lat": -17.03,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Camaná",
+"lon": -72.71,
+"lat": -16.62,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Chincha",
+"lon": -76.13,
+"lat": -13.42,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Barranca",
+"lon": -77.76,
+"lat": -10.75,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Sicuani",
+"lon": -71.23,
+"lat": -14.27,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Nauta",
+"lon": -73.55,
+"lat": -4.51,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Requena",
+"lon": -73.83,
+"lat": -5.06,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Contamana",
+"lon": -75.01,
+"lat": -7.33,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Atalaya",
+"lon": -73.78,
+"lat": -10.73,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Oxapampa",
+"lon": -75.4,
+"lat": -10.58,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Tarma",
+"lon": -75.69,
+"lat": -11.42,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Jauja",
+"lon": -75.5,
+"lat": -11.78,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "La Oroya",
+"lon": -75.9,
+"lat": -11.52,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Paita",
+"lon": -81.11,
+"lat": -5.09,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Lambayeque",
+"lon": -79.91,
+"lat": -6.7,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Huamachuco",
+"lon": -78.05,
+"lat": -7.81,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Ilave",
+"lon": -69.64,
+"lat": -16.08,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Caballococha",
+"lon": -70.51,
+"lat": -3.91,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Aguaytía",
+"lon": -75.51,
+"lat": -9.04,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Pichanaqui",
+"lon": -74.87,
+"lat": -10.92,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Bellavista",
+"lon": -76.59,
+"lat": -7.06,
+"tam": "pequeña",
+"ciudad": false
+},
+{
+"nombre": "Uchiza",
+"lon": -76.46,
+"lat": -8.46,
+"tam": "pequeña",
+"ciudad": false
+}
+]

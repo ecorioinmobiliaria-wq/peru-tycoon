@@ -140,8 +140,16 @@ static void PlantTreesOnTile(TileIndex tile, TreeType treetype, uint count, Tree
  * @param seed The seed for randomness, must be less or equal 256
  * @return The random tree type
  */
+extern uint _tropic_highland_line;
+
 static TreeType GetRandomTreeType(TileIndex tile, uint seed)
 {
+	/* Peru Tycoon: few trees in the tropical highlands (sierra). */
+	if (_settings_game.game_creation.landscape == LandscapeType::Tropic && TileHeight(tile) >= _tropic_highland_line) {
+		if (seed > 18) return TREE_INVALID;
+		return static_cast<TreeType>(seed * TREE_COUNT_SUB_TROPICAL / 19 + TREE_SUB_TROPICAL);
+	}
+
 	switch (_settings_game.game_creation.landscape) {
 		case LandscapeType::Temperate:
 			return static_cast<TreeType>(seed * TREE_COUNT_TEMPERATE / 256 + TREE_TEMPERATE);

@@ -982,8 +982,12 @@ static void GenerateTerrain(int type, uint flag)
 
 #include "table/genland.h"
 
+/** Peru Tycoon: height from which tropical land is treated as highland (sierra): no rainforest, few trees, rocky ground. */
+uint _tropic_highland_line = 11;
+
 static void CreateDesertOrRainForest(uint desert_tropic_line)
 {
+
 	uint update_freq = Map::Size() / 4;
 
 	for (const auto tile : Map::Iterate()) {
@@ -1015,6 +1019,19 @@ static void CreateDesertOrRainForest(uint desert_tropic_line)
 			TileIndex t = AddTileIndexDiffCWrap(tile, offset);
 			return t == INVALID_TILE || !IsTileType(t, TileType::Clear) || !IsClearGround(t, ClearGround::Desert);
 		};
+		if (TileHeight(tile) >= _tropic_highland_line) {
+			/* Sierra: rocky and rough ground instead of jungle. */
+			if (IsTileType(tile, TileType::Clear) && !IsClearGround(tile, ClearGround::Desert)) {
+				uint over = TileHeight(tile) - _tropic_highland_line;
+				uint r = GB(Random(), 0, 8);
+				if (over >= 14 || r < over * 11) {
+					MakeClear(tile, ClearGround::Rocks, 3);
+				} else if (r < 180) {
+					MakeClear(tile, ClearGround::Rough, 3);
+				}
+			}
+			continue;
+		}
 		if (std::all_of(std::begin(_make_desert_or_rainforest_data), std::end(_make_desert_or_rainforest_data), allows_rainforest)) {
 			SetTropicZone(tile, TropicZone::Rainforest);
 		}
