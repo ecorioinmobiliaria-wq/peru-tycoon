@@ -1,165 +1,298 @@
 """
-Mapa de alturas del Perú para Peru Tycoon (1024 x 1024).
-Costa desértica baja, cordillera de los Andes, altiplano y selva amazónica con sus ríos.
-Escala: 55 píxeles por grado. Píxel (col, fila) -> casilla (1023 - col, fila) con rotación antihoraria.
+Mapa del Perú para Peru Tycoon (2048 x 2048), hecho con el relieve real.
+
+Entradas (carpeta datos/):
+  relieve.tif  - relieve en metros (NOAA DEM global mosaic), caja W=-84.6 E=-65.4 N=0.6 S=-18.6. Se baja de:
+                 https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=-84.6,-18.6,-65.4,0.6&bboxSR=4326&imageSR=4326&size=2048,2048&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image
+  ne_10m_admin_0_countries.geojson, ne_10m_lakes.geojson, ne_10m_rivers_lake_centerlines.geojson
+               - Natural Earth (dominio público): https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+Salidas (carpeta salida/):
+  peru_costa_sierra_selva.png   - mapa de alturas (gris = altura de la casilla)
+  peru_costa_sierra_selva.zonas - una zona por casilla (desierto, selva, sierra, puna, río, lago)
+  ciudades_peru.nut             - ciudades para el Game Script DinamicasTingo
+  vista_previa.png              - vista del mapa con ciudades
+
+Conversión de píxel a casilla del juego (rotación antihoraria): casilla x = N-1-col, y = fila.
 """
-import json, math, os
+import json, math, os, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-N = 1024
-PX = 55.0
-LON0, LAT0 = -81.6, 0.2
-OUT = os.path.dirname(os.path.abspath(__file__))
+N = 2048
+W, E, NORTE, SUR = -84.6, -65.4, 0.6, -18.6
+DX = (E - W) / N
+DY = (NORTE - SUR) / N
+AQUI = os.path.dirname(os.path.abspath(__file__))
+DATOS = os.path.join(AQUI, "datos")
+SALIDA = os.path.join(AQUI, "salida")
 
-
-def xy(lon, lat):
-    return ((lon - LON0) * PX, (LAT0 - lat) * PX)
-
-
-# Costa del Pacífico de norte a sur (incluye tramos de Ecuador y Chile para cerrar el mar)
-COSTA = [(-80.6, 0.3), (-80.9, -1.2), (-80.3, -2.6), (-80.45, -3.4), (-80.6, -3.6), (-81.1, -4.2), (-81.3, -4.7),
-         (-81.1, -5.4), (-80.9, -6.0), (-79.95, -6.8), (-79.6, -7.2), (-79.1, -8.1), (-78.6, -9.1), (-78.2, -10.0),
-         (-77.6, -11.0), (-77.15, -12.05), (-76.9, -12.5), (-76.3, -13.6), (-76.2, -13.9), (-75.6, -14.7),
-         (-75.2, -15.2), (-74.4, -15.8), (-73.7, -16.2), (-72.9, -16.6), (-72.4, -17.0), (-71.4, -17.7),
-         (-70.4, -18.35), (-70.3, -19.0)]
-# Eje de los Andes y altura de cumbre (0-255)
-ANDES = [(-79.6, -3.0, 165), (-79.3, -4.6, 170), (-78.9, -6.0, 185), (-78.3, -7.3, 205), (-77.6, -9.0, 235),
-         (-77.1, -10.3, 225), (-75.9, -11.8, 225), (-74.6, -13.3, 220), (-72.8, -13.8, 230), (-71.5, -14.6, 220),
-         (-70.3, -15.9, 215), (-69.8, -17.2, 225), (-69.4, -18.6, 220)]
-# Ríos de la selva (se tallan a nivel del mar)
-RIOS = {
-    "Huallaga": [(-76.0, -9.3), (-76.11, -8.93), (-76.5, -8.18), (-76.75, -7.18), (-76.35, -6.5), (-76.1, -5.9), (-75.5, -5.1)],
-    "Marañón": [(-77.6, -4.6), (-76.4, -4.8), (-75.5, -5.1), (-74.4, -4.8), (-73.6, -4.5)],
-    "Ucayali": [(-73.6, -10.9), (-74.3, -9.5), (-74.55, -8.38), (-75.0, -7.33), (-74.6, -6.2), (-73.85, -5.05), (-73.6, -4.5)],
-    "Amazonas": [(-73.6, -4.5), (-73.25, -3.75), (-72.4, -3.4), (-71.8, -3.3), (-70.0, -4.2), (-67.5, -3.5), (-63.0, -3.3)],
-    "Madre de Dios": [(-71.4, -12.7), (-70.4, -12.7), (-69.2, -12.6), (-68.6, -11.6), (-66.0, -10.5)],
-    "Napo": [(-75.4, -1.0), (-74.5, -2.0), (-73.4, -3.2), (-73.2, -3.5)],
-}
-
-# Frontera del Perú (para el mapa de vista previa)
-PERU = [(-80.45, -3.4), (-80.1, -3.5), (-80.1, -4.3), (-79.4, -4.5), (-79.0, -5.0), (-78.6, -4.5), (-78.3, -3.4),
-        (-77.0, -2.8), (-75.6, -1.6), (-75.2, -0.9), (-75.5, -0.1), (-74.8, -0.2), (-73.5, -1.3), (-72.0, -2.4),
-        (-70.5, -2.0), (-70.0, -4.2), (-70.9, -4.4), (-72.9, -5.2), (-73.9, -7.4), (-72.8, -9.0), (-70.6, -9.5),
-        (-70.5, -11.0), (-69.6, -10.9), (-68.7, -12.5), (-68.9, -13.3), (-69.1, -14.3), (-69.4, -15.3), (-69.0, -16.2),
-        (-69.8, -17.3), (-69.5, -17.6), (-70.4, -18.35)] + COSTA[::-1][2:-6]
+# Zonas (mismos códigos que src/landscape.cpp)
+Z_NORMAL, Z_DESIERTO, Z_SELVA, Z_SIERRA, Z_PUNA, Z_RIO, Z_LAGO = range(7)
 
 
-def poly_mask(pts, fill=255):
+def px(lon, lat):
+    return ((lon - W) / DX, (NORTE - lat) / DY)
+
+
+def nivel(m):
+    """Metros sobre el mar -> altura de casilla. Más detalle en la costa y la selva, Andes comprimidos."""
+    m = np.asarray(m, dtype=np.float32)
+    tramos = [(0, 1), (400, 4), (2500, 24), (4500, 40), (6800, 52)]
+    out = np.zeros_like(m)
+    for (m0, n0), (m1, n1) in zip(tramos, tramos[1:]):
+        sel = (m > m0) & (m <= m1) if m0 > 0 else (m > 0) & (m <= m1)
+        out[sel] = n0 + (m[sel] - m0) / (m1 - m0) * (n1 - n0)
+    out[m > tramos[-1][0]] = tramos[-1][1]
+    return out
+
+
+def geometrias(nombre):
+    with open(os.path.join(DATOS, nombre), encoding="utf-8") as f:
+        return json.load(f)["features"]
+
+
+def anillos(geom):
+    if geom["type"] == "Polygon":
+        yield geom["coordinates"]
+    elif geom["type"] == "MultiPolygon":
+        yield from geom["coordinates"]
+
+
+def lineas(geom):
+    if geom["type"] == "LineString":
+        yield geom["coordinates"]
+    elif geom["type"] == "MultiLineString":
+        yield from geom["coordinates"]
+
+
+def dentro_caja(coords):
+    return any(W - 1 < x < E + 1 and SUR - 1 < y < NORTE + 1 for x, y in coords[:: max(1, len(coords) // 50)])
+
+
+def mascara_poligonos(feats, filtro):
     img = Image.new("L", (N, N), 0)
-    ImageDraw.Draw(img).polygon([xy(*p) for p in pts], fill=fill)
-    return np.array(img) > 0
+    d = ImageDraw.Draw(img)
+    for f in feats:
+        if not filtro(f["properties"]):
+            continue
+        for poly in anillos(f["geometry"]):
+            ext = poly[0]
+            if not dentro_caja(ext):
+                continue
+            d.polygon([px(x, y) for x, y in ext], fill=255)
+            for hueco in poly[1:]:
+                d.polygon([px(x, y) for x, y in hueco], fill=0)
+    return np.asarray(img) > 0
 
 
-def polyline_dist(points):
-    """Distancia (en píxeles) de cada píxel a una polilínea, y el valor interpolado del tercer campo."""
-    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
-    best = np.full((N, N), 1e9, np.float32)
-    val = np.zeros((N, N), np.float32)
-    side = np.zeros((N, N), np.float32)
-    P = [(*xy(p[0], p[1]), p[2] if len(p) > 2 else 0) for p in points]
-    for (x0, y0, v0), (x1, y1, v1) in zip(P[:-1], P[1:]):
-        dx, dy = x1 - x0, y1 - y0
-        L2 = dx * dx + dy * dy
-        t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / L2, 0, 1)
-        px, py = x0 + t * dx, y0 + t * dy
-        d = np.hypot(xx - px, yy - py)
-        m = d < best
-        best[m] = d[m]
-        val[m] = (v0 + t * (v1 - v0))[m]
-        side[m] = np.sign(dx * (yy - y0) - dy * (xx - x0))[m]   # >0: a la derecha (este, yendo de norte a sur)
-    return best, val, side
+def cargar_relieve():
+    ruta = os.path.join(DATOS, "relieve.tif")
+    im = Image.open(ruta)
+    if im.mode != "F":
+        im = im.convert("F")
+    if im.size != (N, N):
+        im = im.resize((N, N), Image.BILINEAR)
+    dem = np.asarray(im, dtype=np.float32).copy()
+    dem[~np.isfinite(dem)] = 0
+    dem[dem < -15000] = 0
+    return dem
 
 
-def ruido(seed, escalas=((256, 1.0), (128, 0.5), (64, 0.25), (32, 0.12), (16, 0.06))):
-    rng = np.random.default_rng(seed)
-    total = np.zeros((N, N), np.float32)
-    for s, a in escalas:
-        g = rng.random((N // s + 2, N // s + 2)).astype(np.float32)
-        img = Image.fromarray((g * 255).astype(np.uint8)).resize(((N // s + 2) * s, (N // s + 2) * s), Image.BICUBIC)
-        total += a * (np.array(img, np.float32)[:N, :N] / 255.0 - 0.5)
-    return total
+def componentes_borde(mar):
+    """Deja como mar solo el agua conectada al borde del mapa (el Pacífico)."""
+    from collections import deque
+    vis = np.zeros_like(mar)
+    q = deque()
+    for i in range(N):
+        for (r, c) in ((0, i), (N - 1, i), (i, 0), (i, N - 1)):
+            if mar[r, c] and not vis[r, c]:
+                vis[r, c] = True
+                q.append((r, c))
+    while q:
+        r, c = q.popleft()
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            rr, cc = r + dr, c + dc
+            if 0 <= rr < N and 0 <= cc < N and mar[rr, cc] and not vis[rr, cc]:
+                vis[rr, cc] = True
+                q.append((rr, cc))
+    return vis
 
 
 def main():
-    # 1. Mar: todo lo que queda al oeste de la costa
-    tierra = poly_mask(COSTA + [(-60, -25), (-60, 5)])
-    # 2. Distancias a costa y a los Andes
-    dcosta, _, _ = polyline_dist([(p[0], p[1]) for p in COSTA])
-    dandes, cumbre, lado = polyline_dist(ANDES)
-    este = (lado < 0)
+    os.makedirs(SALIDA, exist_ok=True)
+    dem = cargar_relieve()
+    print("relieve", dem.shape, float(dem.min()), float(dem.max()))
 
-    r1 = ruido(7)
-    r2 = ruido(11, ((48, 1.0), (24, 0.5), (12, 0.25)))
+    paises = geometrias("ne_10m_admin_0_countries.geojson")
+    peru = mascara_poligonos(paises, lambda p: p.get("ADM0_A3") == "PER")
+    tierra_paises = mascara_poligonos(paises, lambda p: True)
 
-    h = np.zeros((N, N), np.float32)
-    # Vertiente occidental: de la costa baja a la cumbre
-    w_frac = np.clip(dcosta / np.maximum(dcosta + dandes, 1), 0, 1)
-    occ = 4 + (cumbre - 4) * np.clip((w_frac - 0.12) / 0.6, 0, 1) ** 1.0
-    occ = np.where(dcosta < 30, np.minimum(occ, 4 + dcosta * 0.25), occ)     # franja costera baja (desierto)
-    # Vertiente oriental: cumbre que baja a la selva alta y luego al llano amazónico
-    ancho = 85.0
-    selva_base = np.clip(36 - (dandes - 150) * 0.02, 24, 36)
-    ori = selva_base + (cumbre - selva_base) * np.exp(-(dandes / ancho) ** 2) + 25 * np.exp(-((dandes - 110) / 35) ** 2)
-    h = np.where(este, ori, occ)
-    # Altiplano: meseta amplia al sur
-    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
-    ax, ay = xy(-70.6, -15.6)
-    alti = np.exp(-(((xx - ax) / 70) ** 2 + ((yy - ay) / 45) ** 2))
-    h = np.maximum(h, alti * 200)
-    # Relieve: más fuerte en la sierra, suave en la selva y la costa
-    sierra = np.clip((h - 40) / 120, 0, 1)
-    h = h + r1 * (30 * sierra + 6) + r2 * (22 * sierra)
-    h = np.clip(h, 3, 255)
-    # Valle del Huallaga (Tingo María - Yurimaguas): fondo de valle amplio y llano
-    dval, _, _ = polyline_dist(RIOS["Huallaga"])
-    h = np.where(dval < 26, np.minimum(h, 30 + np.clip(dval - 8, 0, None) * 4), h)
+    # Mar: agua del relieve conectada al Pacífico, y tierra según el polígono de países.
+    mar = componentes_borde((dem <= 0) & ~tierra_paises) | (~tierra_paises & (dem <= 5))
+    mar = componentes_borde(mar)
+    tierra = ~mar
+    dem = np.where(tierra, np.maximum(dem, 1.0), 0.0)
 
-    # 3. Ríos de la selva tallados a nivel del mar (2-3 píxeles de ancho)
+    # Lagos (Titicaca y otros grandes)
+    lagos_f = geometrias("ne_10m_lakes.geojson")
+    lago = mascara_poligonos(lagos_f, lambda p: (p.get("scalerank") or 9) <= 6) & tierra
+
+    # Ríos de la selva y principales (Natural Earth)
     rios_img = Image.new("L", (N, N), 0)
     d = ImageDraw.Draw(rios_img)
-    for nombre, pts in RIOS.items():
-        ancho_r = 4 if nombre in ("Amazonas", "Ucayali", "Marañón") else 3
-        d.line([xy(*p) for p in pts], fill=255, width=ancho_r, joint="curve")
-    rios = np.array(rios_img) > 0
+    for f in geometrias("ne_10m_rivers_lake_centerlines.geojson"):
+        p = f["properties"]
+        rank = p.get("scalerank") or 9
+        if rank > 7:
+            continue
+        nombre = (p.get("name") or "")
+        ancho = 4 if nombre in ("Amazonas", "Amazon") or rank <= 2 else (3 if rank <= 4 else 2)
+        for ln in lineas(f["geometry"]):
+            if not dentro_caja(ln):
+                continue
+            d.line([px(x, y) for x, y in ln], fill=255, width=ancho)
+    rio = (np.asarray(rios_img) > 0) & tierra & ~lago
 
-    h[~tierra] = 0
-    h[rios] = 0
-    hm = Image.fromarray(h.astype(np.uint8))
-    hm.save(os.path.join(OUT, "peru_1024.png"))
+    lev = nivel(dem)
+    lev = np.where(tierra, np.maximum(lev, 1), 0)
 
-    # 4. Vista previa en color
-    prev = np.zeros((N, N, 3), np.uint8)
-    lv = h
-    def mix(c1, c2, t):
-        t = np.clip(t, 0, 1)[..., None]
-        return (np.array(c1) * (1 - t) + np.array(c2) * t).astype(np.uint8)
-    prev[:] = mix((214, 190, 140), (196, 168, 120), (lv - 3) / 30)                   # costa desierto
-    sel = este & (lv < 70)
-    prev[sel] = mix((46, 120, 60), (70, 140, 70), (lv - 20) / 50)[sel]              # selva
-    sier = lv >= 70
-    prev[sier] = mix((140, 130, 95), (120, 100, 80), (lv - 70) / 100)[sier]       # sierra
-    alto = lv >= 190
-    prev[alto] = mix((200, 200, 200), (250, 250, 252), (lv - 190) / 50)[alto]      # nevados
-    prev[(h == 0) & tierra] = (60, 120, 190)
-    prev[~tierra] = (40, 90, 160)
-    img = Image.fromarray(prev)
-    dr = ImageDraw.Draw(img)
-    from PIL import ImageFont
-    try:
-        fuente = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
-    except OSError:
-        fuente = None
-    dr.line([xy(*p) for p in PERU + [PERU[0]]], fill=(255, 255, 255), width=2)
-    ciudades = json.load(open(os.path.join(OUT, "ciudades.json"), encoding="utf-8"))
+    # Ríos: hundidos al mínimo de su vecindario para que el agua quede plana.
+    from scipy import ndimage
+    minimo = ndimage.minimum_filter(lev, size=7)
+    lev = np.where(rio, np.maximum(minimo, 1), lev)
+    # Lagos planos al nivel de su orilla más baja
+    if lago.any():
+        from scipy import ndimage
+        etiquetas, n = ndimage.label(lago)
+        for k in range(1, n + 1):
+            sel = etiquetas == k
+            borde = ndimage.binary_dilation(sel, iterations=2) & ~sel
+            h = np.floor(np.percentile(lev[borde], 20)) if borde.any() else np.floor(lev[sel].min())
+            lev[sel] = max(h, 1)
+    lev = np.clip(np.floor(lev), 0, 255).astype(np.uint8)
+    lev[mar] = 0
+
+    # Divisoria continental por fila: máximo del relieve suavizado
+    suave = ndimage.gaussian_filter(dem, 25)
+    oeste = np.zeros((N, N), bool)
+    cols = np.arange(N)
+    divisoria = np.zeros(N)
+    for r in range(N):
+        fila = suave[r].copy()
+        fila[cols < px(-81.5, 0)[0]] = -1  # no buscar en el mar
+        divisoria[r] = np.argmax(fila)
+    divisoria = ndimage.gaussian_filter1d(ndimage.median_filter(divisoria, 61), 15)
+    for r in range(N):
+        oeste[r, :int(divisoria[r])] = True
+    lat = NORTE - (np.arange(N) + 0.5) * DY
+    LAT = np.repeat(lat[:, None], N, axis=1)
+
+    zonas = np.full((N, N), Z_NORMAL, np.uint8)
+    chile = mascara_poligonos(paises, lambda p: p.get("ADM0_A3") == "CHL")
+    regional = ndimage.gaussian_filter(dem, 12)
+    desierto = tierra & oeste & (peru | chile) & (dem < 2000)
+    selva = tierra & ~oeste & (dem < 2700) & (regional < 2100)
+    # Selva del norte peruano (Jaén, Bagua) al oeste de la divisoria pero húmeda: dejar normal
+    sierra = tierra & ~desierto & ~selva & (dem >= 2000) & (dem < 4200)
+    puna = tierra & ~desierto & ~selva & (dem >= 4200)
+    zonas[desierto] = Z_DESIERTO
+    zonas[selva] = Z_SELVA
+    zonas[sierra] = Z_SIERRA
+    zonas[puna] = Z_PUNA
+    zonas[rio] = Z_RIO
+    zonas[lago] = Z_LAGO
+    zonas[mar] = Z_NORMAL
+
+    Image.fromarray(lev, "L").save(os.path.join(SALIDA, "peru_costa_sierra_selva.png"), optimize=True)
+    # casilla (x, y) = píxel (N-1-x, y): voltear horizontalmente
+    np.ascontiguousarray(zonas[:, ::-1]).tofile(os.path.join(SALIDA, "peru_costa_sierra_selva.zonas"))
+    print("niveles: max", int(lev.max()), "tierra", int(tierra.sum()), "rio", int(rio.sum()), "lago", int(lago.sum()))
+
+    # Ciudades
+    with open(os.path.join(AQUI, "ciudades.json"), encoding="utf-8") as f:
+        ciudades = json.load(f)
+    tam = {"grande": "GSTown.TOWN_SIZE_LARGE", "mediana": "GSTown.TOWN_SIZE_MEDIUM", "pequeña": "GSTown.TOWN_SIZE_SMALL"}
+    ok = tierra & ~rio & ~lago
+    filas = []
+    puntos = []
     for c in ciudades:
-        x, y = xy(c["lon"], c["lat"])
-        r = 6 if c["tam"] == "grande" else 4 if c["tam"] == "mediana" else 3
-        dr.ellipse([x - r, y - r, x + r, y + r], fill=(255, 215, 80), outline=(40, 30, 10))
-        if c["tam"] != "pequeña":
-            dr.text((x + 7, y - 8), c["nombre"], fill=(255, 255, 255), font=fuente, stroke_width=2, stroke_fill=(30, 30, 30))
-    img.save(os.path.join(OUT, "peru_vista_previa.png"))
-    print("costa/sierra/selva listo; tierra %.0f%%" % (100 * tierra.mean()))
+        x, y = px(c["lon"], c["lat"])
+        col, row = int(round(x)), int(round(y))
+        if not ok[row, col]:
+            mejor = None
+            for rr in range(-12, 13):
+                for cc in range(-12, 13):
+                    r2, c2 = row + rr, col + cc
+                    if 0 <= r2 < N and 0 <= c2 < N and ok[r2, c2]:
+                        dd = rr * rr + cc * cc
+                        if mejor is None or dd < mejor[0]:
+                            mejor = (dd, r2, c2)
+            if mejor:
+                _, row, col = mejor
+        puntos.append((c, col, row))
+        filas.append('\t{ n = "%s", x = %d, y = %d, tam = %s, ciudad = %s },' % (
+            c["nombre"], N - 1 - col, row, tam.get(c["tam"], "GSTown.TOWN_SIZE_SMALL"), "true" if c.get("ciudad") else "false"))
+
+    control = []
+    seco = tierra & ~rio & ~lago
+    for lon, la, agua in ((-79.5, -12.0, True), (-77.5, -16.5, True), (-73.0, -6.0, False), (-70.5, -12.0, False),
+                          (-76.5, -11.8, False), (-72.0, -14.0, False)):
+        x, y = px(lon, la)
+        c0, r0 = int(x), int(y)
+        if agua:
+            assert mar[r0, c0], (lon, la)
+        else:
+            # buscar una casilla seca rodeada de tierra seca (lejos de ríos)
+            for rr in range(0, 40):
+                if seco[r0 + rr - 3:r0 + rr + 4, c0 - 3:c0 + 4].all():
+                    r0 += rr
+                    break
+            else:
+                raise SystemExit("sin punto de control seco cerca de %s" % ((lon, la),))
+        control.append("\t{ x = %d, y = %d, agua = %s }," % (N - 1 - c0, r0, "true" if agua else "false"))
+
+    nut = "﻿/* Ciudades del mapa del Perú (%dx%d, relieve real). Generado por mapa_peru/generar.py */\n" % (N, N)
+    nut += "PERU_CIUDADES <- [\n" + "\n".join(filas) + "\n];\n\n"
+    nut += "/* Puntos para comprobar que se cargó el mapa del Perú (agua = mar). */\nPERU_CONTROL <- [\n" + "\n".join(control) + "\n];\n"
+    with open(os.path.join(SALIDA, "ciudades_peru.nut"), "w", encoding="utf-8") as f:
+        f.write(nut)
+
+    vista_previa(lev, zonas, mar, peru, puntos)
+
+
+def vista_previa(lev, zonas, mar, peru, puntos):
+    col = np.zeros((N, N, 3), np.float32)
+    colores = {Z_NORMAL: (122, 140, 78), Z_DESIERTO: (214, 186, 132), Z_SELVA: (48, 110, 52),
+               Z_SIERRA: (150, 128, 92), Z_PUNA: (176, 164, 136), Z_RIO: (52, 110, 170), Z_LAGO: (52, 110, 170)}
+    for z, c in colores.items():
+        col[zonas == z] = c
+    col[mar] = (36, 74, 130)
+    # sombreado del relieve
+    l = lev.astype(np.float32)
+    gx = np.zeros_like(l)
+    gx[:, 1:] = l[:, 1:] - l[:, :-1]
+    gy = np.zeros_like(l)
+    gy[1:, :] = l[1:, :] - l[:-1, :]
+    sombra = np.clip(1.0 - (gx + gy) * 0.12, 0.55, 1.35)
+    col = np.clip(col * sombra[..., None], 0, 255).astype(np.uint8)
+    img = Image.fromarray(col, "RGB")
+    # frontera del Perú
+    borde = np.asarray(Image.fromarray((peru * 255).astype(np.uint8)).filter(ImageFilter.FIND_EDGES)) > 0
+    a = np.asarray(img).copy()
+    a[borde] = (255, 255, 255)
+    img = Image.fromarray(a)
+    d = ImageDraw.Draw(img)
+    try:
+        fuente = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    except OSError:
+        fuente = ImageFont.load_default()
+    for c, x, y in puntos:
+        if c["tam"] == "grande" or c.get("ciudad"):
+            d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(255, 205, 60), outline=(0, 0, 0))
+            d.text((x + 9, y - 13), c["nombre"], fill=(255, 255, 255), font=fuente, stroke_width=3, stroke_fill=(0, 0, 0))
+        else:
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 205, 60), outline=(0, 0, 0))
+    img.save(os.path.join(SALIDA, "vista_previa.png"))
 
 
 if __name__ == "__main__":

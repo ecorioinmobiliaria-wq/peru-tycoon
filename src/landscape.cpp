@@ -985,8 +985,96 @@ static void GenerateTerrain(int type, uint flag)
 /** Peru Tycoon: height from which tropical land is treated as highland (sierra): no rainforest, few trees, rocky ground. */
 uint _tropic_highland_line = 11;
 
+/**
+ * Peru Tycoon: zone data for the real Peru map, one byte per tile in tile index order.
+ * Read from "<heightmap name>.zonas" next to the heightmap. Codes are written by
+ * media/perutycoon/fuente/mapa_peru/generar.py.
+ */
+enum PeruZone : uint8_t {
+	PZ_NORMAL = 0,     ///< Leave the tile alone.
+	PZ_DESERT = 1,     ///< Coastal desert.
+	PZ_RAINFOREST = 2, ///< Amazon rainforest (selva).
+	PZ_ROUGH = 3,      ///< Sierra: rough ground.
+	PZ_ROCKS = 4,      ///< Puna and high peaks: rocky ground.
+	PZ_RIVER = 5,      ///< River water.
+	PZ_LAKE = 6,       ///< Lake water (Titicaca).
+};
+static std::vector<uint8_t> _peru_zones;
+
+/** Load the zone data of the Peru map, if the heightmap being loaded is the Peru map. */
+static void LoadPeruZones()
+{
+	_peru_zones.clear();
+	const std::string &name = _file_to_saveload.name;
+	if (name.find("peru_costa_sierra_selva") == std::string::npos) return;
+	auto dot = name.rfind('.');
+	std::string path = (dot == std::string::npos ? name : name.substr(0, dot)) + ".zonas";
+	auto f = FileHandle::Open(path, "rb");
+	if (!f.has_value()) {
+		Debug(Facility::Misc, Severity::Warning, "[peru] zone file not found: {}", path);
+		return;
+	}
+	_peru_zones.resize(Map::Size());
+	size_t read = fread(_peru_zones.data(), 1, _peru_zones.size(), *f);
+	if (read != _peru_zones.size()) {
+		Debug(Facility::Misc, Severity::Warning, "[peru] zone file has wrong size: {} (map needs {})", read, _peru_zones.size());
+		_peru_zones.clear();
+	}
+}
+
+/** Apply the desert, rainforest and ground zones of the Peru map. */
+static void ApplyPeruZones()
+{
+	for (const auto tile : Map::Iterate()) {
+		if (!IsValidTile(tile) || IsTileType(tile, TileType::Water)) continue;
+		switch (_peru_zones[TileIndex(tile).base()]) {
+			case PZ_DESERT: SetTropicZone(tile, TropicZone::Desert); break;
+			case PZ_RAINFOREST: SetTropicZone(tile, TropicZone::Rainforest); break;
+			default: break;
+		}
+	}
+
+	for (uint i = 0; i != TILE_UPDATE_FREQUENCY; i++) {
+		if ((i % 64) == 0) IncreaseGeneratingWorldProgress(GenWorldProgress::Landscape);
+		RunTileLoop();
+	}
+
+	for (const auto tile : Map::Iterate()) {
+		if (!IsValidTile(tile) || !IsTileType(tile, TileType::Clear) || IsClearGround(tile, ClearGround::Desert)) continue;
+		uint r = GB(Random(), 0, 8);
+		switch (_peru_zones[TileIndex(tile).base()]) {
+			case PZ_ROUGH:
+				if (r < 150) MakeClear(tile, ClearGround::Rough, 3);
+				else if (r < 175) MakeClear(tile, ClearGround::Rocks, 3);
+				break;
+			case PZ_ROCKS:
+				if (r < 170) MakeClear(tile, ClearGround::Rocks, 3);
+				else MakeClear(tile, ClearGround::Rough, 3);
+				break;
+			default: break;
+		}
+	}
+}
+
+/** Turn the river and lake tiles of the Peru map into water where the slope allows it. */
+static void ApplyPeruWater()
+{
+	for (const auto tile : Map::Iterate()) {
+		uint8_t z = _peru_zones[TileIndex(tile).base()];
+		if (z != PZ_RIVER && z != PZ_LAKE) continue;
+		if (!IsValidTile(tile) || !IsTileType(tile, TileType::Clear)) continue;
+		Slope slope = GetTileSlope(tile);
+		if (slope != SLOPE_FLAT && (z == PZ_LAKE || !IsInclinedSlope(slope))) continue;
+		MakeRiver(tile, Random());
+	}
+}
+
 static void CreateDesertOrRainForest(uint desert_tropic_line)
 {
+	if (!_peru_zones.empty()) {
+		ApplyPeruZones();
+		return;
+	}
 
 	uint update_freq = Map::Size() / 4;
 
@@ -1642,11 +1730,13 @@ bool GenerateLandscape(uint8_t mode)
 	static constexpr uint GLS_OTHER = 0; ///< Extra steps for other landscapes
 	uint steps = (_settings_game.game_creation.landscape == LandscapeType::Tropic) ? GLS_TROPIC : GLS_OTHER;
 
+	_peru_zones.clear();
 	if (mode == GWM_HEIGHTMAP) {
 		SetGeneratingWorldProgress(GenWorldProgress::Landscape, steps + GLS_HEIGHTMAP);
 		if (!LoadHeightmap(_file_to_saveload.ftype.detailed, _file_to_saveload.name)) {
 			return false;
 		}
+		LoadPeruZones();
 		IncreaseGeneratingWorldProgress(GenWorldProgress::Landscape);
 	} else if (_settings_game.game_creation.land_generator == LG_TERRAGENESIS) {
 		SetGeneratingWorldProgress(GenWorldProgress::Landscape, steps + GLS_TERRAGENESIS);
@@ -1729,6 +1819,12 @@ bool GenerateLandscape(uint8_t mode)
 
 		default:
 			break;
+	}
+
+	if (!_peru_zones.empty()) {
+		ApplyPeruWater();
+		_peru_zones.clear();
+		_peru_zones.shrink_to_fit();
 	}
 
 	CreateRivers();

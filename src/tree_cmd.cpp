@@ -145,7 +145,7 @@ extern uint _tropic_highland_line;
 static TreeType GetRandomTreeType(TileIndex tile, uint seed)
 {
 	/* Peru Tycoon: few trees in the tropical highlands (sierra). */
-	if (_settings_game.game_creation.landscape == LandscapeType::Tropic && TileHeight(tile) >= _tropic_highland_line) {
+	if (_settings_game.game_creation.landscape == LandscapeType::Tropic && TileHeight(tile) >= _tropic_highland_line && GetTropicZone(tile) == TropicZone::Normal) {
 		if (seed > 18) return TREE_INVALID;
 		return static_cast<TreeType>(seed * TREE_COUNT_SUB_TROPICAL / 19 + TREE_SUB_TROPICAL);
 	}

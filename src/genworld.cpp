@@ -296,15 +296,15 @@ void GenerateWorld(GenWorldMode mode, uint size_x, uint size_y, bool reset_setti
 	if (HasModalProgress()) return;
 
 	/* Peru Tycoon: the bundled map of Peru always uses its own settings (tropical climate,
-	 * 1024x1024, Andes heights, no random towns or rivers; the Game Script founds the real cities). */
+	 * 2048x2048, real relief, no random towns or rivers; the Game Script founds the real cities). */
 	if (mode == GWM_HEIGHTMAP) {
 		std::string lower = _file_to_saveload.name;
 		std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return std::tolower(c); });
 		if (lower.find("peru_costa_sierra_selva") != std::string::npos) {
-			size_x = size_y = 1024;
+			size_x = size_y = 2048;
 			auto &gc = _settings_newgame.game_creation;
 			gc.landscape = LandscapeType::Tropic;
-			gc.heightmap_height = 40;
+			gc.heightmap_height = 255; // grey value = tile height (real relief, see generar.py)
 			gc.heightmap_rotation = HM_COUNTER_CLOCKWISE;
 			gc.desert_coverage = 12;
 			gc.amount_of_rivers = 0;

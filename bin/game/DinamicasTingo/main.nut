@@ -486,7 +486,7 @@ function DinamicasTingo::HandleEvents() {
 /* ---------- Mapa del Perú: ciudades reales ---------- */
 
 function DinamicasTingo::IsPeruMap() {
-	if (GSMap.GetMapSizeX() != 1024 || GSMap.GetMapSizeY() != 1024) return false;
+	if (GSMap.GetMapSizeX() != 2048 || GSMap.GetMapSizeY() != 2048) return false;
 	foreach (p in PERU_CONTROL) {
 		local tile = GSMap.GetTileIndex(p.x, p.y);
 		if (GSTile.IsWaterTile(tile) != p.agua) return false;
