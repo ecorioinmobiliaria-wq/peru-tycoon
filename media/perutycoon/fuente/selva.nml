@@ -1,0 +1,286 @@
+/*
+ * Peru Tycoon - Paquete "Selva Central" v1
+ * Mototaxi, combi, casas de la selva y granja avícola.
+ * (c) 2026 Iván Rivera - Peru Tycoon. Licencia GPL v2.
+ */
+
+grf {
+    grfid:    "PTS\01";
+    name:     string(STR_GRF_NAME);
+    desc:     string(STR_GRF_DESC);
+    version:  1;
+    min_compatible_version: 1;
+}
+
+cargotable { PASS, MAIL, GRAI, LVST }
+
+/* ------------------------------------------------------------ plantillas */
+template tmpl_veh_1x(x) {
+    [x,       0, 40, 32, -20, -22]
+}
+template tmpl_veh_4x(x) {
+    [x,       0, 160, 128, -80, -88]
+}
+template tmpl_veh8_1x() {
+    tmpl_veh_1x(0)   tmpl_veh_1x(41)  tmpl_veh_1x(82)  tmpl_veh_1x(123)
+    tmpl_veh_1x(164) tmpl_veh_1x(205) tmpl_veh_1x(246) tmpl_veh_1x(287)
+}
+template tmpl_veh8_4x() {
+    tmpl_veh_4x(0)   tmpl_veh_4x(164) tmpl_veh_4x(328) tmpl_veh_4x(492)
+    tmpl_veh_4x(656) tmpl_veh_4x(820) tmpl_veh_4x(984) tmpl_veh_4x(1148)
+}
+template tmpl_tile_1x() { [0, 0, 64, 64, -32, -31] }
+template tmpl_tile_4x() { [0, 0, 256, 256, -128, -124] }
+
+/* ------------------------------------------------------------ mototaxi */
+spriteset(set_mototaxi, "gfx/mototaxi_8bpp.png") { tmpl_veh8_1x() }
+alternative_sprites(set_mototaxi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/mototaxi_1x.png") { tmpl_veh8_1x() }
+alternative_sprites(set_mototaxi, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/mototaxi_4x.png") { tmpl_veh8_4x() }
+
+item(FEAT_ROADVEHS, mototaxi) {
+    property {
+        name:                         string(STR_MOTOTAXI);
+        climates_available:           ALL_CLIMATES;
+        introduction_date:            date(1950, 1, 1);
+        model_life:                   VEHICLE_NEVER_EXPIRES;
+        vehicle_life:                 12;
+        reliability_decay:            20;
+        refittable_cargo_classes:     bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        default_cargo_type:           PASS;
+        cargo_capacity:               3;
+        loading_speed:                3;
+        cost_factor:                  40;
+        running_cost_factor:          30;
+        running_cost_base:            RUNNING_COST_ROADVEH;
+        speed:                        50 km/h;
+        power:                        12 hp;
+        weight:                       0.4 ton;
+        tractive_effort_coefficient:  0.3;
+        sprite_id:                    SPRITE_ID_NEW_ROADVEH;
+        length:                       5;
+    }
+    graphics {
+        default: set_mototaxi;
+    }
+}
+
+/* ------------------------------------------------------------ combi */
+spriteset(set_combi, "gfx/combi_8bpp.png") { tmpl_veh8_1x() }
+alternative_sprites(set_combi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/combi_1x.png") { tmpl_veh8_1x() }
+alternative_sprites(set_combi, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/combi_4x.png") { tmpl_veh8_4x() }
+
+item(FEAT_ROADVEHS, combi) {
+    property {
+        name:                         string(STR_COMBI);
+        climates_available:           ALL_CLIMATES;
+        introduction_date:            date(1955, 1, 1);
+        model_life:                   VEHICLE_NEVER_EXPIRES;
+        vehicle_life:                 15;
+        reliability_decay:            18;
+        refittable_cargo_classes:     bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        default_cargo_type:           PASS;
+        cargo_capacity:               16;
+        loading_speed:                6;
+        cost_factor:                  90;
+        running_cost_factor:          70;
+        running_cost_base:            RUNNING_COST_ROADVEH;
+        speed:                        90 km/h;
+        power:                        110 hp;
+        weight:                       2.5 ton;
+        tractive_effort_coefficient:  0.3;
+        sprite_id:                    SPRITE_ID_NEW_ROADVEH;
+        length:                       7;
+    }
+    graphics {
+        default: set_combi;
+    }
+}
+
+/* ------------------------------------------------------------ casas de la selva */
+spriteset(set_casa_selva, "gfx/casa_selva_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_selva, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/casa_selva_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_selva, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/casa_selva_4x.png") { tmpl_tile_4x() }
+spriteset(set_casa_azul, "gfx/casa_selva_azul_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_azul, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/casa_selva_azul_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_azul, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/casa_selva_azul_4x.png") { tmpl_tile_4x() }
+spriteset(set_casa_verde, "gfx/casa_selva_verde_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_verde, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/casa_selva_verde_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_verde, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/casa_selva_verde_4x.png") { tmpl_tile_4x() }
+spriteset(set_casa_material, "gfx/casa_material_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_material, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/casa_material_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_casa_material, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/casa_material_4x.png") { tmpl_tile_4x() }
+
+spritelayout sl_casa_selva {
+    ground   { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: set_casa_selva; xextent: 16; yextent: 16; zextent: 24; }
+}
+spritelayout sl_casa_azul {
+    ground   { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: set_casa_azul; xextent: 16; yextent: 16; zextent: 24; }
+}
+spritelayout sl_casa_verde {
+    ground   { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: set_casa_verde; xextent: 16; yextent: 16; zextent: 24; }
+}
+spritelayout sl_casa_material {
+    ground   { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: set_casa_material; xextent: 16; yextent: 16; zextent: 28; }
+}
+
+item(FEAT_HOUSES, casa_selva) {
+    property {
+        substitute:           0;
+        name:                 string(STR_CASA_SELVA);
+        building_flags:       bitmask(HOUSE_FLAG_NOT_SLOPED);
+        years_available:      [1900, 2100];
+        minimum_lifetime:     30;
+        population:           12;
+        accepted_cargos:      [[PASS, 1/8], [MAIL, 1/8]];
+        local_authority_impact: 60;
+        removal_cost_multiplier: 20;
+        probability:          5;
+        availability_mask:    [bitmask(TOWNZONE_EDGE, TOWNZONE_OUTSKIRT, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES];
+        building_class:       1;
+    }
+    graphics { default: sl_casa_selva; }
+}
+
+item(FEAT_HOUSES, casa_azul) {
+    property {
+        substitute:           0;
+        name:                 string(STR_CASA_SELVA);
+        building_flags:       bitmask(HOUSE_FLAG_NOT_SLOPED);
+        years_available:      [1900, 2100];
+        minimum_lifetime:     30;
+        population:           12;
+        accepted_cargos:      [[PASS, 1/8], [MAIL, 1/8]];
+        local_authority_impact: 60;
+        removal_cost_multiplier: 20;
+        probability:          4;
+        availability_mask:    [bitmask(TOWNZONE_EDGE, TOWNZONE_OUTSKIRT, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES];
+        building_class:       1;
+    }
+    graphics { default: sl_casa_azul; }
+}
+
+item(FEAT_HOUSES, casa_verde) {
+    property {
+        substitute:           0;
+        name:                 string(STR_CASA_SELVA);
+        building_flags:       bitmask(HOUSE_FLAG_NOT_SLOPED);
+        years_available:      [1900, 2100];
+        minimum_lifetime:     30;
+        population:           12;
+        accepted_cargos:      [[PASS, 1/8], [MAIL, 1/8]];
+        local_authority_impact: 60;
+        removal_cost_multiplier: 20;
+        probability:          4;
+        availability_mask:    [bitmask(TOWNZONE_EDGE, TOWNZONE_OUTSKIRT, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES];
+        building_class:       1;
+    }
+    graphics { default: sl_casa_verde; }
+}
+
+item(FEAT_HOUSES, casa_material) {
+    property {
+        substitute:           2;
+        name:                 string(STR_CASA_MATERIAL);
+        building_flags:       bitmask(HOUSE_FLAG_NOT_SLOPED);
+        years_available:      [1950, 2100];
+        minimum_lifetime:     40;
+        population:           30;
+        accepted_cargos:      [[PASS, 2/8], [MAIL, 1/8]];
+        local_authority_impact: 90;
+        removal_cost_multiplier: 40;
+        probability:          6;
+        availability_mask:    [bitmask(TOWNZONE_OUTER_SUBURB, TOWNZONE_INNER_SUBURB, TOWNZONE_CENTRE), ALL_CLIMATES];
+        building_class:       2;
+    }
+    graphics { default: sl_casa_material; }
+}
+
+/* ------------------------------------------------------------ granja avícola */
+spriteset(set_galpon, "gfx/galpon_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_galpon, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/galpon_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_galpon, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/galpon_4x.png") { tmpl_tile_4x() }
+spriteset(set_galpon_silo, "gfx/galpon_silo_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_galpon_silo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/galpon_silo_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_galpon_silo, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/galpon_silo_4x.png") { tmpl_tile_4x() }
+spriteset(set_oficina, "gfx/oficina_8bpp.png") { tmpl_tile_1x() }
+alternative_sprites(set_oficina, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/oficina_1x.png") { tmpl_tile_1x() }
+alternative_sprites(set_oficina, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/oficina_4x.png") { tmpl_tile_4x() }
+
+spritelayout sl_galpon {
+    ground   { sprite: GROUNDSPRITE_CONCRETE; }
+    building { sprite: set_galpon; xextent: 16; yextent: 16; zextent: 12; }
+}
+spritelayout sl_galpon_silo {
+    ground   { sprite: GROUNDSPRITE_CONCRETE; }
+    building { sprite: set_galpon_silo; xextent: 16; yextent: 16; zextent: 16; }
+}
+spritelayout sl_oficina {
+    ground   { sprite: GROUNDSPRITE_CONCRETE; }
+    building { sprite: set_oficina; xextent: 16; yextent: 16; zextent: 20; }
+}
+
+item(FEAT_INDUSTRYTILES, tile_galpon) {
+    property {
+        substitute:       0;
+        accepted_cargos:  [[GRAI, 8/8]];
+        land_shape_flags: 0;
+    }
+    graphics { default: sl_galpon; }
+}
+item(FEAT_INDUSTRYTILES, tile_galpon_silo) {
+    property {
+        substitute:       0;
+        accepted_cargos:  [[GRAI, 8/8]];
+        land_shape_flags: 0;
+    }
+    graphics { default: sl_galpon_silo; }
+}
+item(FEAT_INDUSTRYTILES, tile_oficina) {
+    property {
+        substitute:       0;
+        accepted_cargos:  [[GRAI, 8/8]];
+        land_shape_flags: 0;
+    }
+    graphics { default: sl_oficina; }
+}
+
+tilelayout layout_granja_1 {
+    0, 0: tile_oficina;
+    0, 1: tile_galpon_silo;
+    1, 0: tile_galpon;
+    1, 1: tile_galpon;
+    2, 0: tile_galpon;
+    2, 1: tile_galpon_silo;
+}
+tilelayout layout_granja_2 {
+    0, 0: tile_oficina;
+    1, 0: tile_galpon_silo;
+    2, 0: tile_galpon;
+    0, 1: tile_galpon;
+    1, 1: tile_galpon;
+    2, 1: tile_galpon;
+    0, 2: tile_galpon_silo;
+}
+
+item(FEAT_INDUSTRIES, granja_avicola) {
+    property {
+        substitute:           INDUSTRYTYPE_TEMPERATE_ARCTIC_FARM;
+        name:                 string(STR_GRANJA);
+        nearby_station_name:  string(STR_GRANJA_ESTACION);
+        layouts:              [layout_granja_1, layout_granja_2];
+        life_type:            IND_LIFE_TYPE_ORGANIC;
+        cargo_types:          [accept_cargo("GRAI", produce_cargo("LVST", 1)), produce_cargo("LVST", 9)];
+        min_cargo_distr:      5;
+        prob_map_gen:         5;
+        prob_in_game:         4;
+        map_colour:           209;
+        fund_cost_multiplier: 160;
+        remove_cost_multiplier: 80;
+    }
+}

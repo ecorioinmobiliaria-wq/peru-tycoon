@@ -52,13 +52,22 @@ jobs:
           -DOPTION_USE_NSIS=ON
         cmake --build . --target openttd
 
-    - name: Incluir gráficos libres (OpenGFX)
+    - name: Incluir gráficos, sonidos y música libres
       shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
         cd build/baseset
         curl -L https://cdn.openttd.org/opengfx-releases/8.0/opengfx-8.0-all.zip -o opengfx.zip
-        unzip -o opengfx.zip
-        rm opengfx.zip
+        curl -L https://cdn.openttd.org/opensfx-releases/1.0.3/opensfx-1.0.3-all.zip -o opensfx.zip
+        curl -L https://cdn.openttd.org/openmsx-releases/0.4.2/openmsx-0.4.2-all.zip -o openmsx.zip
+        for z in opengfx.zip opensfx.zip openmsx.zip; do unzip -o "$z"; rm "$z"; done
+        # Gráficos en alta definición (OpenGFX2 High Def), elegidos por defecto en Peru Tycoon
+        gh release download --repo OpenTTD/OpenGFX2 --pattern "*HighDef*" --dir hd || echo "OpenGFX2 HD no disponible"
+        if ls hd/*.zip >/dev/null 2>&1; then unzip -o hd/*.zip; fi
+        if ls hd/*.tar >/dev/null 2>&1; then mv hd/*.tar .; fi
+        rm -rf hd
+        ls -la
 
     - name: Empaquetar (zip + instalador)
       shell: bash

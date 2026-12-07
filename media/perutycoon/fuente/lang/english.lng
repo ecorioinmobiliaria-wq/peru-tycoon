@@ -1,0 +1,9 @@
+##grflangid 0x01
+STR_GRF_NAME            :Peru Tycoon - Selva Central
+STR_GRF_DESC            :Mototaxi, combi, jungle houses and poultry farm for Peru Tycoon. (c) 2026 Ivan Rivera, GPL v2.
+STR_MOTOTAXI            :Mototaxi
+STR_COMBI               :Combi
+STR_CASA_SELVA          :Jungle house
+STR_CASA_MATERIAL       :Brick house
+STR_GRANJA              :Poultry Farm
+STR_GRANJA_ESTACION     :{STRING} Poultry Farm

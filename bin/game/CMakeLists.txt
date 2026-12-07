@@ -37,6 +37,17 @@ foreach(GS_COMPAT_SOURCE_FILE IN LISTS GS_COMPAT_SOURCE_FILES)
     list(APPEND GS_COMPAT_BINARY_FILES ${GS_COMPAT_BINARY_FILE})
 endforeach()
 
+# Peru Tycoon: bundled NewGRF packs
+file(GLOB PT_NEWGRF_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/media/perutycoon/*.grf)
+foreach(PT_NEWGRF IN LISTS PT_NEWGRF_FILES)
+    get_filename_component(PT_NEWGRF_NAME "${PT_NEWGRF}" NAME)
+    add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/newgrf/${PT_NEWGRF_NAME}
+            COMMAND ${CMAKE_COMMAND} -E copy ${PT_NEWGRF} ${CMAKE_BINARY_DIR}/newgrf/${PT_NEWGRF_NAME}
+            MAIN_DEPENDENCY ${PT_NEWGRF}
+            COMMENT "Copying NewGRF ${PT_NEWGRF_NAME}")
+    list(APPEND GS_COMPAT_BINARY_FILES ${CMAKE_BINARY_DIR}/newgrf/${PT_NEWGRF_NAME})
+endforeach()
+
 # Create a new target which copies all compat files
 add_custom_target(gs_compat_files
         DEPENDS ${GS_COMPAT_BINARY_FILES}

@@ -1,0 +1,9 @@
+##grflangid 0x55
+STR_GRF_NAME            :Peru Tycoon - Selva Central
+STR_GRF_DESC            :Mototaxi, combi, casas de la selva y granja avícola para Peru Tycoon. (c) 2026 Iván Rivera, GPL v2.
+STR_MOTOTAXI            :Mototaxi
+STR_COMBI               :Combi
+STR_CASA_SELVA          :Casa de la selva
+STR_CASA_MATERIAL       :Casa de material noble
+STR_GRANJA              :Granja avícola
+STR_GRANJA_ESTACION     :Granja avícola de {STRING}

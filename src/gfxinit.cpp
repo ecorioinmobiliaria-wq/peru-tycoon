@@ -506,6 +506,12 @@ template <>
 		/* Skip unusable sets */
 		if (c->GetNumMissing() != 0) continue;
 
+		/* Peru Tycoon: the high definition OpenGFX2 set is the default when it is installed. */
+		if (c->name == "OpenGFX2 High Def") {
+			best = c.get();
+			break;
+		}
+
 		if (IsBetter(c.get())) best = c.get();
 	}
 

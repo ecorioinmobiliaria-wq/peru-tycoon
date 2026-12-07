@@ -253,7 +253,7 @@ struct MainWindow : Window
 		this->DrawWidgets();
 		if (_game_mode == GameMode::Menu) {
 			/* Peru Tycoon: title drawn as text (logo sprites are part of the base graphics set). */
-			int title_y = ScaleGUITrad(50);
+			int title_y = ScaleGUITrad(14);
 			int shadow = ScaleGUITrad(2);
 			DrawString(shadow, this->width - 1 + shadow, title_y + shadow, STR_INTRO_TITLE, TextColour::Black, AlignmentH::Centre, false, FontSize::Large);
 			DrawString(0, this->width - 1, title_y, STR_INTRO_TITLE, TextColour::Gold, AlignmentH::Centre, false, FontSize::Large);
@@ -549,6 +549,13 @@ void SetupColoursAndInitialWindow()
 		for (Shade j : EnumRange(Shade::End)) {
 			SetColourGradient(i, j, PixelColour{b[0xC6 + to_underlying(j)]});
 		}
+	}
+
+	/* Peru Tycoon: the standard grey windows use the brand's green instead. */
+	for (Shade j : EnumRange(Shade::End)) {
+		SetColourGradient(Colours::Grey, j, GetColourGradient(Colours::DarkGreen, j));
+		SetColourGradient(Colours::Brown, j, GetColourGradient(Colours::DarkGreen, j));
+		SetColourGradient(Colours::Orange, j, GetColourGradient(Colours::Green, j));
 	}
 
 	new MainWindow(_main_window_desc);
