@@ -53,10 +53,11 @@ item(FEAT_ROADVEHS, mototaxi) {
         cost_factor:                  40;
         running_cost_factor:          30;
         running_cost_base:            RUNNING_COST_ROADVEH;
-        speed:                        50 km/h;
-        power:                        12 hp;
-        weight:                       0.4 ton;
-        tractive_effort_coefficient:  0.3;
+        speed:                        60 km/h;
+        power:                        60 hp;
+        weight:                       0.5 ton;
+        tractive_effort_coefficient:  0.8;
+        air_drag_coefficient:         0.1;
         sprite_id:                    SPRITE_ID_NEW_ROADVEH;
         length:                       5;
     }
@@ -87,9 +88,9 @@ item(FEAT_ROADVEHS, combi) {
         running_cost_factor:          70;
         running_cost_base:            RUNNING_COST_ROADVEH;
         speed:                        90 km/h;
-        power:                        110 hp;
+        power:                        160 hp;
         weight:                       2.5 ton;
-        tractive_effort_coefficient:  0.3;
+        tractive_effort_coefficient:  0.5;
         sprite_id:                    SPRITE_ID_NEW_ROADVEH;
         length:                       7;
     }
