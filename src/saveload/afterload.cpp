@@ -717,6 +717,10 @@ bool AfterLoadGame()
 		return false;
 	}
 
+	/* Peru Tycoon: the title game is loaded once before the NewGRFs are scanned, and again after the scan.
+	 * Missing NewGRFs in that first load are expected, so do not warn or pause in the menu. */
+	if (_game_mode == GameMode::Menu) gcf_res = GRFListCompatibility::AllGood;
+
 	switch (gcf_res) {
 		case GRFListCompatibility::Compatible: ShowErrorMessage(GetEncodedString(STR_NEWGRF_COMPATIBLE_LOAD_WARNING), {}, WarningLevel::Critical); break;
 		case GRFListCompatibility::NotFound:  ShowErrorMessage(GetEncodedString(STR_NEWGRF_DISABLED_WARNING), {}, WarningLevel::Critical); _pause_mode = PauseMode::Error; break;
