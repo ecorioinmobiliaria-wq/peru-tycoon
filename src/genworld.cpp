@@ -300,14 +300,20 @@ void GenerateWorld(GenWorldMode mode, uint size_x, uint size_y, bool reset_setti
 	if (mode == GWM_HEIGHTMAP) {
 		std::string lower = _file_to_saveload.name;
 		std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return std::tolower(c); });
-		if (lower.find("peru_costa_sierra_selva") != std::string::npos) {
+		/* Peru Tycoon maps: heightmaps named "peru_*.png" with real relief and a ".zonas" file. */
+		auto slash = lower.find_last_of("/\\");
+		std::string base = slash == std::string::npos ? lower : lower.substr(slash + 1);
+		if (base.starts_with("peru_")) {
 			size_x = size_y = 2048;
+			/* Regional maps: few random industries, the game script places the real ones. */
+			if (base.starts_with("peru_region_")) _settings_newgame.difficulty.industry_density = IndustryDensity::VeryLow;
 			auto &gc = _settings_newgame.game_creation;
 			gc.landscape = LandscapeType::Tropic;
 			gc.heightmap_height = 255; // grey value = tile height (real relief, see generar.py)
 			gc.heightmap_rotation = HM_COUNTER_CLOCKWISE;
 			gc.desert_coverage = 12;
 			gc.amount_of_rivers = 0;
+			gc.oil_refinery_limit = 64; // Pucallpa has a real refinery far from the map edge
 			gc.custom_town_number = 1;
 			_settings_newgame.difficulty.number_towns = 4; // custom
 			_settings_newgame.construction.map_height_limit = 0;

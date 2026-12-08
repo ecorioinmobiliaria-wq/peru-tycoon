@@ -2266,6 +2266,8 @@ STR_INTRO_NEW_GAME                                              :{BLACK}New Game
 STR_INTRO_PLAY_PERU                                             :{BLACK}Play in Peru
 STR_INTRO_TOOLTIP_PLAY_PERU                                     :{BLACK}Start a game right away on the map of Peru: coast, Andes and jungle, with the real cities
 STR_INTRO_PERU_MAP_MISSING                                      :{WHITE}The map of Peru was not found. Reinstall Peru Tycoon
+STR_INTRO_PLAY_REGION                                           :{BLACK}Play in Huanuco and Pucallpa
+STR_INTRO_TOOLTIP_PLAY_REGION                                   :{BLACK}Regional map of Huanuco, Tingo Maria and Pucallpa: tourism, river and road transport, oil, timber, fruit and mining
 STR_INTRO_LOAD_GAME                                             :{BLACK}Load Game
 STR_INTRO_PLAY_SCENARIO                                         :{BLACK}Play Scenario
 STR_INTRO_PLAY_HEIGHTMAP                                        :{BLACK}Play Heightmap

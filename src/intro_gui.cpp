@@ -88,6 +88,26 @@ struct IntroGameViewportCommand {
 };
 
 
+/**
+ * Peru Tycoon: start a new game on one of our heightmaps right away, without the map settings window.
+ * @param file File name of the heightmap in the heightmap folder.
+ */
+static void StartPeruTycoonMap(const std::string &file)
+{
+	_is_network_server = false;
+	std::string path = FioFindFullPath(Subdirectory::Heightmap, file);
+	if (path.empty()) {
+		ShowErrorMessage(GetEncodedString(STR_INTRO_PERU_MAP_MISSING), {}, WarningLevel::Error);
+		return;
+	}
+	auto [ft, title] = FiosGetHeightmapListCallback(SaveLoadOperation::Load, path, ".png");
+	_file_to_saveload.name = path;
+	_file_to_saveload.title = GetEncodedString(STR_JUST_RAW_STRING, title);
+	_file_to_saveload.SetMode(ft, SaveLoadOperation::Load);
+	_settings_newgame.game_creation.generation_seed = InteractiveRandom();
+	_switch_mode = SwitchMode::StartHeightmap;
+}
+
 struct SelectGameWindow : public Window {
 	/** Vector of viewport commands parsed. */
 	std::vector<IntroGameViewportCommand> intro_viewport_commands{};
@@ -313,21 +333,13 @@ struct SelectGameWindow : public Window {
 				_is_network_server = false;
 				ShowSaveLoadDialog(AbstractFileType::Heightmap,SaveLoadOperation::Load);
 				break;
-			case WID_SGI_PLAY_PERU: {
-				_is_network_server = false;
-				std::string path = FioFindFullPath(Subdirectory::Heightmap, "peru_costa_sierra_selva.png");
-				if (path.empty()) {
-					ShowErrorMessage(GetEncodedString(STR_INTRO_PERU_MAP_MISSING), {}, WarningLevel::Error);
-					break;
-				}
-				auto [ft, title] = FiosGetHeightmapListCallback(SaveLoadOperation::Load, path, ".png");
-				_file_to_saveload.name = path;
-				_file_to_saveload.title = GetEncodedString(STR_JUST_RAW_STRING, title);
-				_file_to_saveload.SetMode(ft, SaveLoadOperation::Load);
-				_settings_newgame.game_creation.generation_seed = InteractiveRandom();
-				_switch_mode = SwitchMode::StartHeightmap;
+			case WID_SGI_PLAY_PERU:
+				StartPeruTycoonMap("peru_costa_sierra_selva.png");
 				break;
-			}
+
+			case WID_SGI_PLAY_REGION:
+				StartPeruTycoonMap("peru_region_huanuco_pucallpa.png");
+				break;
 			case WID_SGI_EDIT_SCENARIO:
 				_is_network_server = false;
 				StartScenarioEditor();
@@ -364,6 +376,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_select_game_widgets 
 			/* Single player */
 			NWidget(NWID_VERTICAL), SetPIP(0, WidgetDimensions::unscaled.vsep_normal, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_PERU), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SHOW_COUNTOURS, STR_INTRO_PLAY_PERU, STR_INTRO_TOOLTIP_PLAY_PERU), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
+				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_REGION), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SHOW_COUNTOURS, STR_INTRO_PLAY_REGION, STR_INTRO_TOOLTIP_PLAY_REGION), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_GENERATE_GAME), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_LANDSCAPING, STR_INTRO_NEW_GAME, STR_INTRO_TOOLTIP_NEW_GAME), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_HEIGHTMAP), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SHOW_COUNTOURS, STR_INTRO_PLAY_HEIGHTMAP, STR_INTRO_TOOLTIP_PLAY_HEIGHTMAP), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_SCENARIO), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SUBSIDIES, STR_INTRO_PLAY_SCENARIO, STR_INTRO_TOOLTIP_PLAY_SCENARIO), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),

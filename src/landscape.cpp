@@ -1006,7 +1006,8 @@ static void LoadPeruZones()
 {
 	_peru_zones.clear();
 	const std::string &name = _file_to_saveload.name;
-	if (name.find("peru_costa_sierra_selva") == std::string::npos) return;
+	auto slash = name.find_last_of("/\\");
+	if (name.compare(slash == std::string::npos ? 0 : slash + 1, 5, "peru_") != 0) return;
 	auto dot = name.rfind('.');
 	std::string path = (dot == std::string::npos ? name : name.substr(0, dot)) + ".zonas";
 	auto f = FileHandle::Open(path, "rb");

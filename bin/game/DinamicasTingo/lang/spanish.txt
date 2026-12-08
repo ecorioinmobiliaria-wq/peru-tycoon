@@ -38,3 +38,5 @@ STR_STORY_1                     :{BLACK}Los pueblos crecen según el porcentaje 
 STR_STORY_2                     :{BLACK}Las ciudades grandes ademas piden mercancias (y comida en clima ártico o tropical). Si no las reciben, dejan de crecer. Abre la ventana del pueblo para ver qué le falta.
 STR_STORY_3                     :{BLACK}Cada enero recibes tres metas: valor de empresa, carga entregada y pueblos atendidos. Cada meta cumplida paga un premio en dinero.
 STR_STORY_4                     :{BLACK}Durante el año pueden ocurrir auges económicos, nuevas industrias y subsidios especiales. Revisa las tablas de clasificación para comparar empresas y pueblos.
+STR_NEWS_REGION                 :{BIG_FONT}{BLACK}Huánuco y Pucallpa{}{}{BLACK}Conecta Tingo María, Huánuco y Pucallpa. Cada pasajero que lleves a un pueblo turístico (Tingo María, Pucallpa, Huánuco, Oxapampa, Pozuzo, La Unión) te paga un bono de turismo. Los carteles con * marcan los atractivos.
+STR_NEWS_TURISMO                :{BLACK}Temporada turística: tus vehículos llevaron {NUM} turistas a la región este año.

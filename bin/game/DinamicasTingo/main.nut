@@ -4,6 +4,7 @@
  */
 
 require("ciudades_peru.nut");
+require("region_huanuco.nut");
 
 class DinamicasTingo extends GSController {
 	/* Estado guardado en la partida */
@@ -15,6 +16,8 @@ class DinamicasTingo extends GSController {
 	story_page = -1;
 	welcomed = false;
 	peru_done = false;
+	mapa = "";             // "peru", "region" o "" (mapa al azar)
+	turistas = null;       // "c<id>" -> turistas llevados este año a pueblos turísticos
 
 	/* Estado de trabajo (se recalcula al cargar) */
 	cargo_pax = -1;
@@ -32,6 +35,7 @@ class DinamicasTingo extends GSController {
 		this.league_elements = [];
 		this.town_scores = {};
 		this.town_needs = {};
+		this.turistas = {};
 	}
 }
 
@@ -230,6 +234,7 @@ function DinamicasTingo::UpdateGoals() {
 }
 
 function DinamicasTingo::NewYear(year) {
+	TourismYear();
 	foreach (c in Companies()) {
 		local key = "c" + c;
 		if (key in this.goals) {
@@ -485,13 +490,20 @@ function DinamicasTingo::HandleEvents() {
 
 /* ---------- Mapa del Perú: ciudades reales ---------- */
 
-function DinamicasTingo::IsPeruMap() {
+function DinamicasTingo::MapMatches(control) {
 	if (GSMap.GetMapSizeX() != 2048 || GSMap.GetMapSizeY() != 2048) return false;
-	foreach (p in PERU_CONTROL) {
+	foreach (p in control) {
 		local tile = GSMap.GetTileIndex(p.x, p.y);
 		if (GSTile.IsWaterTile(tile) != p.agua) return false;
 	}
 	return true;
+}
+
+/** Qué mapa de Peru Tycoon es este: "peru", "region" o "". */
+function DinamicasTingo::DetectMap() {
+	if (MapMatches(PERU_CONTROL)) return "peru";
+	if (MapMatches(REGION_HUANUCO.control)) return "region";
+	return "";
 }
 
 function DinamicasTingo::FoundPeruCity(c) {
@@ -514,16 +526,128 @@ function DinamicasTingo::FoundPeruCity(c) {
 	return false;
 }
 
-function DinamicasTingo::FoundPeruCities() {
+function DinamicasTingo::FoundCities(lista, inicio) {
 	local ok = 0;
-	foreach (c in PERU_CIUDADES) {
+	foreach (c in lista) {
 		if (FoundPeruCity(c)) ok++;
 	}
-	GSLog.Info("Mapa del Peru: " + ok + " de " + PERU_CIUDADES.len() + " ciudades fundadas");
-	SafeSend({ tipo = "mapa_peru", ciudades = ok });
-	/* Empezar mirando Lima (la primera ciudad de la lista) */
-	local lima = PERU_CIUDADES[0];
-	GSViewport.ScrollEveryoneTo(GSMap.GetTileIndex(lima.x, lima.y));
+	GSLog.Info("Mapa: " + ok + " de " + lista.len() + " ciudades fundadas");
+	SafeSend({ tipo = "mapa_peru", mapa = this.mapa, ciudades = ok });
+	foreach (c in lista) {
+		if (c.n == inicio) {
+			GSViewport.ScrollEveryoneTo(GSMap.GetTileIndex(c.x, c.y));
+			break;
+		}
+	}
+}
+
+/** Tipo de industria por su papel, buscando por etiqueta de carga (los nombres cambian con el idioma). */
+function DinamicasTingo::CargoLabels(list) {
+	local out = [];
+	foreach (c, _ in list) out.append(GSCargo.GetCargoLabel(c));
+	return out;
+}
+
+/** Tipo de industria por su papel, buscando por etiqueta de carga (los nombres cambian con el idioma). */
+function DinamicasTingo::IndustryTypeFor(papel) {
+	foreach (t, _ in GSIndustryTypeList()) {
+		local prod = CargoLabels(GSIndustryType.GetProducedCargo(t));
+		local acc = CargoLabels(GSIndustryType.GetAcceptedCargo(t));
+		local raw = GSIndustryType.IsRawIndustry(t);
+		local p = function(l, lista) {
+			foreach (x in lista) if (x == l) return true;
+			return false;
+		};
+		switch (papel) {
+			case "pozo":       if (raw && p("OIL_", prod)) return t; break;
+			case "refineria":  if (p("OIL_", acc)) return t; break;
+			case "platano":    if (raw && p("FRUT", prod)) return t; break;
+			case "caucho":     if (raw && p("RUBR", prod)) return t; break;
+			case "maiz":       if (raw && p("MAIZ", prod)) return t; break;
+			case "cobre":      if (raw && p("CORE", prod)) return t; break;
+			case "aserradero": if (p("WOOD", prod)) return t; break;
+			case "alimentos":  if (p("FOOD", prod)) return t; break;
+			case "fabrica":    if (p("GOOD", prod) && p("RUBR", acc)) return t; break;
+		}
+	}
+	return null;
+}
+
+function DinamicasTingo::BuildIndustries(lista) {
+	local ok = 0;
+	local tipos = {};
+	foreach (i in lista) {
+		if (!(i.tipo in tipos)) tipos[i.tipo] <- IndustryTypeFor(i.tipo);
+		local t = tipos[i.tipo];
+		if (t == null) { GSLog.Warning("Sin tipo de industria para " + i.tipo); continue; }
+		local hecho = false;
+		for (local r = 0; r <= 24 && !hecho; r += 2) {
+			for (local dx = -r; dx <= r && !hecho; dx += 2) {
+				for (local dy = -r; dy <= r && !hecho; dy += 2) {
+					if (dx != r && dx != -r && dy != r && dy != -r) continue;
+					local tile = GSMap.GetTileIndex(i.x + dx, i.y + dy);
+					if (!GSMap.IsValidTile(tile)) continue;
+					hecho = GSIndustryType.BuildIndustry(t, tile);
+				}
+			}
+		}
+		if (hecho) ok++; else GSLog.Warning("No se pudo construir " + i.tipo + " en " + i.x + "," + i.y);
+	}
+	GSLog.Info("Industrias de la región: " + ok + " de " + lista.len());
+}
+
+function DinamicasTingo::PlaceAttractions(lista) {
+	foreach (a in lista) GSSign.BuildSign(GSMap.GetTileIndex(a.x, a.y), "* " + a.n);
+}
+
+/** Pueblo por nombre (o null). */
+function DinamicasTingo::TownByName(nombre) {
+	foreach (t, _ in GSTownList()) {
+		if (GSTown.GetName(t) == nombre) return t;
+	}
+	return null;
+}
+
+/** Turismo: cada pasajero llevado a un pueblo turístico paga un bono a la empresa. */
+function DinamicasTingo::Tourism() {
+	if (this.mapa != "region" || this.cargo_pax == -1) return;
+	foreach (c in Companies()) {
+		local key = "c" + c;
+		if (!(key in this.turistas)) this.turistas[key] <- 0;
+		local bono_total = 0;
+		local hq = GSCompany.GetCompanyHQ(c);
+		foreach (tz in REGION_HUANUCO.turismo) {
+			local t = TownByName(tz.n);
+			if (t == null) continue;
+			local n = GSCargoMonitor.GetTownDeliveryAmount(c, this.cargo_pax, t, true);
+			if (n <= 0) continue;
+			this.turistas[key] += n;
+			bono_total += n * tz.bono;
+		}
+		if (bono_total > 0) GSCompany.ChangeBankBalance(c, bono_total, GSCompany.EXPENSES_OTHER, GSMap.IsValidTile(hq) ? hq : GSMap.GetTileIndex(1, 1));
+	}
+}
+
+function DinamicasTingo::TourismYear() {
+	if (this.mapa != "region") return;
+	foreach (c in Companies()) {
+		local key = "c" + c;
+		local n = (key in this.turistas) ? this.turistas[key] : 0;
+		if (n > 0) GSNews.Create(GSNews.NT_GENERAL, GSText(GSText.STR_NEWS_TURISMO, n), c, GSNews.NR_NONE, 0);
+		this.turistas[key] <- 0;
+	}
+}
+
+function DinamicasTingo::SetupMap() {
+	this.mapa = DetectMap();
+	if (this.mapa == "peru") {
+		FoundCities(PERU_CIUDADES, "Lima");
+	} else if (this.mapa == "region") {
+		FoundCities(REGION_HUANUCO.ciudades, REGION_HUANUCO.inicio);
+		BuildIndustries(REGION_HUANUCO.industrias);
+		PlaceAttractions(REGION_HUANUCO.atractivos);
+		GSNews.Create(GSNews.NT_GENERAL, GSText(GSText.STR_NEWS_REGION), GSCompany.COMPANY_INVALID, GSNews.NR_NONE, 0);
+	}
 }
 
 /* ---------- Ciclo principal ---------- */
@@ -532,13 +656,14 @@ function DinamicasTingo::Monthly() {
 	UpdateTowns();
 	UpdateGoals();
 	MonthlyEvents();
+	Tourism();
 	UpdateLeagues();
 	SendStatus("reporte_mensual");
 }
 
 function DinamicasTingo::Start() {
 	DetectCargos();
-	if (!this.peru_done && Cfg("mapa_peru") == 1 && IsPeruMap()) FoundPeruCities();
+	if (!this.peru_done && Cfg("mapa_peru") == 1) SetupMap();
 	this.peru_done = true;
 	SetupStory();
 	local d = GSDate.GetCurrentDate();
@@ -579,7 +704,7 @@ function DinamicasTingo::Save() {
 		goals = this.goals, goals_done = this.goals_done,
 		league_companies = this.league_companies, league_towns = this.league_towns,
 		league_elements = this.league_elements, story_page = this.story_page, welcomed = this.welcomed,
-		peru_done = this.peru_done
+		peru_done = this.peru_done, mapa = this.mapa, turistas = this.turistas
 	};
 }
 
@@ -592,4 +717,6 @@ function DinamicasTingo::Load(version, data) {
 	if ("story_page" in data) this.story_page = data.story_page;
 	if ("welcomed" in data) this.welcomed = data.welcomed;
 	if ("peru_done" in data) this.peru_done = data.peru_done;
+	if ("mapa" in data) this.mapa = data.mapa;
+	if ("turistas" in data) this.turistas = data.turistas;
 }

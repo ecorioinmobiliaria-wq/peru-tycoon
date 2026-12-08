@@ -39,3 +39,5 @@ STR_STORY_1                     :{BLACK}Towns grow according to the share of pas
 STR_STORY_2                     :{BLACK}Large towns also require goods (and food in arctic or tropical climates). Without them they stop growing. Open the town window to see what is missing.
 STR_STORY_3                     :{BLACK}Every January you receive three goals: company value, cargo delivered and towns served. Each completed goal pays a cash reward.
 STR_STORY_4                     :{BLACK}During the year there may be economic booms, new industries and special subsidies. Check the league tables to compare companies and towns.
+STR_NEWS_REGION                 :{BIG_FONT}{BLACK}Huanuco and Pucallpa{}{}{BLACK}Connect Tingo Maria, Huanuco and Pucallpa. Every passenger you take to a tourist town (Tingo Maria, Pucallpa, Huanuco, Oxapampa, Pozuzo, La Union) pays you a tourism bonus. The signs with * mark the attractions.
+STR_NEWS_TURISMO                :{BLACK}Tourist season: your vehicles brought {NUM} tourists to the region this year.
