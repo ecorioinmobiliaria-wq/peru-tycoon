@@ -521,6 +521,9 @@ function DinamicasTingo::FoundPeruCities() {
 	}
 	GSLog.Info("Mapa del Peru: " + ok + " de " + PERU_CIUDADES.len() + " ciudades fundadas");
 	SafeSend({ tipo = "mapa_peru", ciudades = ok });
+	/* Empezar mirando Lima (la primera ciudad de la lista) */
+	local lima = PERU_CIUDADES[0];
+	GSViewport.ScrollEveryoneTo(GSMap.GetTileIndex(lima.x, lima.y));
 }
 
 /* ---------- Ciclo principal ---------- */

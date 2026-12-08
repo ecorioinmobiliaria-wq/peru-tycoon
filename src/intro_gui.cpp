@@ -22,7 +22,13 @@
 #include "landscape.h"
 #include "strings_func.h"
 #include "fios.h"
+#include "fileio_func.h"
+#include "saveload/saveload_func.h"
+#include "openttd.h"
+#include "settings_type.h"
+#include "core/random_func.hpp"
 #include "gfx_func.h"
+#include "zoom_func.h"
 #include "core/string_consumer.hpp"
 #include "language.h"
 #include "rev.h"
@@ -91,6 +97,15 @@ struct SelectGameWindow : public Window {
 	uint cur_viewport_command_time = 0;
 	uint mouse_idle_time = 0;
 	Point mouse_idle_pos{};
+
+	Point OnInitialPosition(int16_t sm_width, int16_t sm_height, [[maybe_unused]] int window_number) override
+	{
+		/* Peru Tycoon: keep the menu below the logo that is drawn at the top of the screen. */
+		Point pt{(_screen.width - sm_width) / 2, (_screen.height - sm_height) / 2};
+		int logo_bottom = ScaleGUITrad(8) + GetSpriteSize(4836).height + GetCharacterHeight(FontSize::Normal) + ScaleGUITrad(10);
+		pt.y = std::max<int>(pt.y, logo_bottom);
+		return pt;
+	}
 
 	/**
 	 * Find and parse all viewport command signs.
@@ -298,6 +313,21 @@ struct SelectGameWindow : public Window {
 				_is_network_server = false;
 				ShowSaveLoadDialog(AbstractFileType::Heightmap,SaveLoadOperation::Load);
 				break;
+			case WID_SGI_PLAY_PERU: {
+				_is_network_server = false;
+				std::string path = FioFindFullPath(Subdirectory::Heightmap, "peru_costa_sierra_selva.png");
+				if (path.empty()) {
+					ShowErrorMessage(GetEncodedString(STR_INTRO_PERU_MAP_MISSING), {}, WarningLevel::Error);
+					break;
+				}
+				auto [ft, title] = FiosGetHeightmapListCallback(SaveLoadOperation::Load, path, ".png");
+				_file_to_saveload.name = path;
+				_file_to_saveload.title = GetEncodedString(STR_JUST_RAW_STRING, title);
+				_file_to_saveload.SetMode(ft, SaveLoadOperation::Load);
+				_settings_newgame.game_creation.generation_seed = InteractiveRandom();
+				_switch_mode = SwitchMode::StartHeightmap;
+				break;
+			}
 			case WID_SGI_EDIT_SCENARIO:
 				_is_network_server = false;
 				StartScenarioEditor();
@@ -333,6 +363,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_select_game_widgets 
 
 			/* Single player */
 			NWidget(NWID_VERTICAL), SetPIP(0, WidgetDimensions::unscaled.vsep_normal, 0),
+				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_PERU), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SHOW_COUNTOURS, STR_INTRO_PLAY_PERU, STR_INTRO_TOOLTIP_PLAY_PERU), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_GENERATE_GAME), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_LANDSCAPING, STR_INTRO_NEW_GAME, STR_INTRO_TOOLTIP_NEW_GAME), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_HEIGHTMAP), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SHOW_COUNTOURS, STR_INTRO_PLAY_HEIGHTMAP, STR_INTRO_TOOLTIP_PLAY_HEIGHTMAP), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),
 				NWidget(WWT_PUSHIMGTEXTBTN, Colours::Orange, WID_SGI_PLAY_SCENARIO), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_SUBSIDIES, STR_INTRO_PLAY_SCENARIO, STR_INTRO_TOOLTIP_PLAY_SCENARIO), SetAlignment({AlignmentH::Start, AlignmentV::Middle}), SetFill(1, 0),

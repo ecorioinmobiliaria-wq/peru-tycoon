@@ -16,6 +16,7 @@ enum SelectGameIntroWidgets : WidgetID {
 	WID_SGI_LOAD_GAME,             ///< Load game button.
 	WID_SGI_PLAY_SCENARIO,         ///< Play scenario button.
 	WID_SGI_PLAY_HEIGHTMAP,        ///< Play heightmap button.
+	WID_SGI_PLAY_PERU,             ///< Peru Tycoon: start a game on the Peru map right away.
 	WID_SGI_EDIT_SCENARIO,         ///< Edit scenario button.
 	WID_SGI_PLAY_NETWORK,          ///< Play network button.
 	WID_SGI_BASESET_SELECTION,     ///< Baseset selection.

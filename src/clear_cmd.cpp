@@ -354,11 +354,21 @@ static void TileLoop_Clear(TileIndex tile)
  * @param allow_water Whether to consider plain water tiles.
  * @return true if the tile may have rocks.
  */
+/**
+ * Peru Tycoon: the rainforest stays lush, without patches of rough ground or rocks.
+ * @param tile The tile index.
+ * @return true if the tile is in the rainforest zone of a tropic map.
+ */
+static bool IsLushRainforest(TileIndex tile)
+{
+	return _settings_game.game_creation.landscape == LandscapeType::Tropic && GetTropicZone(tile) == TropicZone::Rainforest;
+}
+
 static bool TileMayHaveRocks(TileIndex tile, bool allow_water)
 {
 	if (!IsValidTile(tile)) return false;
 	switch (GetTileType(tile)) {
-		case TileType::Clear: return true;
+		case TileType::Clear: return !IsLushRainforest(tile);
 		case TileType::Water: return IsCoast(tile) || (allow_water && (IsSea(tile) || IsRiver(tile)));
 		default: return false;
 	}
@@ -415,7 +425,7 @@ void GenerateRocks(TileIndex tile, uint32_t count)
  */
 static bool TileMayHaveRough(TileIndex tile)
 {
-	return IsTileType(tile, TileType::Clear) && !IsClearGround(tile, ClearGround::Desert);
+	return IsTileType(tile, TileType::Clear) && !IsClearGround(tile, ClearGround::Desert) && !IsLushRainforest(tile);
 }
 
 /**

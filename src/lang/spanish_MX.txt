@@ -2223,6 +2223,9 @@ STR_INTRO_TITLE                                                 :PERU TYCOON
 STR_INTRO_SUBTITLE                                              :Tu imperio de transporte en el Perú
 
 STR_INTRO_NEW_GAME                                              :{BLACK}Nueva partida
+STR_INTRO_PLAY_PERU                                             :{BLACK}Jugar en el Perú
+STR_INTRO_TOOLTIP_PLAY_PERU                                     :{BLACK}Empieza ya una partida en el mapa del Perú: costa, sierra y selva, con las ciudades reales
+STR_INTRO_PERU_MAP_MISSING                                      :{WHITE}No se encontró el mapa del Perú. Vuelve a instalar Peru Tycoon
 STR_INTRO_LOAD_GAME                                             :{BLACK}Cargar partida
 STR_INTRO_PLAY_SCENARIO                                         :{BLACK}Jugar mapa personalizado
 STR_INTRO_PLAY_HEIGHTMAP                                        :{BLACK}Jugar mapa de alturas

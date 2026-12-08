@@ -1044,11 +1044,12 @@ static void ApplyPeruZones()
 		uint r = GB(Random(), 0, 8);
 		switch (_peru_zones[TileIndex(tile).base()]) {
 			case PZ_ROUGH:
-				if (r < 150) MakeClear(tile, ClearGround::Rough, 3);
-				else if (r < 175) MakeClear(tile, ClearGround::Rocks, 3);
+				/* Sierra: no bright grass, only dry ground with ichu and some stones. */
+				if (r < 225) MakeClear(tile, ClearGround::Rough, 3);
+				else MakeClear(tile, ClearGround::Rocks, 3);
 				break;
 			case PZ_ROCKS:
-				if (r < 170) MakeClear(tile, ClearGround::Rocks, 3);
+				if (r < 140) MakeClear(tile, ClearGround::Rocks, 3);
 				else MakeClear(tile, ClearGround::Rough, 3);
 				break;
 			default: break;

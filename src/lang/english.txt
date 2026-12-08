@@ -2263,6 +2263,9 @@ STR_INTRO_TITLE                                                 :PERU TYCOON
 STR_INTRO_SUBTITLE                                              :Transport empire of Peru
 
 STR_INTRO_NEW_GAME                                              :{BLACK}New Game
+STR_INTRO_PLAY_PERU                                             :{BLACK}Play in Peru
+STR_INTRO_TOOLTIP_PLAY_PERU                                     :{BLACK}Start a game right away on the map of Peru: coast, Andes and jungle, with the real cities
+STR_INTRO_PERU_MAP_MISSING                                      :{WHITE}The map of Peru was not found. Reinstall Peru Tycoon
 STR_INTRO_LOAD_GAME                                             :{BLACK}Load Game
 STR_INTRO_PLAY_SCENARIO                                         :{BLACK}Play Scenario
 STR_INTRO_PLAY_HEIGHTMAP                                        :{BLACK}Play Heightmap
