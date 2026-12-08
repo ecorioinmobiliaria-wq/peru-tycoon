@@ -685,6 +685,8 @@ Company *DoStartupNewCompany(bool is_ai, CompanyID company = CompanyID::Invalid(
 /** Start a new competitor company if possible. */
 TimeoutTimer<TimerGameTick> _new_competitor_timeout({ TimerGameTick::Priority::CompetitorTimeout, 0 }, []() {
 	if (_game_mode == GameMode::Menu || !AI::CanStartNew()) return;
+	/* Peru Tycoon: with no AI installed, do not start the 'dummy' AI that only shows an error. */
+	if (AI::GetUniqueInfoList()->empty()) return;
 	if (_networking && Company::GetNumItems() >= _settings_client.network.max_companies) return;
 	if (_settings_game.difficulty.competitors_interval == 0) return;
 
@@ -816,7 +818,7 @@ void OnTick_Companies()
 			}
 
 			size_t num_companies = Company::GetNumItems();
-			for (auto i = 0; i < _settings_game.difficulty.max_no_competitors; i++) {
+			for (auto i = 0; i < _settings_game.difficulty.max_no_competitors && !AI::GetUniqueInfoList()->empty(); i++) {
 				if (_networking && num_companies++ >= _settings_client.network.max_companies) break;
 				if (num_ais++ >= _settings_game.difficulty.max_no_competitors) break;
 				Command<Commands::CompanyControl>::Post(CompanyCtrlAction::NewAI, CompanyID::Invalid(), {}, ClientID::Invalid);

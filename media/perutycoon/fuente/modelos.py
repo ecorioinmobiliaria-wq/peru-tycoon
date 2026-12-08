@@ -17,23 +17,37 @@ def place(scene, cx, cy, ang, along, side, z0, length, width, height, color, top
 
 
 # ----------------------------------------------------------------------------- vehículos
-def mototaxi(ang, color=(200, 30, 35)):
+def mototaxi(ang, color=(206, 34, 30)):
+    """Bajaj RE de cabina cerrada, como los de Tingo María: frente rojo, carrocería blanca, techo blanco."""
     s = Scene()
-    negro, gris, lona = (30, 30, 32), (120, 120, 125), (35, 60, 140)
-    # ruedas traseras (eje doble) y delantera
-    for side in (-2.0, 2.0):
-        place(s, 0, 0, ang, -1.6, side, 0, 1.8, 0.6, 1.6, negro)
-    place(s, 0, 0, ang, 3.0, 0, 0, 1.6, 0.5, 1.6, negro)
-    # cabina trasera (asiento) y piso
-    place(s, 0, 0, ang, -1.0, 0, 1.2, 3.6, 4.2, 1.6, color)
-    place(s, 0, 0, ang, -1.6, 0, 2.8, 2.2, 4.0, 1.4, shade(color, 0.85))   # respaldo
-    # moto delantera: chasis, tanque, manubrio
-    place(s, 0, 0, ang, 1.6, 0, 1.2, 2.8, 1.0, 1.0, color)
-    place(s, 0, 0, ang, 2.6, 0, 2.2, 0.8, 2.4, 0.4, gris)
-    # postes y toldo
-    for a, sd in ((-2.6, -1.9), (-2.6, 1.9), (0.6, -1.9), (0.6, 1.9)):
-        place(s, 0, 0, ang, a, sd, 2.4, 0.25, 0.25, 2.8, gris, outline=False)
-    place(s, 0, 0, ang, -1.0, 0, 5.2, 4.2, 4.6, 0.5, lona, top=shade(lona, 1.15))
+    negro, llanta, aro = (24, 24, 26), (38, 38, 40), (170, 170, 176)
+    blanco, vidrio = (238, 238, 234), (48, 62, 80)
+    gris, faro = (95, 95, 100), (255, 236, 150)
+    rojo_osc = shade(color, 0.78)
+    W = 3.0     # ancho de la carrocería
+    # ruedas: dos atrás, una adelante (con guardabarros rojo)
+    for side in (-1.45, 1.45):
+        place(s, 0, 0, ang, -1.9, side, 0, 1.8, 0.5, 1.8, llanta)
+    place(s, 0, 0, ang, 2.7, 0, 0, 1.7, 0.5, 1.7, llanta)
+    place(s, 0, 0, ang, 2.7, 0, 1.6, 2.0, 0.9, 0.4, color)
+    # piso y zócalo rojo
+    place(s, 0, 0, ang, -0.3, 0, 0.9, 5.2, W - 0.4, 0.6, gris)
+    place(s, 0, 0, ang, -0.6, 0, 1.5, 4.4, W, 1.4, color)
+    # carrocería blanca
+    place(s, 0, 0, ang, -0.6, 0, 2.9, 4.4, W, 1.8, blanco)
+    # frente rojo (trompa) con faros y parrilla
+    place(s, 0, 0, ang, 1.95, 0, 1.4, 0.9, 2.2, 3.4, color)
+    place(s, 0, 0, ang, 2.42, -0.65, 3.4, 0.15, 0.45, 0.6, faro, outline=False)
+    place(s, 0, 0, ang, 2.42, 0.65, 3.4, 0.15, 0.45, 0.6, faro, outline=False)
+    place(s, 0, 0, ang, 2.42, 0, 2.2, 0.15, 1.2, 0.7, negro, outline=False)
+    # ventanas, parabrisas y parante
+    place(s, 0, 0, ang, -0.9, 0, 4.7, 3.6, W + 0.02, 2.1, vidrio)
+    place(s, 0, 0, ang, 1.35, 0, 4.4, 0.45, W - 0.3, 2.4, vidrio)
+    place(s, 0, 0, ang, 1.0, 0, 4.7, 0.3, W + 0.04, 2.1, color, outline=False)
+    place(s, 0, 0, ang, -2.7, 0, 2.9, 0.3, W + 0.06, 3.9, rojo_osc, outline=False)
+    # techo blanco con borde negro
+    place(s, 0, 0, ang, -0.5, 0, 6.8, 4.6, W + 0.2, 0.4, negro, outline=False)
+    place(s, 0, 0, ang, -0.5, 0, 7.2, 4.3, W - 0.1, 0.4, blanco, top=(246, 246, 242))
     return s
 
 

@@ -518,7 +518,18 @@ function DinamicasTingo::FoundPeruCity(c) {
 				if (dx != r && dx != -r && dy != r && dy != -r) continue;   // solo el anillo de radio r
 				local tile = GSMap.GetTileIndex(c.x + dx, c.y + dy);
 				if (!GSMap.IsValidTile(tile) || GSTile.IsWaterTile(tile)) continue;
-				if (GSTown.FoundTown(tile, c.tam, c.ciudad, layout, c.n)) return true;
+				if (GSTown.FoundTown(tile, c.tam, c.ciudad, layout, c.n)) {
+					local t = TownByName(c.n);
+					if (t != null) {
+						/* Población inicial al doble: se agregan casas hasta duplicarla (o hasta 4 intentos) */
+						local meta = GSTown.GetPopulation(t) * 2;
+						for (local k = 0; k < 4 && GSTown.GetPopulation(t) < meta; k++) {
+							GSTown.ExpandTown(t, GSTown.GetHouseCount(t));
+						}
+						GSLog.Info(c.n + ": " + GSTown.GetPopulation(t) + " habitantes (meta " + meta + ")");
+					}
+					return true;
+				}
 			}
 		}
 	}

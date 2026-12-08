@@ -306,7 +306,7 @@ void GenerateWorld(GenWorldMode mode, uint size_x, uint size_y, bool reset_setti
 		if (base.starts_with("peru_")) {
 			size_x = size_y = 2048;
 			/* Regional maps: few random industries, the game script places the real ones. */
-			if (base.starts_with("peru_region_")) _settings_newgame.difficulty.industry_density = IndustryDensity::VeryLow;
+			if (base.starts_with("peru_region_")) _settings_newgame.difficulty.industry_density = IndustryDensity::Low;
 			auto &gc = _settings_newgame.game_creation;
 			gc.landscape = LandscapeType::Tropic;
 			gc.heightmap_height = 255; // grey value = tile height (real relief, see generar.py)
