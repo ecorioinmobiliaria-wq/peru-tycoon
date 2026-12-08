@@ -3163,6 +3163,9 @@ void CheckIndustries()
 		if (chance == 0 || !force_at_least_one) continue; // Types that are not available can be skipped.
 
 		const IndustrySpec *is = GetIndustrySpec(it);
+		/* Peru Tycoon: water supply and water towers only fit in desert towns; maps without
+		 * a desert (like the Huanuco region) are fine without them, so do not warn. */
+		if (is->check_proc == IndustryCheck::Water || is->behaviour.Test(IndustryBehaviour::OnlyInTown)) continue;
 		ShowErrorMessage(GetEncodedString(STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES, is->name),
 			GetEncodedString(STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES_EXPLANATION), WarningLevel::Warning);
 

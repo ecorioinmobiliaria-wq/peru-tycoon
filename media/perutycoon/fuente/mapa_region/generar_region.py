@@ -110,6 +110,39 @@ def entradas_de_rios(dem):
     return out
 
 
+def nivel_suave(m):
+    """Metros -> altura de casilla para el mapa regional: pocos niveles, montañas más bajas y anchas."""
+    m = np.asarray(m, dtype=np.float32)
+    tramos = [(0, 1), (400, 2), (1500, 6), (2500, 10), (4000, 15), (6700, 20)]
+    out = np.ones_like(m)
+    for (m0, n0), (m1, n1) in zip(tramos, tramos[1:]):
+        sel = (m > m0) & (m <= m1)
+        out[sel] = n0 + (m[sel] - m0) / (m1 - m0) * (n1 - n0)
+    out[m > tramos[-1][0]] = tramos[-1][1]
+    return out
+
+
+def aplanar_pueblos(lev):
+    """Llano alrededor de cada pueblo, con borde suave."""
+    radios = {"grande": 34, "mediana": 22, "pequeña": 14}
+    yy, xx = np.mgrid[0:N, 0:N]
+    out = lev.copy()
+    for c in R["ciudades"]:
+        x, y = px(c["lon"], c["lat"])
+        r = radios[c["tam"]]
+        r0, r1 = int(max(y - r * 2, 0)), int(min(y + r * 2, N))
+        c0, c1 = int(max(x - r * 2, 0)), int(min(x + r * 2, N))
+        sub = out[r0:r1, c0:c1]
+        d = np.sqrt((yy[r0:r1, c0:c1] - y) ** 2 + (xx[r0:r1, c0:c1] - x) ** 2)
+        dentro = d <= r
+        if not dentro.any():
+            continue
+        h = np.median(sub[dentro])
+        t = np.clip((d - r) / r, 0, 1)  # 0 dentro, 1 a 2r
+        out[r0:r1, c0:c1] = h * (1 - t) + sub * t
+    return out
+
+
 def acumulacion(dem):
     """Área de drenaje (en píxeles) por dirección de máxima pendiente (D8) sobre el relieve suavizado."""
     h = rellenar_hoyos(ndimage.gaussian_filter(dem, 2.0).astype(np.float64))
@@ -183,7 +216,11 @@ def main():
     lago = np.asarray(img) > 0
     rio &= ~lago
 
-    lev = nivel(dem)
+    # Relieve más suave para jugar: se suaviza el relieve y se comprime la altura (menos niveles),
+    # y se aplana el terreno alrededor de cada pueblo para que tenga espacio para crecer.
+    suave = ndimage.gaussian_filter(dem, 3.0)
+    lev = nivel_suave(suave)
+    lev = aplanar_pueblos(lev)
     minimo = ndimage.minimum_filter(lev, size=7)
     lev = np.where(rio, np.maximum(minimo, 1), lev)
     if lago.any():
