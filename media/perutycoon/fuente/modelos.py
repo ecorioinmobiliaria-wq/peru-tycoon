@@ -18,37 +18,34 @@ def place(scene, cx, cy, ang, along, side, z0, length, width, height, color, top
 
 # ----------------------------------------------------------------------------- vehículos
 def mototaxi(ang, color=(206, 34, 30)):
-    """Bajaj RE de cabina cerrada, como los de Tingo María: frente rojo, carrocería blanca, techo blanco."""
-    s = Scene()
-    negro, llanta, aro = (24, 24, 26), (38, 38, 40), (170, 170, 176)
-    blanco, vidrio = (238, 238, 234), (48, 62, 80)
+    """Bajaj RE de cabina cerrada, como los de Tingo María: frente rojo redondeado, carrocería blanca, techo blanco."""
+    from forma import Modelo, rrect, encoger
+    m = Modelo(ang)
+    blanco, vidrio = (238, 238, 234), (60, 80, 102)
     gris, faro = (95, 95, 100), (255, 236, 150)
-    rojo_osc = shade(color, 0.78)
-    W = 3.0     # ancho de la carrocería
-    # ruedas: dos atrás, una adelante (con guardabarros rojo)
-    for side in (-1.45, 1.45):
-        place(s, 0, 0, ang, -1.9, side, 0, 1.8, 0.5, 1.8, llanta)
-    place(s, 0, 0, ang, 2.7, 0, 0, 1.7, 0.5, 1.7, llanta)
-    place(s, 0, 0, ang, 2.7, 0, 1.6, 2.0, 0.9, 0.4, color)
-    # piso y zócalo rojo
-    place(s, 0, 0, ang, -0.3, 0, 0.9, 5.2, W - 0.4, 0.6, gris)
-    place(s, 0, 0, ang, -0.6, 0, 1.5, 4.4, W, 1.4, color)
-    # carrocería blanca
-    place(s, 0, 0, ang, -0.6, 0, 2.9, 4.4, W, 1.8, blanco)
-    # frente rojo (trompa) con faros y parrilla
-    place(s, 0, 0, ang, 1.95, 0, 1.4, 0.9, 2.2, 3.4, color)
-    place(s, 0, 0, ang, 2.42, -0.65, 3.4, 0.15, 0.45, 0.6, faro, outline=False)
-    place(s, 0, 0, ang, 2.42, 0.65, 3.4, 0.15, 0.45, 0.6, faro, outline=False)
-    place(s, 0, 0, ang, 2.42, 0, 2.2, 0.15, 1.2, 0.7, negro, outline=False)
-    # ventanas, parabrisas y parante
-    place(s, 0, 0, ang, -0.9, 0, 4.7, 3.6, W + 0.02, 2.1, vidrio)
-    place(s, 0, 0, ang, 1.35, 0, 4.4, 0.45, W - 0.3, 2.4, vidrio)
-    place(s, 0, 0, ang, 1.0, 0, 4.7, 0.3, W + 0.04, 2.1, color, outline=False)
-    place(s, 0, 0, ang, -2.7, 0, 2.9, 0.3, W + 0.06, 3.9, rojo_osc, outline=False)
-    # techo blanco con borde negro
-    place(s, 0, 0, ang, -0.5, 0, 6.8, 4.6, W + 0.2, 0.4, negro, outline=False)
-    place(s, 0, 0, ang, -0.5, 0, 7.2, 4.3, W - 0.1, 0.4, blanco, top=(246, 246, 242))
-    return s
+    for s in (-1.35, 1.35):
+        m.rueda(-1.9, s, 0.85, 0.45)
+    m.rueda(2.75, 0, 0.8, 0.4)
+    m.loft(rrect(1.9, 0.9, 0.4, 3, 2.75), 1.55, rrect(1.6, 0.8, 0.35, 3, 2.75), 1.95, color)      # guardabarros
+    piso = rrect(5.4, 2.6, 0.6, 3, -0.3)
+    m.loft(piso, 0.9, piso, 1.4, gris, tapa=False)
+    cab = rrect(4.6, 3.0, 0.9, 4, -0.5)
+    m.loft(encoger(cab, 0.1, 0.1, 0.12), 1.4, cab, 2.0, shade(color, 0.92), tapa=False)
+    m.loft(cab, 2.0, cab, 2.9, color, tapa=False)
+    m.loft(cab, 2.9, cab, 4.6, blanco, tapa=False)
+    # trompa roja redondeada
+    tr = rrect(1.5, 2.3, 0.7, 4, 2.0)
+    m.loft(tr, 1.4, encoger(tr, 0.35, 0.0, 0.15), 4.4, color, techo=shade(color, 1.08))
+    m.frente(2.77, -1.0, -0.45, 3.4, 3.9, faro)
+    m.frente(2.77, 0.45, 1.0, 3.4, 3.9, faro)
+    m.frente(2.79, -0.55, 0.55, 2.0, 2.6, (30, 30, 32))
+    # vidrios con parabrisas inclinado y techo curvo
+    m.loft(encoger(cab, 0.03, 0.03, 0.04), 4.6, encoger(cab, 0.55, 0.15, 0.2), 6.6, vidrio, tapa=False)
+    m.costado(0.45, 0.75, 1.42, 4.7, 6.5, color)
+    m.loft(encoger(cab, 0.5, 0.1, 0.15), 6.6, encoger(cab, 0.4, 0.0, 0.05), 6.9, (30, 30, 32), tapa=False)
+    m.loft(encoger(cab, 0.4, 0.0, 0.05), 6.9, encoger(cab, 0.9, 0.5, 0.55), 7.4, blanco, techo=(248, 248, 244))
+    m.frente(-2.82, -1.2, 1.2, 2.2, 2.6, (150, 26, 24))
+    return m
 
 
 def combi(ang, base=None, franja=None):
