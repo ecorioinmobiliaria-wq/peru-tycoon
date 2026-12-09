@@ -138,7 +138,7 @@ item(FEAT_HOUSES, casa_selva) {
         years_available:      [1900, 2100];
         minimum_lifetime:     30;
         population:           12;
-        accepted_cargos:      [[PASS, 1/8], [MAIL, 1/8]];
+        accepted_cargos:      [[PASS, 4/8], [MAIL, 2/8]];
         local_authority_impact: 60;
         removal_cost_multiplier: 20;
         probability:          5;
@@ -156,7 +156,7 @@ item(FEAT_HOUSES, casa_azul) {
         years_available:      [1900, 2100];
         minimum_lifetime:     30;
         population:           12;
-        accepted_cargos:      [[PASS, 1/8], [MAIL, 1/8]];
+        accepted_cargos:      [[PASS, 4/8], [MAIL, 2/8]];
         local_authority_impact: 60;
         removal_cost_multiplier: 20;
         probability:          4;
@@ -174,7 +174,7 @@ item(FEAT_HOUSES, casa_verde) {
         years_available:      [1900, 2100];
         minimum_lifetime:     30;
         population:           12;
-        accepted_cargos:      [[PASS, 1/8], [MAIL, 1/8]];
+        accepted_cargos:      [[PASS, 4/8], [MAIL, 2/8]];
         local_authority_impact: 60;
         removal_cost_multiplier: 20;
         probability:          4;
@@ -192,7 +192,7 @@ item(FEAT_HOUSES, casa_material) {
         years_available:      [1950, 2100];
         minimum_lifetime:     40;
         population:           30;
-        accepted_cargos:      [[PASS, 2/8], [MAIL, 1/8]];
+        accepted_cargos:      [[PASS, 6/8], [MAIL, 3/8]];
         local_authority_impact: 90;
         removal_cost_multiplier: 40;
         probability:          6;

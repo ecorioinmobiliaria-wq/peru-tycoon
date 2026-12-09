@@ -1,0 +1,16 @@
+##grflangid 0x04
+STR_GRF_NAME            :Peru Tycoon - Transporte del Perú
+STR_GRF_DESC            :Vehículos modernos para Peru Tycoon: combi, buses, camión, tren, lanchas y aviones. (c) 2026 Iván Rivera, GPL v2.
+STR_COMBI_MODERNA       :Combi moderna
+STR_BUS_URBANO          :Bus urbano
+STR_BUS_2PISOS          :Bus interprovincial de dos pisos
+STR_CAMION              :Camión de carga
+STR_FURGONETA           :Furgoneta de correo
+STR_LOCOMOTORA          :Locomotora diésel andina
+STR_COCHE               :Coche de pasajeros andino
+STR_VAGON               :Vagón de carga
+STR_PEQUE               :Peque-peque
+STR_LANCHA              :Lancha fluvial
+STR_CHATA               :Chata de carga
+STR_AVION_REGIONAL      :Avión regional turbohélice
+STR_AVION_JET           :Avión jet de pasajeros

@@ -1,0 +1,15 @@
+/*
+ * Peru Tycoon - "Transporte del Perú" v1
+ * Vehículos modernos: combi, buses, camión, furgoneta, tren tipo PeruRail,
+ * peque-peque, lancha fluvial, chata, avión regional y avión jet.
+ * (c) 2026 Iván Rivera - Peru Tycoon. Licencia GPL v2.
+ */
+grf {
+    grfid:    "PTV\01";
+    name:     string(STR_GRF_NAME);
+    desc:     string(STR_GRF_DESC);
+    version:  1;
+    min_compatible_version: 1;
+}
+cargotable { PASS, MAIL, GOOD }
+railtypetable { RAIL }

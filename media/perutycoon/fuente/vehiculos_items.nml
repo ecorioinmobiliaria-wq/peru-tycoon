@@ -1,0 +1,144 @@
+/* ---------------------------------------------------------------- carretera */
+item(FEAT_ROADVEHS, combi_moderna) {
+    property {
+        name: string(STR_COMBI_MODERNA); climates_available: ALL_CLIMATES;
+        introduction_date: date(1985, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 15; reliability_decay: 15;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS); non_refittable_cargo_classes: bitmask(); default_cargo_type: PASS;
+        cargo_capacity: 15; loading_speed: 6; cost_factor: 80; running_cost_factor: 60; running_cost_base: RUNNING_COST_ROADVEH;
+        speed: 100 km/h; power: 150 hp; weight: 2.5 ton; tractive_effort_coefficient: 0.5;
+        sprite_id: SPRITE_ID_NEW_ROADVEH; length: 6;
+    }
+    graphics { default: set_combi_moderna; }
+}
+item(FEAT_ROADVEHS, bus_urbano) {
+    property {
+        name: string(STR_BUS_URBANO); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 15; reliability_decay: 15;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS); non_refittable_cargo_classes: bitmask(); default_cargo_type: PASS;
+        cargo_capacity: 45; loading_speed: 10; cost_factor: 130; running_cost_factor: 110; running_cost_base: RUNNING_COST_ROADVEH;
+        speed: 80 km/h; power: 280 hp; weight: 11 ton; tractive_effort_coefficient: 0.45;
+        sprite_id: SPRITE_ID_NEW_ROADVEH; length: 8;
+    }
+    graphics { default: set_bus_urbano; }
+}
+item(FEAT_ROADVEHS, bus_2pisos) {
+    property {
+        name: string(STR_BUS_2PISOS); climates_available: ALL_CLIMATES;
+        introduction_date: date(1998, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 15; reliability_decay: 12;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS); non_refittable_cargo_classes: bitmask(); default_cargo_type: PASS;
+        cargo_capacity: 60; loading_speed: 10; cost_factor: 170; running_cost_factor: 140; running_cost_base: RUNNING_COST_ROADVEH;
+        speed: 110 km/h; power: 440 hp; weight: 16 ton; tractive_effort_coefficient: 0.45;
+        sprite_id: SPRITE_ID_NEW_ROADVEH; length: 8;
+    }
+    graphics { default: set_bus_2pisos; }
+}
+item(FEAT_ROADVEHS, camion_moderno) {
+    property {
+        name: string(STR_CAMION); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 15; reliability_decay: 15;
+        refittable_cargo_classes: bitmask(CC_BULK, CC_PIECE_GOODS, CC_LIQUID, CC_REFRIGERATED, CC_ARMOURED, CC_EXPRESS, CC_COVERED);
+        non_refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL); default_cargo_type: GOOD;
+        cargo_capacity: 30; loading_speed: 10; refit_cost: 0; cost_factor: 140; running_cost_factor: 120; running_cost_base: RUNNING_COST_ROADVEH;
+        speed: 100 km/h; power: 460 hp; weight: 12 ton; tractive_effort_coefficient: 0.5;
+        sprite_id: SPRITE_ID_NEW_ROADVEH; length: 8;
+    }
+    graphics { default: set_camion; }
+}
+item(FEAT_ROADVEHS, furgoneta_correo) {
+    property {
+        name: string(STR_FURGONETA); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 15; reliability_decay: 15;
+        refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); non_refittable_cargo_classes: bitmask(CC_PASSENGERS); default_cargo_type: MAIL;
+        cargo_capacity: 25; loading_speed: 8; cost_factor: 70; running_cost_factor: 50; running_cost_base: RUNNING_COST_ROADVEH;
+        speed: 110 km/h; power: 140 hp; weight: 2.5 ton; tractive_effort_coefficient: 0.5;
+        sprite_id: SPRITE_ID_NEW_ROADVEH; length: 6;
+    }
+    graphics { default: set_furgoneta; }
+}
+
+/* ---------------------------------------------------------------- tren */
+item(FEAT_TRAINS, locomotora_pr) {
+    property {
+        name: string(STR_LOCOMOTORA); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 12;
+        track_type: RAIL; engine_class: ENGINE_CLASS_DIESEL; visual_effect_and_powered: VISUAL_EFFECT_DIESEL;
+        cost_factor: 200; running_cost_factor: 180; running_cost_base: RUNNING_COST_DIESEL;
+        speed: 130 km/h; power: 3300 hp; weight: 110 ton; tractive_effort_coefficient: 0.3;
+        cargo_capacity: 0; refittable_cargo_classes: bitmask(); sprite_id: SPRITE_ID_NEW_TRAIN; length: 8; dual_headed: 0;
+    }
+    graphics { default: set_locomotora; }
+}
+item(FEAT_TRAINS, coche_pr) {
+    property {
+        name: string(STR_COCHE); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 10;
+        track_type: RAIL; power: 0; cost_factor: 60; running_cost_factor: 0;
+        speed: 140 km/h; weight: 35 ton; refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL); non_refittable_cargo_classes: bitmask();
+        default_cargo_type: PASS; cargo_capacity: 60; sprite_id: SPRITE_ID_NEW_TRAIN; length: 8;
+    }
+    graphics { default: set_coche_pr; }
+}
+item(FEAT_TRAINS, vagon_pr) {
+    property {
+        name: string(STR_VAGON); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 10;
+        track_type: RAIL; power: 0; cost_factor: 50; running_cost_factor: 0;
+        speed: 120 km/h; weight: 22 ton;
+        refittable_cargo_classes: bitmask(CC_BULK, CC_PIECE_GOODS, CC_LIQUID, CC_REFRIGERATED, CC_ARMOURED, CC_EXPRESS, CC_COVERED);
+        non_refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL); default_cargo_type: GOOD; refit_cost: 0;
+        cargo_capacity: 45; sprite_id: SPRITE_ID_NEW_TRAIN; length: 8;
+    }
+    graphics { default: set_vagon; }
+}
+
+/* ---------------------------------------------------------------- barcos */
+item(FEAT_SHIPS, peque_peque) {
+    property {
+        name: string(STR_PEQUE); climates_available: ALL_CLIMATES;
+        introduction_date: date(1950, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 20; reliability_decay: 15;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS); non_refittable_cargo_classes: bitmask(); default_cargo_type: PASS;
+        cargo_capacity: 14; cost_factor: 30; running_cost_factor: 20; speed: 28 km/h; sprite_id: SPRITE_ID_NEW_SHIP;
+    }
+    graphics { default: set_peque_peque; }
+}
+item(FEAT_SHIPS, lancha) {
+    property {
+        name: string(STR_LANCHA); climates_available: ALL_CLIMATES;
+        introduction_date: date(1985, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 10;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS); non_refittable_cargo_classes: bitmask(); default_cargo_type: PASS;
+        cargo_capacity: 160; cost_factor: 150; running_cost_factor: 120; speed: 40 km/h; sprite_id: SPRITE_ID_NEW_SHIP;
+    }
+    graphics { default: set_lancha; }
+}
+item(FEAT_SHIPS, chata) {
+    property {
+        name: string(STR_CHATA); climates_available: ALL_CLIMATES;
+        introduction_date: date(1980, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 30; reliability_decay: 10;
+        refittable_cargo_classes: bitmask(CC_BULK, CC_PIECE_GOODS, CC_LIQUID, CC_REFRIGERATED, CC_ARMOURED, CC_EXPRESS, CC_COVERED);
+        non_refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL); default_cargo_type: GOOD; refit_cost: 0;
+        cargo_capacity: 400; cost_factor: 160; running_cost_factor: 110; speed: 22 km/h; sprite_id: SPRITE_ID_NEW_SHIP;
+    }
+    graphics { default: set_chata; }
+}
+
+/* ---------------------------------------------------------------- aviones */
+item(FEAT_AIRCRAFT, avion_regional) {
+    property {
+        name: string(STR_AVION_REGIONAL); climates_available: ALL_CLIMATES;
+        introduction_date: date(1990, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 25; reliability_decay: 10;
+        aircraft_type: AIRCRAFT_TYPE_SMALL; passenger_capacity: 70; mail_capacity: 10; cost_factor: 120; running_cost_factor: 90;
+        speed: 510 km/h; acceleration: 20; sprite_id: SPRITE_ID_NEW_AIRCRAFT;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL); non_refittable_cargo_classes: bitmask();
+    }
+    graphics { default: set_avion_regional; }
+}
+item(FEAT_AIRCRAFT, avion_jet) {
+    property {
+        name: string(STR_AVION_JET); climates_available: ALL_CLIMATES;
+        introduction_date: date(1995, 1, 1); model_life: VEHICLE_NEVER_EXPIRES; vehicle_life: 25; reliability_decay: 10;
+        aircraft_type: AIRCRAFT_TYPE_LARGE; passenger_capacity: 180; mail_capacity: 30; cost_factor: 220; running_cost_factor: 160;
+        speed: 830 km/h; acceleration: 20; sprite_id: SPRITE_ID_NEW_AIRCRAFT;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL); non_refittable_cargo_classes: bitmask();
+    }
+    graphics { default: set_avion_jet; }
+}

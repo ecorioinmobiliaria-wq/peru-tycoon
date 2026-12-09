@@ -1473,13 +1473,19 @@ void LoadFromConfig(bool startup)
 		}
 
 		_grfconfig_newgame = GRFLoadConfig(generic_ini, "newgrf", false);
-		/* Peru Tycoon: without a saved NewGRF list, new games use the bundled "Selva Central" pack. */
-		if (generic_ini.GetGroup("newgrf") == nullptr) {
+		/* Peru Tycoon: new games always use our own packs (ground and trees, Selva Central, modern vehicles),
+		 * also with a configuration saved by an older version that did not have them yet. */
+		{
 			IniFile defaults;
 			IniGroup &grp = defaults.GetOrCreateGroup("newgrf");
-			grp.GetOrCreateItem("perutycoon_base.grf");
-			grp.GetOrCreateItem("perutycoon_selva.grf");
-			_grfconfig_newgame = GRFLoadConfig(defaults, "newgrf", false);
+			for (std::string_view file : {"perutycoon_base.grf", "perutycoon_selva.grf", "perutycoon_vehiculos.grf"}) {
+				bool present = false;
+				for (const auto &c : _grfconfig_newgame) {
+					if (c->filename.ends_with(file)) present = true;
+				}
+				if (!present) grp.GetOrCreateItem(file);
+			}
+			for (auto &c : GRFLoadConfig(defaults, "newgrf", false)) AppendToGRFConfigList(_grfconfig_newgame, std::move(c));
 		}
 		_grfconfig_static  = GRFLoadConfig(generic_ini, "newgrf-static", true);
 		AILoadConfig(generic_ini, "ai_players");

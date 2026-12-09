@@ -51,19 +51,10 @@ def mototaxi(ang, color=(206, 34, 30)):
     return s
 
 
-def combi(ang, base=(235, 235, 228), franja=(20, 120, 70)):
-    s = Scene()
-    negro, vidrio = (28, 28, 30), (45, 70, 95)
-    for along in (-3.4, 3.4):
-        for side in (-2.3, 2.3):
-            place(s, 0, 0, ang, along, side, 0, 1.7, 0.6, 1.7, negro)
-    place(s, 0, 0, ang, 0, 0, 1.0, 10.5, 4.8, 2.0, franja)                   # zócalo con franja
-    place(s, 0, 0, ang, 0, 0, 3.0, 10.5, 4.8, 1.0, base)
-    place(s, 0, 0, ang, -0.4, 0, 4.0, 9.7, 4.6, 1.6, vidrio)                  # ventanas
-    place(s, 0, 0, ang, 4.9, 0, 4.0, 0.7, 4.6, 1.6, vidrio)                   # parabrisas
-    place(s, 0, 0, ang, 0, 0, 5.6, 10.5, 4.8, 0.7, base, top=(245, 245, 240))
-    place(s, 0, 0, ang, -1.0, 0, 6.3, 5.0, 3.6, 0.6, (60, 60, 64))           # parrilla de techo
-    return s
+def combi(ang, base=None, franja=None):
+    """Combi tipo Hiace de techo alto (el mismo modelo que la combi moderna de vehiculos.py)."""
+    from vehiculos import combi as combi_moderna
+    return combi_moderna(ang)
 
 
 def hoja_vehiculo(nombre, fabrica, zoom):

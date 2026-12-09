@@ -1,0 +1,16 @@
+##grflangid 0x01
+STR_GRF_NAME            :Peru Tycoon - Transport of Peru
+STR_GRF_DESC            :Modern vehicles for Peru Tycoon: combi, buses, truck, train, river boats and aircraft. (c) 2026 Ivan Rivera, GPL v2.
+STR_COMBI_MODERNA       :Modern combi
+STR_BUS_URBANO          :City bus
+STR_BUS_2PISOS          :Double-decker coach
+STR_CAMION              :Cargo truck
+STR_FURGONETA           :Mail van
+STR_LOCOMOTORA          :Andean diesel locomotive
+STR_COCHE               :Andean passenger coach
+STR_VAGON               :Freight wagon
+STR_PEQUE               :Peque-peque boat
+STR_LANCHA              :River ferry
+STR_CHATA               :Cargo barge
+STR_AVION_REGIONAL      :Regional turboprop
+STR_AVION_JET           :Passenger jet
