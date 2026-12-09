@@ -55,7 +55,7 @@ item(FEAT_ROADVEHS, mototaxi) {
         running_cost_base:            RUNNING_COST_ROADVEH;
         speed:                        60 km/h;
         power:                        60 hp;
-        weight:                       0.5 ton;
+        weight:                       1.5 ton;   // el motor redondea a toneladas enteras: con menos de 1 t no tiene tracción
         tractive_effort_coefficient:  0.8;
         air_drag_coefficient:         0.1;
         sprite_id:                    SPRITE_ID_NEW_ROADVEH;
